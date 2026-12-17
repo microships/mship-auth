@@ -1,6 +1,6 @@
 # auth
 
-**M chip** · [mship-auth](../README.md) · 0.1.0
+**M chip** · [mship-auth](../README.md) · 0.1.1
 
 ### What is auth?
 

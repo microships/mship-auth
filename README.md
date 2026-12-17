@@ -1,12 +1,43 @@
 # mship-auth
 
-See the [M chip presentation](packing/presentation.md) for the pin diagram and curl examples. The [MSA report](packing/msa_report.md) maps the MSN scenarios and compares adapter bindings across environments.
+A Go authentication service that keeps one user ID across password and federated sign-ins. It signs access tokens, publishes verification keys and stores identities and profiles in SQLite. Google and confirmed email sign-in are enabled by default. Apple and Facebook are optional.
 
-The default sign-in methods are Google and a confirmed email with a password. Apple and Facebook are disabled. Start with the [three-step IAM walkthrough](docs/iam.md). For an end-to-end example, see [Probar IAM](docs/probar-iam.md).
+[Architecture and curl examples](packing/presentation.md) · [Assembly report](packing/msa_report.md) · [IAM walkthrough](docs/iam.md) · [Probar IAM en español](docs/probar-iam.md)
 
-## Assemble with MUA
+## Quick start
 
-Install [MUA v0.2.1](https://github.com/microships/mua/tree/v0.2.1) with `msdk install mua@v0.2.1`. The [manifest](.mship/mship.toml) selects MSA 0.2.0. The [application loader](internal/assembly/) reads public ports and plugs directly. Building the service requires no Microships SDK.
+Use Go 1.26.12 or later, Git, Make and OpenSSL on macOS or Linux. The demo uses a simulated Google account and a local mailbox. You can run it without provider credentials or Microships tools.
+
+```sh
+git clone --branch main https://github.com/microships/mship-auth.git
+cd mship-auth
+make check-local
+make local
+```
+
+Open [127.0.0.1:8082](http://127.0.0.1:8082/) and choose **Continuar con Google**. The simulator always signs in as the same test user. For a second account, choose **Crear cuenta**, use a test email and a disposable password of at least 15 characters, then open the link in the newest file under `.mship/secrets/outbox/`. Choose **Confirmar correo** to finish. Keep this demo on loopback and use disposable data.
+
+In another terminal, request the public verification keys. Expect HTTP 200 and a JSON object with a `keys` array.
+
+```sh
+curl -fsS http://127.0.0.1:8082/.well-known/jwks.json
+```
+
+Stop the server with Ctrl+C. The development signing key and outbox stay under `.mship/secrets/`. SQLite keeps the accounts in `auth-mock.db` and the profile projection in `auth-profiles-mock.db`. Keep these files, provider credentials and signed tokens out of Git and issue reports.
+
+## Verify a checkout
+
+```sh
+go test ./...
+make story
+make smoke
+```
+
+`make story` follows one account through simulated provider and password flows. The [smoke suite](smoke-tests/README.md) also needs Bash, curl, jq and Python 3. It starts isolated local processes with temporary keys and databases. The [HTTP helper](io/README.md) shows how to send individual requests.
+
+## Assemble with MUA (optional)
+
+If you have access to the private Microships tools, install MUA v0.2.1 with `msdk install mua@v0.2.1`. The [manifest](.mship/mship.toml) selects MSA 0.2.0. The [application loader](internal/assembly/) reads public ports and plugs directly. Building the service requires no Microships SDK.
 
 ```sh
 mua vet --all
@@ -32,7 +63,7 @@ Open the [full schematic](.mship/msn/mship-auth.svg) or load its [MSN 2.1.0 sour
 
 Try `login` and `providerCallback` for the two halves of a Google sign-in. Compare `updateProfile` with `readProfile` to see how the primary and the asynchronous projection differ. The diagram includes optional providers. Walks show successful requests and flows use illustrative demand of one request per second.
 
-Run `make msn` to regenerate the SVG with MUS or MSU. Then run `mua packing run` with `rsvg-convert` installed to refresh the report, [technical SVG](packing/msn_design.svg) and [PNG](packing/msn_design.png). The three `presentation.*` files are maintained separately. Run `make check` to validate both the full design and the [smaller password example](design/auth.msn).
+With access to the private tools, run `make msn` to regenerate the SVG with MUS or MSU. Then run `mua packing run` with `rsvg-convert` installed to refresh the report, [technical SVG](packing/msn_design.svg) and [PNG](packing/msn_design.png). The three `presentation.*` files are maintained separately. Run `make check` to validate both the full design and the [smaller password example](design/auth.msn).
 
 - [Federated providers](internal/core/auth/iam/federated/) configure their own client and proof. They share the [sign-in and linking logic](internal/core/auth/iam/federated/identifier.go). Local passwords and email confirmation live together in [local](internal/core/auth/iam/local/).
 - The [federated flow](internal/core/auth/iam/federated/flow.go) coordinates two requests. The [initiator](internal/core/auth/iam/federated/initiator.go) saves an intent before redirecting. The [verifier](internal/core/auth/iam/federated/verifier.go) consumes that intent before the identifier exchanges the code through the same provider.
@@ -41,7 +72,7 @@ Run `make msn` to regenerate the SVG with MUS or MSU. Then run `mua packing run`
 
 ### IAM diagrams
 
-The [MSD index](.msd/config.toml) orders the [Markdown sources](msd/) and [editable SVGs](msd/assets/). Build the interactive guide and PDF locally with MUD and Chrome or Chromium.
+The [MSD index](.msd/config.toml) orders the [Markdown sources](msd/) and [editable SVGs](msd/assets/). Build the interactive guide and PDF locally with the private MUD compiler and Chrome or Chromium.
 
 ```sh
 mud dist
@@ -50,31 +81,13 @@ mud pdf msd/dist/index.html -o msd/dist/iam.pdf
 
 Open `msd/dist/index.html` or `msd/dist/iam.pdf`. In the interactive guide, open [Continue with Google](msd/04-continue.md) and select a glossary symbol to trace it through issuance and exchange. Press Esc to clear the selection.
 
-## Run locally
+## Real providers and staging
 
-Run `make story` to exercise the full Google, password, Apple and Facebook scenario against disposable SQLite storage with simulated providers. See [terminal setup and live testing](docs/pruebas-oauth.md).
+For real Google sign-in on loopback, configure a dedicated web client using the [stage setup guide](docs/pruebas-oauth.md). Run `make stage-local` after configuring `.mship/secrets/stage.env`. This uses port 8080 and writes confirmations to the local outbox by default.
 
-Requires Go 1.26.11 or later, Make and OpenSSL. The module is `github.com/microships/mship-auth`. Build it with `go build ./cmd/mship-auth` or use the Make targets below. The service reads its own configuration and runs independently of the CLI.
+Use `make stage-outbox` to force local delivery. See [mail setup](docs/pruebas-oauth.md#probar-el-correo-real-de-cloudflare-en-tu-mac) before enabling real delivery. Switching mail delivery keeps the same stage accounts. The `stage-cloudflare` target uses separate databases for mail tests.
 
-Open [the development page](http://127.0.0.1:8082/) for a **simulated Google identity** and local confirmation links in `.mship/secrets/outbox/`. For real Google on loopback, use `make stage-local`. It reads the Google client from `.mship/secrets/stage.env` and writes confirmations to files until you run `make setup-stage-mail` to enable [Cloudflare email](docs/pruebas-oauth.md#probar-el-correo-real-de-cloudflare-en-tu-mac). Switching mail delivery keeps the same stage accounts. Use `make stage-outbox` to force file delivery or `make stage-cloudflare` for an isolated local database. Use `make stage` or `make prod` for HTTPS deployments. See [environment setup and curl requests](docs/pruebas-oauth.md).
-
-```sh
-make check-local     # prepare the local signing key and validate settings
-make local           # start the primary
-```
-
-The local targets generate `.mship/secrets/mock-signing.pem` once. Keep this development key on your machine. See [Assembly and injection](docs/assembly.md) for environment selection, secret files and preflight checks.
-
-The development server binds to `127.0.0.1:8082` and creates `auth-mock.db` and `auth-profiles-mock.db`. Development mode requires loopback addresses.
-
-## HTTP requests and smoke tests
-
-Use [`io/request.sh`](io/README.md) to send a parameterized curl request. The [smoke flows](smoke-tests/README.md) compose those requests against isolated local instances.
-
-```sh
-./io/request.sh --help
-./smoke-tests/run.sh
-```
+Use `make stage` or `make prod` for HTTPS deployments. See [assembly and injection](docs/assembly.md) for environment selection, secret files and preflight checks.
 
 ## Public HTTP endpoints
 

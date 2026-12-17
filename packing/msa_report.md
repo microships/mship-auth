@@ -1,6 +1,6 @@
 # mship-auth · Assembly report
 
-Version `0.1.0` · MSA `0.2.0` · Format 2 · Default `local`
+Version `0.1.1` · MSA `0.2.0` · Format 2 · Default `local`
 
 **18 entries** · **7 exits** · **11 adapters** · **3 environments**
 

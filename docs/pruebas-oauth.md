@@ -1,6 +1,6 @@
 # Probar IAM desde la terminal
 
-Ejecutá desde `mships/mship-auth`. El usuario de una base nunca se busca en otra.
+Ejecutá desde la raíz del repositorio. El usuario de una base nunca se busca en otra.
 
 | Comando | Google | Datos y correo |
 | --- | --- | --- |

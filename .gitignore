@@ -6,8 +6,17 @@
 *.sqlite*
 *.pem
 *.p8
+*.key
+*.p12
+*.pfx
 *.env
+.env.*
+*.env.*
+!*.env.example
+!.env.example
 client_secret*.json
+credentials.json
+service-account*.json
 .mship/secrets/*
 !.mship/secrets/.gitignore
 .msa/secrets/

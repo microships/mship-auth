@@ -2,7 +2,7 @@
 
 Para trabajar desde la terminal, empezá por [la historia completa y los perfiles de prueba](pruebas-oauth.md).
 
-Desde `mships/mship-auth`, usá `make check-local` para validar los perfiles y generar una clave RSA local si falta. Usá `make local` para iniciar el servidor. Abrí [la pantalla de prueba](http://127.0.0.1:8082/). Solo se sirve en desarrollo y con cuentas locales habilitadas.
+Desde la raíz del repositorio, usá `make check-local` para validar los perfiles y generar una clave RSA local si falta. Usá `make local` para iniciar el servidor. Abrí [la pantalla de prueba](http://127.0.0.1:8082/). Solo se sirve en desarrollo y con cuentas locales habilitadas.
 
 ## Cuenta con contraseña
 

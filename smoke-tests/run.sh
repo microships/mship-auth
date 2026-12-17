@@ -18,7 +18,7 @@ source "$suite/lib.sh"
 source "$suite/flows/google.sh"
 source "$suite/flows/profile-cas.sh"
 
-for dependency in mua go openssl curl jq python3; do
+for dependency in go openssl curl jq python3; do
   command -v "$dependency" >/dev/null || fail "missing dependency: $dependency"
 done
 
@@ -65,7 +65,9 @@ cp "$root/.mship/mship.toml" "$work/.mship/"
 cp -R "$root/.mship/configs/ports" "$work/.mship/configs/"
 cp "$root/.mship/configs/adapters.toml" "$work/.mship/configs/"
 sed "s|http://127.0.0.1:8082|$primary|g" "$root/.mship/configs/plugs/local.toml" > "$work/.mship/configs/plugs/local.toml"
-mua -C "$work" -e local vet
+if command -v mua >/dev/null 2>&1; then
+  mua -C "$work" -e local vet
+fi
 mkdir -m 700 "$work/.mship/secrets"
 printf 'AUTH_SIGNING_KEY_FILE=%s\n' "$work/signing.pem" > "$work/.mship/secrets/local.env"
 
@@ -75,9 +77,13 @@ if [[ $flow == local || $flow == all ]]; then
     "$work/mship-auth" >"$work/mock.log" 2>&1) &
   primary_pid=$!
   wait_ready "$primary" jwks 200 "$primary_pid"
-  mua -C "$work" -e local call development > "$work/page.html"
-  grep -q "mship-auth" "$work/page.html" || fail "MUA did not reach the local service"
-  printf 'PASS MUA request to the declared development entry\n'
+  if command -v mua >/dev/null 2>&1; then
+    mua -C "$work" -e local call development > "$work/page.html"
+  else
+    curl --noproxy '*' -fsS --max-time 5 "$primary/" > "$work/page.html"
+  fi
+  grep -q "mship-auth" "$work/page.html" || fail "local development page not found"
+  printf 'PASS local development page\n'
   python3 "$suite/flows/mock.py" "$primary"
   kill "$primary_pid"
   wait "$primary_pid"
