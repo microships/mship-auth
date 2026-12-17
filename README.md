@@ -1,5 +1,7 @@
 # mship-auth
 
+See the [M chip overview and API reference](packing/info.md) for the pin diagram, curl examples and adapter bindings by environment.
+
 The default sign-in methods are Google and a confirmed email with a password. Apple and Facebook are disabled. Start with the [three-step IAM walkthrough](docs/iam.md). For an end-to-end example, see [Probar IAM](docs/probar-iam.md).
 
 ## Assemble with MUA
