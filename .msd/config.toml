@@ -1,0 +1,24 @@
+version = 1
+project = "mship-auth · IAM | Components, data and strategy diagrams"
+
+[config]
+theme = "mship-auth"
+margin = "0 auto"
+padding = "0"
+spacing = 1.36
+width = "1010px"
+
+[config.font]
+type = "Arial, Helvetica, sans-serif"
+size = "18px"
+
+[config.pdf]
+size = "A4"
+margin = "0mm"
+
+[index]
+files = [
+    "01-components.md", "02-data.md", "03-local.md", "04-continue.md",
+    "05-issuance.md", "06-exchange.md", "07-resolve.md", "08-link.md",
+    "09-google-flow.md"
+]

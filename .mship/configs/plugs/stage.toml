@@ -1,0 +1,120 @@
+[entry.development]
+adapter = "httpServer"
+origin = "$AUTH_PUBLIC_URL"
+
+[entry.register]
+adapter = "httpServer"
+origin = "$AUTH_PUBLIC_URL"
+
+[entry.authenticate]
+adapter = "httpServer"
+origin = "$AUTH_PUBLIC_URL"
+
+[entry.requestConfirmation]
+adapter = "httpServer"
+origin = "$AUTH_PUBLIC_URL"
+
+[entry.confirmationPage]
+adapter = "httpServer"
+origin = "$AUTH_PUBLIC_URL"
+
+[entry.confirmEmail]
+adapter = "httpServer"
+origin = "$AUTH_PUBLIC_URL"
+
+[entry.login]
+adapter = "httpServer"
+origin = "$AUTH_PUBLIC_URL"
+
+[entry.providerAction]
+adapter = "httpServer"
+origin = "$AUTH_PUBLIC_URL"
+
+[entry.providerCallback]
+adapter = "manualHTTP"
+origin = "$AUTH_PUBLIC_URL"
+method = "GET"
+path = "/v1/iam/{provider}/callback"
+
+[entry.appleCallback]
+adapter = "manualHTTP"
+origin = "$AUTH_PUBLIC_URL"
+method = "POST"
+path = "/v1/iam/apple/callback"
+
+[entry.linkProvider]
+adapter = "manualHTTP"
+origin = "$AUTH_PUBLIC_URL"
+method = "POST"
+path = "/v1/iam/{provider}/link"
+
+[entry.setUsername]
+adapter = "manualHTTP"
+origin = "$AUTH_PUBLIC_URL"
+method = "POST"
+path = "/v1/iam/local/username"
+
+[entry.setupPassword]
+adapter = "manualHTTP"
+origin = "$AUTH_PUBLIC_URL"
+method = "POST"
+path = "/v1/iam/local/password"
+
+[entry.attachEmail]
+adapter = "manualHTTP"
+origin = "$AUTH_PUBLIC_URL"
+method = "POST"
+path = "/v1/iam/local/email"
+
+[entry.jwks]
+adapter = "manualHTTP"
+origin = "$AUTH_PUBLIC_URL"
+method = "GET"
+path = "/.well-known/jwks.json"
+
+[entry.verifyToken]
+adapter = "manualHTTP"
+origin = "$AUTH_PUBLIC_URL"
+method = "GET"
+path = "/v1/token/verify"
+
+[entry.readProfile]
+adapter = "manualHTTP"
+origin = "$AUTH_PUBLIC_URL"
+method = "GET"
+path = "/v1/users/me"
+
+[entry.updateProfile]
+adapter = "manualHTTP"
+origin = "$AUTH_PUBLIC_URL"
+method = "PATCH"
+path = "/v1/users/me"
+
+[exit.identityStore]
+adapter = "sqlite"
+path = "auth-stage.db"
+
+[exit.profileStore]
+adapter = "sqlite"
+path = "auth-profiles-stage.db"
+
+[exit.accessToken]
+adapter = "rs256"
+audience = "mship-auth-stage"
+ttl = "15m"
+
+[exit.confirmationMail]
+adapter = "stageMail"
+
+[exit.google]
+adapter = "googleOIDC"
+clientID = "$GOOGLE_CLIENT_ID"
+clientSecret = "$GOOGLE_CLIENT_SECRET"
+
+[exit.apple]
+adapter = "appleOAuth"
+enabled = false
+
+[exit.facebook]
+adapter = "facebookOAuth"
+enabled = false

@@ -1,0 +1,8 @@
+[commands]
+check = 'make check'
+reader = 'make reader'
+run = 'make run'
+smoke = 'make smoke'
+stage-local = 'make stage-local'
+story = 'make story'
+test = 'make test'

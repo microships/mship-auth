@@ -1,0 +1,112 @@
+# Each key describes a callable operation. Provider and role policies still apply.
+[development]
+contract = "Development"
+description = "Local primary only. Requires password accounts."
+transport = "http"
+method = "GET"
+path = "/"
+open = true
+
+[register]
+contract = "Register"
+description = "Email registration. The API also accepts an optional username."
+transport = "http"
+method = "POST"
+path = "/v1/iam/local/register"
+body = ["email", "password", "repeat_password"]
+
+[authenticate]
+contract = "Authenticate"
+transport = "http"
+method = "POST"
+path = "/v1/iam/local/authenticate"
+body = ["userfield", "password"]
+
+[requestConfirmation]
+contract = "RequestConfirmation"
+transport = "http"
+method = "POST"
+path = "/v1/iam/email/confirmation"
+body = ["email"]
+
+[confirmationPage]
+contract = "ConfirmationPage"
+transport = "http"
+method = "GET"
+path = "/v1/iam/email/confirm"
+query = ["user_id", "code"]
+open = true
+
+[confirmEmail]
+contract = "ConfirmEmail"
+transport = "http"
+method = "POST"
+path = "/v1/iam/email/confirm"
+body = ["user_id", "code"]
+
+[login]
+contract = "Login"
+description = "Start a browser session with an enabled provider."
+transport = "http"
+method = "GET"
+path = "/v1/iam/{provider}/start"
+open = true
+
+[providerAction]
+contract = "ProviderAction"
+description = "Continue, register or authenticate with an enabled provider."
+transport = "http"
+method = "GET"
+path = "/v1/iam/{provider}/{operation}/start"
+open = true
+
+# Application-specific HTTP mappings. Use the browser or io/request.sh.
+[providerCallback]
+contract = "ProviderCallback"
+transport = "httpManual"
+description = "Google or Facebook callback with state, code and the browser cookie."
+
+[appleCallback]
+contract = "AppleCallback"
+transport = "httpManual"
+description = "Apple form POST with the browser cookie."
+
+[linkProvider]
+contract = "LinkProvider"
+transport = "httpManual"
+description = "Recent bearer token required."
+
+[setUsername]
+contract = "SetUsername"
+transport = "httpManual"
+description = "Claim a username with a recent token."
+
+[setupPassword]
+contract = "SetupPassword"
+transport = "httpManual"
+description = "Begin password setup with a recent token."
+
+[attachEmail]
+contract = "AttachEmail"
+transport = "httpManual"
+description = "Attach an email with the setup ID and recent token."
+
+[jwks]
+contract = "JWKS"
+transport = "httpManual"
+description = "Public key set at the standard well-known URL."
+
+[verifyToken]
+contract = "VerifyToken"
+transport = "httpManual"
+description = "Bearer verification on primary and reader."
+
+[readProfile]
+contract = "ReadProfile"
+transport = "httpManual"
+description = "Bearer profile read on primary and reader."
+
+[updateProfile]
+contract = "UpdateProfile"
+transport = "httpManual"
+description = "Primary only. Requires Authorization and If-Match."

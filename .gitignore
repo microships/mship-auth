@@ -1,0 +1,15 @@
+.DS_Store
+/bin/
+/mship-auth
+*.db
+*.db-*
+*.sqlite*
+*.pem
+*.p8
+*.env
+client_secret*.json
+.mship/secrets/*
+!.mship/secrets/.gitignore
+.msa/secrets/
+__pycache__/
+msd/dist/

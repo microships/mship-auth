@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="es">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>mship-auth · Acceso local</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f2f4fa;color:#18213c;font:16px/1.45 system-ui,sans-serif}
+main{max-width:490px;margin:5vh auto;padding:18px}header,nav{display:flex;align-items:center}
+header{justify-content:space-between;margin:0 4px 22px;font-size:20px;font-weight:750;letter-spacing:-.7px}
+header small{color:#137567;background:#d9eee9;font-size:12px;padding:5px 10px;border-radius:20px;letter-spacing:.2px}
+section{background:white;border:1px solid #dbe0ef;border-radius:22px;padding:clamp(20px,5vw,34px);box-shadow:0 16px 44px #2536730b}
+h1{font-size:29px;letter-spacing:-1px;margin:0 0 18px}nav{gap:4px;background:#eef0f7;padding:4px;border-radius:12px;margin-bottom:22px}
+input,button,a{width:100%;padding:12px;border:1px solid #cbd1e2;border-radius:9px;font:inherit}
+button,a{cursor:pointer;color:inherit;font-weight:600;text-align:center;text-decoration:none}
+nav button{padding:9px;font-size:14px;background:transparent;color:#525f7b;border:0}
+nav button[aria-pressed=true]{background:white;color:#4336aa;box-shadow:0 1px 4px #2536731a}
+label,summary{display:block;font-size:14px;font-weight:600;margin-top:14px}
+input{display:block;margin-top:6px;font-size:16px;font-weight:400}
+input:focus{outline:2px solid #6851d3;outline-offset:1px}
+form button{background:#5142bb;color:white;border:0;margin-top:18px}
+form button:hover{background:#392d92}button:disabled{opacity:.6}small,p{font-size:14px;color:#566483}
+summary{cursor:pointer;color:#5142bb}aside a,aside button{display:block;margin-top:10px;background:white}a:hover{border-color:#5142bb}
+[hidden]{display:none!important}aside{margin-top:22px;border-top:1px solid #e6e9f1;padding-top:10px}
+output:not(:empty){display:block;background:#edfaf6;color:#135b4c;padding:14px;font-size:14px;border-radius:9px;margin-top:18px;overflow-wrap:anywhere}
+output[data-error]:not(:empty){background:#fff0ec;color:#953b22}
+</style>
+<main>
+<header>mship-auth <small>● Desarrollo local</small></header>
+<section>
+<h1>Acceso a tu cuenta</h1>
+<nav><button aria-pressed="true" data-form="login">Ingresar</button><button aria-pressed="false" data-form="register">Crear cuenta</button></nav>
+<form id="login" method="post" action="/v1/iam/local/authenticate">
+<label>Usuario o email<input name="userfield" autocomplete="username" required></label>
+<label>Contraseña<input name="password" type="password" autocomplete="current-password" required></label>
+<button>Iniciar sesión</button>
+</form>
+<form id="register" method="post" action="/v1/iam/local/register" hidden>
+<label>Usuario (opcional)<input name="username" pattern="[a-zA-Z0-9][a-zA-Z0-9._\-]{2,31}" autocomplete="username"></label>
+<small>3 a 32 caracteres. Empezá con una letra o número. También se admiten punto, guion y guion bajo.</small>
+<label>Email<input name="email" type="email" autocomplete="email" required></label>
+<label>Contraseña<input name="password" type="password" minlength="15" autocomplete="new-password" required></label>
+<small>Usá al menos 15 caracteres.</small>
+<label>Repetí la contraseña<input name="repeat_password" type="password" autocomplete="new-password" required></label>
+<button>Crear cuenta</button>
+</form>
+<details><summary>Reenviar confirmación</summary>
+<form method="post" action="/v1/iam/email/confirmation">
+<label>Email<input name="email" type="email" autocomplete="email" required></label>
+<button>Solicitar enlace</button></form></details>
+<output role="status"></output>
+<aside>
+{{range .}}{{$name := "Facebook"}}{{if eq . "google"}}{{$name = "Google"}}{{else if eq . "apple"}}{{$name = "Apple"}}{{end}}
+<a href="/v1/iam/{{.}}/start">Continuar con {{$name}}</a>
+<button type="button" hidden data-link="/v1/iam/{{.}}/link">Vincular {{$name}} a mi cuenta</button>{{else}}
+<small>Sin proveedores federados activos.</small>
+{{end}}
+</aside>
+</section>
+<p>Sin SMTP, buscá el enlace de confirmación en <code>.mship/secrets/outbox/</code> dentro de <code>mships/mship-auth</code>.</p>
+</main>
+<script>
+const statusBox = document.querySelector("output");
+let accessToken;
+function session(token) {
+  accessToken=token;
+  for(const a of document.querySelectorAll("aside a")) a.hidden=!!token;
+  for(const button of document.querySelectorAll("[data-link]")) button.hidden=!token;
+}
+window.addEventListener("pagehide",()=>session());
+for(const button of document.querySelectorAll("[data-link]")) {
+  button.onclick=async ()=>{
+    if(!accessToken) return;
+    button.disabled=true;
+    try {
+      const response=await fetch(button.dataset.link,{
+        method:"POST",redirect:"error",headers:{Authorization:"Bearer "+accessToken}
+      });
+      if(response.status===401 || response.status===403) {
+        session();
+        return message("Volvé a ingresar para vincular tu cuenta.",true);
+      }
+      if(!response.ok) throw new Error();
+      const {url}=await response.json();
+      window.location.assign(url);
+    } catch {
+      message("No se pudo iniciar la vinculación. Volvé a intentarlo.",true);
+    } finally {button.disabled=false;}
+  };
+}
+function message(text, error=false) {
+  statusBox.toggleAttribute("data-error",error);
+  statusBox.textContent=text;
+}
+for (const tab of document.querySelectorAll("nav button")) {
+  tab.onclick=()=>{
+    for(const button of document.querySelectorAll("nav button")) {
+      button.setAttribute("aria-pressed",button===tab);
+      document.getElementById(button.dataset.form).hidden=button!==tab;
+    }
+    session();
+    message("");
+  };
+}
+for (const form of document.forms) {
+  form.onsubmit=async event=>{
+    event.preventDefault();
+    session();
+    const body=Object.fromEntries(new FormData(form));
+    if(form.id==="register" && body.password!==body.repeat_password) return message("Las contraseñas no coinciden.",true);
+    const submit=form.querySelector("button");
+    submit.disabled=true;
+    message("Procesando…");
+    try {
+      const response=await fetch(form.action,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(body)});
+      if(response.status===202) {
+        form.reset();
+        return message("Si corresponde, recibirás un enlace para confirmar el correo. Si ya tenías cuenta, podés ingresar o pedir otro enlace.");
+      }
+      if(response.status===401) return message("Revisá tus datos y asegurate de haber confirmado el correo.",true);
+      if(response.status===429) return message("Esperá unos segundos antes de volver a intentar.",true);
+      if(!response.ok) return message(response.status===400?"Revisá los datos del formulario.":"No se pudo completar la solicitud. Si ya te registraste, probá reenviar el enlace.",true);
+      const {access_token}=await response.json();
+      form.reset();
+      const verified=await fetch("/v1/token/verify",{headers:{Authorization:"Bearer "+access_token}});
+      if(!verified.ok) return message("Falló la verificación del token.",true);
+      const {sub}=await verified.json();
+      session(access_token);
+      message("Sesión iniciada. Token verificado para el usuario "+sub+".");
+    } catch {
+      message("No se pudo contactar al servicio.",true);
+    } finally {submit.disabled=false;}
+  };
+}
+</script>
+</html>

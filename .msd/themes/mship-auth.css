@@ -1,0 +1,84 @@
+:root[data-msd-theme=mship-auth] {
+  color-scheme: dark;
+  --background: #060b14;
+  --paper: #0b1120;
+  --text: #eaf1fd;
+  --muted: #a7b8d1;
+  --accent: #bcabff;
+  --surface: #101a2c;
+  --border: #253852;
+  --mono: Menlo, Consolas, monospace;
+}
+main .msd-chapter, main .msd-chapter + .msd-chapter {
+  --tone: #bcabff;
+  background:var(--paper);
+  padding:36px 46px;
+  border:1px solid var(--border);
+  margin:1.1rem auto;
+  border-radius:14px;
+  scroll-margin-top:12px;
+}
+main #msd-2, main #msd-7, main #msd-8 {--tone:#ffc573}
+main #msd-3, main #msd-4 {--tone:#77c7ff}
+main #msd-6 {--tone:#57e3c0}
+main .mast, main .folio, main .toc {display:flex;align-items:center;gap:1em}
+main .mast, main .folio {
+  font: 600 .78em/1.4 var(--mono); color:var(--tone);
+  justify-content:space-between; letter-spacing:.045em;
+}
+main .mast {padding-bottom:.8em; border-bottom:1px solid var(--border)}
+main .mast b {font: 800 1.5em/1 Arial,sans-serif;color:var(--text);letter-spacing:-.045em}
+main .mast span {margin-right:auto}
+main .folio {
+  color:var(--muted);font-weight:400;letter-spacing:0;
+  padding-top:.85em; border-top:1px solid var(--border);margin-top:1em
+}
+main .folio a, main .toc a {color:var(--tone);text-decoration:none}
+main .folio a:hover,main .toc a:hover {text-decoration:underline}
+main .toc {flex-wrap:wrap; font:500 .8em var(--mono);gap:.75em 1.35em;margin-top:1.5em}
+main h1 {font-size:2.62em;letter-spacing:-.04em; margin:.55em 0 .4em;line-height:1.03}
+main p:has(> .msd-svg) {line-height:0;margin:0}
+main .msd-svg, main .msd-svg > svg {display:block;width:100%;height:auto}
+main .katex-display {margin:.8em 0;padding:.52em .35em; background:var(--surface); color:var(--tone); border-radius:6px}
+main .katex {font-size:1.1em}
+main .hint {color:var(--muted); font-size:.89em; margin:0 0 .9em}
+@media screen {
+  main .packet {cursor:pointer}
+  main .packet:hover rect, main .packet:focus-visible rect {stroke:#fff;stroke-width:2.5}
+  main .tracking .packet:not(.lit) {opacity:.36}
+  main .tracking .packet.lit rect {stroke:currentColor;stroke-width:2.8}
+  main .tracking .packet.lit {filter:drop-shadow(0 0 6px #93c5fd80)}
+}
+@media screen and (max-width:760px) {
+  main .msd-chapter, main .msd-chapter + .msd-chapter {
+    margin:0 0 10px; padding:20px 14px; font-size:16px; border:0; border-radius:0;
+  }
+  main h1 {font-size:2em}
+  main .mast,main .folio {font-size:11px}
+  main .msd-svg {overflow-x:auto}
+  main .msd-svg > svg {min-width:680px}
+  main .katex-display>.katex {min-width:max-content}
+}
+@media print {
+  html[data-msd-theme=mship-auth],body {background:var(--paper)}
+  main .msd-chapter, main .msd-chapter + .msd-chapter {
+    padding:10mm 12mm 6mm; border:0; border-radius:0; margin:0; font-size:14.5px;
+  }
+  main .msd-chapter + .msd-chapter {break-before:page}
+  main .toc, main .hint {display:none}
+  main .katex-display {margin:.6em 0;padding:.42em .35em}
+  main .folio {margin-top:.8em}
+}
+
+main .msd-chapter:has(.google-flow) {--tone:#c4c9d2}
+main .msd-chapter:has(.google-flow) .katex-display {
+  background:#16191f; color:#e4e6ea; overflow-x:auto; padding:1em .25em
+}
+main .msd-chapter:has(.google-flow) .katex {min-width:max-content; font-size:1.12em}
+main .msd-chapter:has(.google-flow) :is(.vertical-separator,.hline) {border-color:#555b66}
+
+main .msd-chapter:has(.google-flow) .hint b {color:#e4e6ea}
+main .msd-chapter:has(.google-flow) .mtable .hline {border-top-color:#717984}
+@media print {
+  main .msd-chapter:has(.google-flow) .katex {font-size:.95em}
+}

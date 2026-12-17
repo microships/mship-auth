@@ -1,0 +1,206 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="1045" viewBox="0 0 960 1045" role="img" aria-labelledby="data-t data-d" xml:lang="en" font-family="Arial, Helvetica, sans-serif">
+<title id="data-t">Data layer · IAM entity relationships</title>
+<desc id="data-d">Eight IAM tables. Each external identity maps to a single user. Only one subject is allowed per user and provider.</desc>
+<rect x="0" y="0" width="960" height="1045" rx="0" fill="#0B1120" stroke="none" stroke-width="1.6"/>
+<rect x="3" y="2" width="954" height="68" rx="11" fill="#101A2C" stroke="#24354D" stroke-width="1.6"/>
+<g class="gloss">
+<g class="packet" data-symbol="usr"><title>Internal user ID</title>
+<rect x="19.5" y="18" width="41" height="36" rx="7" fill="#102B44" stroke="#315F86" stroke-width="1.5"/>
+<text x="40" y="44" text-anchor="middle" font-size="24" font-weight="700" fill="#77C7FF" font-family="Georgia, Times New Roman, serif" font-style="italic">u</text>
+</g>
+<text x="72" y="42" text-anchor="start" font-size="18.3" font-weight="500" fill="#EAF1FD">user ID</text>
+</g>
+<g class="gloss">
+<g class="packet" data-symbol="sub"><title>Provider subject</title>
+<rect x="255.5" y="18" width="41" height="36" rx="7" fill="#0C2C2D" stroke="#23685F" stroke-width="1.5"/>
+<text x="276" y="44" text-anchor="middle" font-size="24" font-weight="700" fill="#57E3C0" font-family="Georgia, Times New Roman, serif" font-style="italic">p</text>
+</g>
+<text x="308" y="42" text-anchor="start" font-size="18.3" font-weight="500" fill="#EAF1FD">provider subject</text>
+</g>
+<g class="gloss">
+<g class="packet" data-symbol="t"><title>One-use intent</title>
+<rect x="491.5" y="18" width="41" height="36" rx="7" fill="#32261D" stroke="#745037" stroke-width="1.5"/>
+<text x="512" y="44" text-anchor="middle" font-size="24" font-weight="700" fill="#FFC573" font-family="Georgia, Times New Roman, serif" font-style="italic">τ</text>
+</g>
+<text x="544" y="42" text-anchor="start" font-size="18.3" font-weight="500" fill="#EAF1FD">stored intent</text>
+</g>
+<g class="gloss">
+<g class="packet" data-symbol="J"><title>mship-auth access JWT</title>
+<rect x="727.5" y="18" width="41" height="36" rx="7" fill="#102B44" stroke="#315F86" stroke-width="1.5"/>
+<text x="748" y="44" text-anchor="middle" font-size="24" font-weight="700" fill="#77C7FF" font-family="Georgia, Times New Roman, serif" font-style="italic">J</text>
+</g>
+<text x="780" y="42" text-anchor="start" font-size="18.3" font-weight="500" fill="#EAF1FD">app JWT</text>
+</g>
+<g transform="translate(0 96)">
+<g class="node"><title>pending_passwords</title>
+<rect x="4" y="10" width="260" height="209" rx="11" fill="#101A2C" stroke="#315F86" stroke-width="1.6"/>
+<rect x="4" y="10" width="260" height="48" rx="10" fill="#102B44" stroke="none" stroke-width="1.6"/>
+<text x="18" y="40" text-anchor="start" font-size="18.6" font-weight="700" fill="#77C7FF" font-family="Menlo, Consolas, monospace" letter-spacing="-0.5">pending_passwords</text>
+<text x="17" y="85" text-anchor="start" font-size="16.7" font-weight="400" fill="#EAF1FD" font-family="Menlo, Consolas, monospace">user_id</text>
+<text x="252" y="85" text-anchor="end" font-size="14.5" font-weight="700" fill="#77C7FF" font-family="Menlo, Consolas, monospace">PK FK</text>
+<text x="17" y="114" text-anchor="start" font-size="16.7" font-weight="400" fill="#EAF1FD" font-family="Menlo, Consolas, monospace">setup_id</text>
+<text x="252" y="114" text-anchor="end" font-size="14.5" font-weight="700" fill="#77C7FF" font-family="Menlo, Consolas, monospace"></text>
+<text x="17" y="143" text-anchor="start" font-size="16.7" font-weight="400" fill="#EAF1FD" font-family="Menlo, Consolas, monospace">username</text>
+<text x="252" y="143" text-anchor="end" font-size="14.5" font-weight="700" fill="#77C7FF" font-family="Menlo, Consolas, monospace"></text>
+<text x="17" y="172" text-anchor="start" font-size="16.7" font-weight="400" fill="#EAF1FD" font-family="Menlo, Consolas, monospace">password_hash</text>
+<text x="252" y="172" text-anchor="end" font-size="14.5" font-weight="700" fill="#77C7FF" font-family="Menlo, Consolas, monospace"></text>
+<text x="17" y="201" text-anchor="start" font-size="16.7" font-weight="400" fill="#EAF1FD" font-family="Menlo, Consolas, monospace">expires_at</text>
+<text x="252" y="201" text-anchor="end" font-size="14.5" font-weight="700" fill="#77C7FF" font-family="Menlo, Consolas, monospace"></text>
+</g>
+<g class="node"><title>users</title>
+<rect x="332" y="10" width="296" height="209" rx="11" fill="#101A2C" stroke="#425676" stroke-width="1.6"/>
+<rect x="332" y="10" width="296" height="48" rx="10" fill="#141F34" stroke="none" stroke-width="1.6"/>
+<text x="346" y="40" text-anchor="start" font-size="18.6" font-weight="700" fill="#EAF1FD" font-family="Menlo, Consolas, monospace" letter-spacing="-0.5">users</text>
+<text x="345" y="85" text-anchor="start" font-size="16.7" font-weight="400" fill="#EAF1FD" font-family="Menlo, Consolas, monospace">id</text>
+<text x="616" y="85" text-anchor="end" font-size="14.5" font-weight="700" fill="#EAF1FD" font-family="Menlo, Consolas, monospace">PK</text>
+<text x="345" y="114" text-anchor="start" font-size="16.7" font-weight="400" fill="#EAF1FD" font-family="Menlo, Consolas, monospace">email</text>
+<text x="616" y="114" text-anchor="end" font-size="14.5" font-weight="700" fill="#EAF1FD" font-family="Menlo, Consolas, monospace">?</text>
+<text x="345" y="143" text-anchor="start" font-size="16.7" font-weight="400" fill="#EAF1FD" font-family="Menlo, Consolas, monospace">email_confirmed_at</text>
+<text x="616" y="143" text-anchor="end" font-size="14.5" font-weight="700" fill="#EAF1FD" font-family="Menlo, Consolas, monospace">?</text>
+<text x="345" y="172" text-anchor="start" font-size="16.7" font-weight="400" fill="#EAF1FD" font-family="Menlo, Consolas, monospace">display_name</text>
+<text x="616" y="172" text-anchor="end" font-size="14.5" font-weight="700" fill="#EAF1FD" font-family="Menlo, Consolas, monospace"></text>
+<text x="345" y="201" text-anchor="start" font-size="16.7" font-weight="400" fill="#EAF1FD" font-family="Menlo, Consolas, monospace">version</text>
+<text x="616" y="201" text-anchor="end" font-size="14.5" font-weight="700" fill="#EAF1FD" font-family="Menlo, Consolas, monospace"></text>
+</g>
+<g class="node"><title>credentials</title>
+<rect x="696" y="10" width="260" height="180" rx="11" fill="#101A2C" stroke="#315F86" stroke-width="1.6"/>
+<rect x="696" y="10" width="260" height="48" rx="10" fill="#102B44" stroke="none" stroke-width="1.6"/>
+<text x="710" y="40" text-anchor="start" font-size="18.6" font-weight="700" fill="#77C7FF" font-family="Menlo, Consolas, monospace" letter-spacing="-0.5">credentials</text>
+<text x="709" y="85" text-anchor="start" font-size="16.7" font-weight="400" fill="#EAF1FD" font-family="Menlo, Consolas, monospace">user_id</text>
+<text x="944" y="85" text-anchor="end" font-size="14.5" font-weight="700" fill="#77C7FF" font-family="Menlo, Consolas, monospace">PK FK</text>
+<text x="709" y="114" text-anchor="start" font-size="16.7" font-weight="400" fill="#EAF1FD" font-family="Menlo, Consolas, monospace">email</text>
+<text x="944" y="114" text-anchor="end" font-size="14.5" font-weight="700" fill="#77C7FF" font-family="Menlo, Consolas, monospace">UQ</text>
+<text x="709" y="143" text-anchor="start" font-size="16.7" font-weight="400" fill="#EAF1FD" font-family="Menlo, Consolas, monospace">password_hash</text>
+<text x="944" y="143" text-anchor="end" font-size="14.5" font-weight="700" fill="#77C7FF" font-family="Menlo, Consolas, monospace"></text>
+</g>
+<g class="node"><title>email_confirmations</title>
+<rect x="696" y="323" width="260" height="180" rx="11" fill="#101A2C" stroke="#315F86" stroke-width="1.6"/>
+<rect x="696" y="323" width="260" height="48" rx="10" fill="#102B44" stroke="none" stroke-width="1.6"/>
+<text x="710" y="353" text-anchor="start" font-size="18.6" font-weight="700" fill="#77C7FF" font-family="Menlo, Consolas, monospace" letter-spacing="-0.5">email_confirmations</text>
+<text x="709" y="398" text-anchor="start" font-size="16.7" font-weight="400" fill="#EAF1FD" font-family="Menlo, Consolas, monospace">user_id</text>
+<text x="944" y="398" text-anchor="end" font-size="14.5" font-weight="700" fill="#77C7FF" font-family="Menlo, Consolas, monospace">PK FK</text>
+<text x="709" y="427" text-anchor="start" font-size="16.7" font-weight="400" fill="#EAF1FD" font-family="Menlo, Consolas, monospace">digest</text>
+<text x="944" y="427" text-anchor="end" font-size="14.5" font-weight="700" fill="#77C7FF" font-family="Menlo, Consolas, monospace"></text>
+<text x="709" y="456" text-anchor="start" font-size="16.7" font-weight="400" fill="#EAF1FD" font-family="Menlo, Consolas, monospace">created_at</text>
+<text x="944" y="456" text-anchor="end" font-size="14.5" font-weight="700" fill="#77C7FF" font-family="Menlo, Consolas, monospace"></text>
+<text x="709" y="485" text-anchor="start" font-size="16.7" font-weight="400" fill="#EAF1FD" font-family="Menlo, Consolas, monospace">expires_at</text>
+<text x="944" y="485" text-anchor="end" font-size="14.5" font-weight="700" fill="#77C7FF" font-family="Menlo, Consolas, monospace"></text>
+</g>
+<g class="node"><title>oauth_flows</title>
+<rect x="4" y="323" width="260" height="296" rx="11" fill="#101A2C" stroke="#574987" stroke-width="1.6"/>
+<rect x="4" y="323" width="260" height="48" rx="10" fill="#211D3B" stroke="none" stroke-width="1.6"/>
+<text x="18" y="353" text-anchor="start" font-size="18.6" font-weight="700" fill="#BCABFF" font-family="Menlo, Consolas, monospace" letter-spacing="-0.5">oauth_flows</text>
+<text x="17" y="398" text-anchor="start" font-size="16.7" font-weight="400" fill="#EAF1FD" font-family="Menlo, Consolas, monospace">state_digest</text>
+<text x="252" y="398" text-anchor="end" font-size="14.5" font-weight="700" fill="#BCABFF" font-family="Menlo, Consolas, monospace">PK</text>
+<text x="17" y="427" text-anchor="start" font-size="16.7" font-weight="400" fill="#EAF1FD" font-family="Menlo, Consolas, monospace">browser_digest</text>
+<text x="252" y="427" text-anchor="end" font-size="14.5" font-weight="700" fill="#BCABFF" font-family="Menlo, Consolas, monospace"></text>
+<text x="17" y="456" text-anchor="start" font-size="16.7" font-weight="400" fill="#EAF1FD" font-family="Menlo, Consolas, monospace">provider</text>
+<text x="252" y="456" text-anchor="end" font-size="14.5" font-weight="700" fill="#BCABFF" font-family="Menlo, Consolas, monospace">FK</text>
+<text x="17" y="485" text-anchor="start" font-size="16.7" font-weight="400" fill="#EAF1FD" font-family="Menlo, Consolas, monospace">operation</text>
+<text x="252" y="485" text-anchor="end" font-size="14.5" font-weight="700" fill="#BCABFF" font-family="Menlo, Consolas, monospace"></text>
+<text x="17" y="514" text-anchor="start" font-size="16.7" font-weight="400" fill="#EAF1FD" font-family="Menlo, Consolas, monospace">user_id</text>
+<text x="252" y="514" text-anchor="end" font-size="14.5" font-weight="700" fill="#BCABFF" font-family="Menlo, Consolas, monospace">FK ?</text>
+<text x="17" y="543" text-anchor="start" font-size="16.7" font-weight="400" fill="#EAF1FD" font-family="Menlo, Consolas, monospace">nonce</text>
+<text x="252" y="543" text-anchor="end" font-size="14.5" font-weight="700" fill="#BCABFF" font-family="Menlo, Consolas, monospace"></text>
+<text x="17" y="572" text-anchor="start" font-size="16.7" font-weight="400" fill="#EAF1FD" font-family="Menlo, Consolas, monospace">pkce</text>
+<text x="252" y="572" text-anchor="end" font-size="14.5" font-weight="700" fill="#BCABFF" font-family="Menlo, Consolas, monospace"></text>
+<text x="17" y="601" text-anchor="start" font-size="16.7" font-weight="400" fill="#EAF1FD" font-family="Menlo, Consolas, monospace">expires_at</text>
+<text x="252" y="601" text-anchor="end" font-size="14.5" font-weight="700" fill="#BCABFF" font-family="Menlo, Consolas, monospace"></text>
+</g>
+<g class="node"><title>provider_identities</title>
+<rect x="332" y="323" width="296" height="180" rx="11" fill="#101A2C" stroke="#23685F" stroke-width="1.6"/>
+<rect x="332" y="323" width="296" height="48" rx="10" fill="#0C2C2D" stroke="none" stroke-width="1.6"/>
+<text x="346" y="353" text-anchor="start" font-size="18.6" font-weight="700" fill="#57E3C0" font-family="Menlo, Consolas, monospace" letter-spacing="-0.5">provider_identities</text>
+<text x="345" y="398" text-anchor="start" font-size="16.7" font-weight="400" fill="#EAF1FD" font-family="Menlo, Consolas, monospace">provider</text>
+<text x="616" y="398" text-anchor="end" font-size="14.5" font-weight="700" fill="#57E3C0" font-family="Menlo, Consolas, monospace">PK FK</text>
+<text x="345" y="427" text-anchor="start" font-size="16.7" font-weight="400" fill="#EAF1FD" font-family="Menlo, Consolas, monospace">subject</text>
+<text x="616" y="427" text-anchor="end" font-size="14.5" font-weight="700" fill="#57E3C0" font-family="Menlo, Consolas, monospace">PK</text>
+<text x="345" y="456" text-anchor="start" font-size="16.7" font-weight="400" fill="#EAF1FD" font-family="Menlo, Consolas, monospace">user_id</text>
+<text x="616" y="456" text-anchor="end" font-size="14.5" font-weight="700" fill="#57E3C0" font-family="Menlo, Consolas, monospace">FK</text>
+<text x="345" y="485" text-anchor="start" font-size="16.7" font-weight="400" fill="#EAF1FD" font-family="Menlo, Consolas, monospace">user_id + provider</text>
+<text x="616" y="485" text-anchor="end" font-size="14.5" font-weight="700" fill="#57E3C0" font-family="Menlo, Consolas, monospace">UQ</text>
+</g>
+<g class="node"><title>service_providers</title>
+<rect x="332" y="605" width="296" height="93" rx="11" fill="#101A2C" stroke="#23685F" stroke-width="1.6"/>
+<rect x="332" y="605" width="296" height="48" rx="10" fill="#0C2C2D" stroke="none" stroke-width="1.6"/>
+<text x="346" y="635" text-anchor="start" font-size="18.6" font-weight="700" fill="#57E3C0" font-family="Menlo, Consolas, monospace" letter-spacing="-0.5">service_providers</text>
+<text x="345" y="680" text-anchor="start" font-size="16.7" font-weight="400" fill="#EAF1FD" font-family="Menlo, Consolas, monospace">name</text>
+<text x="616" y="680" text-anchor="end" font-size="14.5" font-weight="700" fill="#57E3C0" font-family="Menlo, Consolas, monospace">PK</text>
+</g>
+<path d="M264 85 332 85" stroke="#77C7FF" fill="none" stroke-width="2.3" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M273.0 76.0 273.0 94.0" stroke="#77C7FF" fill="none" stroke-width="2.3" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="287.0" cy="85.0" r="5.7" fill="#101A2C" stroke="#77C7FF" stroke-width="2.3"/>
+<path d="M323.0 94.0 323.0 76.0" stroke="#77C7FF" fill="none" stroke-width="2.3" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M313.0 94.0 313.0 76.0" stroke="#77C7FF" fill="none" stroke-width="2.3" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M628 85 696 85" stroke="#77C7FF" fill="none" stroke-width="2.3" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M637.0 76.0 637.0 94.0" stroke="#77C7FF" fill="none" stroke-width="2.3" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M647.0 76.0 647.0 94.0" stroke="#77C7FF" fill="none" stroke-width="2.3" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M687.0 94.0 687.0 76.0" stroke="#77C7FF" fill="none" stroke-width="2.3" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="673.0" cy="85.0" r="5.7" fill="#101A2C" stroke="#77C7FF" stroke-width="2.3"/>
+<path d="M826 190 826 323" stroke="#77C7FF" fill="none" stroke-width="2.3" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M835.0 199.0 817.0 199.0" stroke="#77C7FF" fill="none" stroke-width="2.3" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M835.0 209.0 817.0 209.0" stroke="#77C7FF" fill="none" stroke-width="2.3" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M817.0 314.0 835.0 314.0" stroke="#77C7FF" fill="none" stroke-width="2.3" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="826.0" cy="300.0" r="5.7" fill="#101A2C" stroke="#77C7FF" stroke-width="2.3"/>
+<path d="M480 219 480 323" stroke="#57E3C0" fill="none" stroke-width="2.3" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M489.0 228.0 471.0 228.0" stroke="#57E3C0" fill="none" stroke-width="2.3" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M489.0 238.0 471.0 238.0" stroke="#57E3C0" fill="none" stroke-width="2.3" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M471.0 323.0 480.0 308.0 489.0 323.0" stroke="#57E3C0" fill="none" stroke-width="2.3" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="480.0" cy="300.0" r="5.7" fill="#101A2C" stroke="#57E3C0" stroke-width="2.3"/>
+<path d="M332 177 298 177 298 513 264 513" stroke="#BCABFF" fill="none" stroke-width="2.3" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M323.0 186.0 323.0 168.0" stroke="#BCABFF" fill="none" stroke-width="2.3" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="309.0" cy="177.0" r="5.7" fill="#101A2C" stroke="#BCABFF" stroke-width="2.3"/>
+<path d="M264.0 504.0 279.0 513.0 264.0 522.0" stroke="#BCABFF" fill="none" stroke-width="2.3" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="287.0" cy="513.0" r="5.7" fill="#101A2C" stroke="#BCABFF" stroke-width="2.3"/>
+<path d="M480 503 480 605" stroke="#57E3C0" fill="none" stroke-width="2.3" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M489.0 503.0 480.0 518.0 471.0 503.0" stroke="#57E3C0" fill="none" stroke-width="2.3" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="480.0" cy="526.0" r="5.7" fill="#101A2C" stroke="#57E3C0" stroke-width="2.3"/>
+<path d="M471.0 596.0 489.0 596.0" stroke="#57E3C0" fill="none" stroke-width="2.3" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M471.0 586.0 489.0 586.0" stroke="#57E3C0" fill="none" stroke-width="2.3" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M134 619 134 660 332 660" stroke="#BCABFF" fill="none" stroke-width="2.3" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M143.0 619.0 134.0 634.0 125.0 619.0" stroke="#BCABFF" fill="none" stroke-width="2.3" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="134.0" cy="642.0" r="5.7" fill="#101A2C" stroke="#BCABFF" stroke-width="2.3"/>
+<path d="M323.0 669.0 323.0 651.0" stroke="#BCABFF" fill="none" stroke-width="2.3" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M313.0 669.0 313.0 651.0" stroke="#BCABFF" fill="none" stroke-width="2.3" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="498" y="278" text-anchor="start" font-size="16" font-weight="700" fill="#57E3C0">owns</text>
+<text x="841" y="258" text-anchor="start" font-size="16" font-weight="700" fill="#77C7FF">confirms</text>
+<g class="node"><title>usernames</title>
+<rect x="696" y="545" width="260" height="153" rx="11" fill="#101A2C" stroke="#315F86" stroke-width="1.6"/>
+<rect x="696" y="545" width="260" height="48" rx="10" fill="#102B44"/>
+<g font-family="Menlo, Consolas, monospace" fill="#77C7FF" font-weight="700">
+<text x="710" y="575" font-size="18.6">usernames</text>
+<text x="944" y="630" text-anchor="end" font-size="14.5">PK FK</text>
+<text x="944" y="663" text-anchor="end" font-size="14.5">UQ</text>
+<text x="709" y="630" font-size="16.7" font-weight="400" fill="#EAF1FD">user_id</text>
+<text x="709" y="663" font-size="16.7" font-weight="400" fill="#EAF1FD">username</text>
+</g>
+<path d="M628 177 H662 V624 H696 M637 168 V186 M647 168 V186 M687 615 V633" stroke="#77C7FF" fill="none" stroke-width="2.3" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="673" cy="624" r="5.7" fill="#101A2C" stroke="#77C7FF" stroke-width="2.3"/>
+</g>
+<path d="M5 727 955 727" stroke="#425676" fill="none" stroke-width="1.4" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M12 763 67 763" stroke="#A7B8D1" fill="none" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M58 772 58 754" stroke="#A7B8D1" fill="none" stroke-width="2.3" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M48 772 48 754" stroke="#A7B8D1" fill="none" stroke-width="2.3" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="86" y="769" text-anchor="start" font-size="19" font-weight="700" fill="#EAF1FD">exactly one</text>
+<path d="M363 763 418 763" stroke="#A7B8D1" fill="none" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M409 772 409 754" stroke="#A7B8D1" fill="none" stroke-width="2.3" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="395" cy="763" r="5.7" fill="#101A2C" stroke="#A7B8D1" stroke-width="2.3"/>
+<text x="437" y="769" text-anchor="start" font-size="19" font-weight="700" fill="#EAF1FD">zero or one</text>
+<path d="M639 763 694 763" stroke="#A7B8D1" fill="none" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M694 772 679 763 694 754" stroke="#A7B8D1" fill="none" stroke-width="2.3" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="671" cy="763" r="5.7" fill="#101A2C" stroke="#A7B8D1" stroke-width="2.3"/>
+<text x="713" y="769" text-anchor="start" font-size="19" font-weight="700" fill="#EAF1FD">zero or many</text>
+<text x="480" y="814" text-anchor="middle" font-size="18" font-weight="400" fill="#A7B8D1" font-family="Menlo, Consolas, monospace">PK   primary key    ·    FK   foreign key    ·    UQ   unique    ·    ?   nullable</text>
+</g>
+<path d="M4 943 956 943" stroke="#24354D" fill="none" stroke-width="1.4" stroke-linejoin="round" stroke-linecap="round"/>
+<g class="node"><title>PRIMARY KEY · (provider, subject) → user_id</title>
+<rect x="5" y="962" width="463" height="78" rx="10" fill="#101A2C" stroke="#23685F" stroke-width="1.6"/>
+<text x="236.5" y="997.0" text-anchor="middle" font-size="22" font-weight="700" fill="#57E3C0">PRIMARY KEY</text>
+<text x="236.5" y="1023.0" text-anchor="middle" font-size="18.5" font-weight="400" fill="#EAF1FD" font-family="Menlo, Consolas, monospace">(provider, subject) → user_id</text>
+</g>
+<g class="node"><title>UNIQUE · (user_id, provider) → subject</title>
+<rect x="492" y="962" width="463" height="78" rx="10" fill="#101A2C" stroke="#23685F" stroke-width="1.6"/>
+<text x="723.5" y="997.0" text-anchor="middle" font-size="22" font-weight="700" fill="#57E3C0">UNIQUE</text>
+<text x="723.5" y="1023.0" text-anchor="middle" font-size="18.5" font-weight="400" fill="#EAF1FD" font-family="Menlo, Consolas, monospace">(user_id, provider) → subject</text>
+</g>
+</svg>

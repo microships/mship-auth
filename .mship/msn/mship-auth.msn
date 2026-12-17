@@ -1,0 +1,1374 @@
+msn "2.1.0"
+
+// mship-auth  ·  MSP 0.1.2  ·  MSA 0.2.0-draft.1
+// One input per entry, one output per required contract. HTTP replies stay
+// on the initiating exchange. Keys and paths come from ../configs/.
+// This is the union of supported routes. Development is local. Apple and
+// Facebook illustrate opt-in bindings. A reader only serves verifyToken
+// and readProfile. No environment is expected to enable every route.
+ship mshipAuth {
+  label: "mship-auth  ·  IAM"
+  shape: [3, 1]
+  symbols: true
+
+  // 01   Contracts   /   18 provided, 7 required
+  input development { sub: "development" }  // GET /
+  input confirmationPage { sub: "confirmationPage" }  // GET /v1/iam/email/confirm
+  input requestConfirmation { sub: "requestConfirmation" }  // POST /v1/iam/email/confirmation
+  input register { sub: "register" }  // POST /v1/iam/local/register
+  input attachEmail { sub: "attachEmail" }  // POST /v1/iam/local/email
+  input confirmEmail { sub: "confirmEmail" }  // POST /v1/iam/email/confirm
+  input setUsername { sub: "setUsername" }  // POST /v1/iam/local/username
+  input setupPassword { sub: "setupPassword" }  // POST /v1/iam/local/password
+  input authenticate { sub: "authenticate" }  // POST /v1/iam/local/authenticate
+  input login { sub: "login" }  // GET /v1/iam/{provider}/start
+  input providerAction { sub: "providerAction" }  // GET /v1/iam/{provider}/{operation}/start
+  input linkProvider { sub: "linkProvider" }  // POST /v1/iam/{provider}/link
+  input providerCallback { sub: "providerCallback" }  // GET /v1/iam/{provider}/callback
+  input appleCallback { sub: "appleCallback" }  // POST /v1/iam/apple/callback
+  input jwks { sub: "jwks" }  // GET /.well-known/jwks.json
+  input verifyToken { sub: "verifyToken" }  // GET /v1/token/verify
+  input updateProfile { sub: "updateProfile" }  // PATCH /v1/users/me
+  input readProfile { sub: "readProfile" }  // GET /v1/users/me
+
+  output confirmationMail { sub: "confirmationMail" }  // ConfirmationMail · send
+  output identityStore { sub: "identityStore" }  // IdentityStore · register, authenticate, confirm, saveIntent, consumeIntent, findOrCreate, link, updateProfile
+  output google { sub: "google" }  // Google · issue, exchange
+  output facebook { sub: "facebook" }  // Facebook · issue, exchange
+  output apple { sub: "apple" }  // Apple · issue, exchange
+  output accessToken { sub: "accessToken" }  // AccessToken · issue, verify, jwks
+  output profileStore { sub: "profileStore" }  // ProfileStore · project, read
+
+  // 02   IN   /   internal/in/httpapi and pkg/authhttp
+  // Repeated wrappers denote the same per-IP limiter and the same four
+  // Argon2 slots. The auth wrapper requires Bearer. Its first operation
+  // uses accessToken before claims or user data can be used.
+  area IN {
+    space: local
+    label: "IN  /  HTTP"
+    at: [0, 0] span: [1, 1]
+    shape: [2, 18] scale: expand
+    pin requestConfirmation { side: east offset: 146 }
+    pin register { side: east offset: 201 }
+    pin attachEmail { side: east offset: 255 }
+    pin confirmEmail { side: east offset: 310 }
+    pin setUsername { side: east offset: 364 }
+    pin setupPassword { side: east offset: 419 }
+    pin authenticate { side: east offset: 473 }
+    pin login { side: east offset: 527 }
+    pin providerAction { side: east offset: 582 }
+    pin linkProvider { side: east offset: 636 }
+    pin providerCallback { side: east offset: 690 }
+    pin appleCallback { side: east offset: 745 }
+    pin jwks { side: east offset: 799 }
+    pin verifyToken { side: east offset: 854 }
+    pin updateProfile { side: east offset: 908 }
+    pin readProfile { side: east offset: 962 }
+
+    area views {
+      space: local
+      label: "HTML  /  No writes"
+      at: [0, 0] span: [2, 2]
+      shape: [2, 2] scale: iso
+      i developmentIn { at: [0, 0] kind: query sub: "GET /" port: in }
+      c developmentHTTP { at: [1, 0] kind: handler sub: "Local console" }
+      i confirmationPageIn { at: [0, 1] kind: query sub: "GET · code" port: in }
+      f confirmationPageHTTP { at: [1, 1] kind: rate_limiter stack: left
+        c render { kind: handler sub: "Confirm form" }
+      }
+      developmentIn -> developmentHTTP
+      confirmationPageIn -> confirmationPageHTTP
+    }
+
+    // POST /v1/iam/email/confirmation
+    i requestConfirmationIn { at: [0, 2] kind: command sub: "POST · Email" port: in }
+    f requestConfirmationHTTP { at: [1, 2] stack: left kind: rate_limiter
+      c handleRequestConfirmation { kind: handler sub: "Resend" }
+    }
+    requestConfirmationIn -> requestConfirmationHTTP -> requestConfirmation
+
+    // POST /v1/iam/local/register
+    i registerIn { at: [0, 3] kind: command sub: "POST · Credentials" port: in }
+    f registerHTTP { at: [1, 3] stack: left kind: rate_limiter
+      f registerSemaphore { kind: semaphore
+        c handleRegister { kind: handler sub: "Register" }
+      }
+    }
+    registerIn -> registerHTTP -> register
+
+    // POST /v1/iam/local/email
+    i attachEmailIn { at: [0, 4] kind: command sub: "POST · Setup + email" port: in }
+    f attachEmailHTTP { at: [1, 4] stack: left kind: rate_limiter
+      f attachEmailAuth { kind: auth
+        c handleAttachEmail { kind: handler sub: "Attach email" }
+      }
+    }
+    attachEmailIn -> attachEmailHTTP -> attachEmail
+
+    // POST /v1/iam/email/confirm
+    i confirmEmailIn { at: [0, 5] kind: command sub: "POST · User + code" port: in }
+    f confirmEmailHTTP { at: [1, 5] stack: left kind: rate_limiter
+      c handleConfirmEmail { kind: handler sub: "Confirm" }
+    }
+    confirmEmailIn -> confirmEmailHTTP -> confirmEmail
+
+    // POST /v1/iam/local/username
+    i setUsernameIn { at: [0, 6] kind: command sub: "POST · Username" port: in }
+    f setUsernameHTTP { at: [1, 6] stack: left kind: rate_limiter
+      f setUsernameAuth { kind: auth
+        c handleSetUsername { kind: handler sub: "Claim name" }
+      }
+    }
+    setUsernameIn -> setUsernameHTTP -> setUsername
+
+    // POST /v1/iam/local/password
+    i setupPasswordIn { at: [0, 7] kind: command sub: "POST · Password" port: in }
+    f setupPasswordHTTP { at: [1, 7] stack: left kind: rate_limiter
+      f setupPasswordAuth { kind: auth
+        f setupPasswordSemaphore { kind: semaphore
+          c handleSetupPassword { kind: handler sub: "Begin setup" }
+        }
+      }
+    }
+    setupPasswordIn -> setupPasswordHTTP -> setupPassword
+
+    // POST /v1/iam/local/authenticate
+    i authenticateIn { at: [0, 8] kind: command sub: "POST · Credentials" port: in }
+    f authenticateHTTP { at: [1, 8] stack: left kind: rate_limiter
+      f authenticateSemaphore { kind: semaphore
+        c handleAuthenticate { kind: handler sub: "Sign in" }
+      }
+    }
+    authenticateIn -> authenticateHTTP -> authenticate
+
+    // GET /v1/iam/{provider}/start
+    i loginIn { at: [0, 9] kind: command sub: "GET · Provider" port: in }
+    f loginHTTP { at: [1, 9] stack: left kind: rate_limiter
+      c handleLogin { kind: handler sub: "Continue" }
+    }
+    loginIn -> loginHTTP -> login
+
+    // GET /v1/iam/{provider}/{operation}/start
+    i providerActionIn { at: [0, 10] kind: command sub: "GET · Action alias" port: in }
+    f providerActionHTTP { at: [1, 10] stack: left kind: rate_limiter
+      c handleProviderAction { kind: handler sub: "Continue" }
+    }
+    providerActionIn -> providerActionHTTP -> providerAction
+
+    // POST /v1/iam/{provider}/link
+    i linkProviderIn { at: [0, 11] kind: command sub: "POST · Provider" port: in }
+    f linkProviderHTTP { at: [1, 11] stack: left kind: rate_limiter
+      f linkProviderAuth { kind: auth
+        c handleLinkProvider { kind: handler sub: "Begin link" }
+      }
+    }
+    linkProviderIn -> linkProviderHTTP -> linkProvider
+
+    // GET /v1/iam/{provider}/callback
+    i providerCallbackIn { at: [0, 12] kind: command sub: "GET · Query + cookie" port: in }
+    f providerCallbackHTTP { at: [1, 12] stack: left kind: rate_limiter
+      c handleProviderCallback { kind: handler sub: "GET callback" }
+    }
+    providerCallbackIn -> providerCallbackHTTP -> providerCallback
+
+    // POST /v1/iam/apple/callback
+    i appleCallbackIn { at: [0, 13] kind: command sub: "POST · Form + cookie" port: in }
+    f appleCallbackHTTP { at: [1, 13] stack: left kind: rate_limiter
+      c handleAppleCallback { kind: handler sub: "Form POST" }
+    }
+    appleCallbackIn -> appleCallbackHTTP -> appleCallback
+
+    // GET /.well-known/jwks.json
+    i jwksIn { at: [0, 14] kind: query sub: "GET · Key set" port: in }
+    c jwksHTTP { at: [1, 14] kind: handler sub: "Public keys" }
+    jwksIn -> jwksHTTP -> jwks
+
+    // GET /v1/token/verify
+    i verifyTokenIn { at: [0, 15] kind: query sub: "GET · Bearer" port: in }
+    f verifyTokenHTTP { at: [1, 15] stack: left kind: auth
+      c handleVerifyToken { kind: handler sub: "Verify token" }
+    }
+    verifyTokenIn -> verifyTokenHTTP -> verifyToken
+
+    // PATCH /v1/users/me
+    i updateProfileIn { at: [0, 16] kind: command sub: "PATCH · If-Match" port: in }
+    f updateProfileHTTP { at: [1, 16] stack: left kind: auth
+      c handleUpdateProfile { kind: handler sub: "Edit profile" }
+    }
+    updateProfileIn -> updateProfileHTTP -> updateProfile
+
+    // GET /v1/users/me
+    i readProfileIn { at: [0, 17] kind: query sub: "GET · Profile" port: in }
+    f readProfileHTTP { at: [1, 17] stack: left kind: auth
+      c handleReadProfile { kind: handler sub: "Load profile" }
+    }
+    readProfileIn -> readProfileHTTP -> readProfile
+  }
+
+  development -> IN.views.developmentIn
+  confirmationPage -> IN.views.confirmationPageIn
+  requestConfirmation -> IN.requestConfirmationIn
+  register -> IN.registerIn
+  attachEmail -> IN.attachEmailIn
+  confirmEmail -> IN.confirmEmailIn
+  setUsername -> IN.setUsernameIn
+  setupPassword -> IN.setupPasswordIn
+  authenticate -> IN.authenticateIn
+  login -> IN.loginIn
+  providerAction -> IN.providerActionIn
+  linkProvider -> IN.linkProviderIn
+  providerCallback -> IN.providerCallbackIn
+  appleCallback -> IN.appleCallbackIn
+  jwks -> IN.jwksIn
+  verifyToken -> IN.verifyTokenIn
+  updateProfile -> IN.updateProfileIn
+  readProfile -> IN.readProfileIn
+
+  // 03   CORE   /   local IAM, federated IAM, tokens and users
+  // HTTP success codes mark observable outcomes. The HTTP handlers serialize
+  // them. The service and rule nodes describe the corresponding use cases.
+  // A resend requires a pending address outside its one-minute cooldown.
+  // Google uses nonce + PKCE, Apple a nonce, Facebook an empty proof.
+  // Branches to OUT are synchronous calls with an explicit return channel.
+  // Continue and Link are selected by the saved intent at callback time.
+  // Link never issues a token. Both callback transports can complete either mode.
+  area CORE {
+    space: local
+    label: "CORE  /  Auth"
+    at: [1, 0] span: [1, 1]
+    shape: [1, 18] scale: expand
+    pin requestConfirmation { side: west offset: 146 }
+    pin register { side: west offset: 201 }
+    pin attachEmail { side: west offset: 255 }
+    pin confirmEmail { side: west offset: 310 }
+    pin setUsername { side: west offset: 364 }
+    pin setupPassword { side: west offset: 419 }
+    pin authenticate { side: west offset: 473 }
+    pin login { side: west offset: 527 }
+    pin providerAction { side: west offset: 582 }
+    pin linkProvider { side: west offset: 636 }
+    pin providerCallback { side: west offset: 690 }
+    pin appleCallback { side: west offset: 745 }
+    pin jwks { side: west offset: 799 }
+    pin verifyToken { side: west offset: 854 }
+    pin updateProfile { side: west offset: 908 }
+    pin readProfile { side: west offset: 962 }
+    pin localConfirmationMail { side: east offset: 39 }
+    pin localIdentityStore { side: east offset: 194 }
+    pin localAccessToken { side: east offset: 277 }
+    pin credentialsIdentityStore { side: east offset: 417 }
+    pin credentialsAccessToken { side: east offset: 478 }
+    pin federatedIdentityStore { side: east offset: 542 }
+    pin federatedProvider { side: east offset: 638 }
+    pin federatedAccessToken { side: east offset: 733 }
+    pin resourcesAccessToken { side: east offset: 814 }
+    pin resourcesIdentityStore { side: east offset: 900 }
+    pin resourcesProfileStore { side: east offset: 975 }
+
+    area local {
+      space: local
+      label: "Local IAM  /  Email"
+      at: [0, 0] span: [1, 6]
+      shape: [5, 6] scale: expand
+      pin requestConfirmation { side: west offset: 421 }
+      pin register { side: west offset: 602 }
+      pin attachEmail { side: west offset: 779 }
+      pin confirmEmail { side: west offset: 959 }
+      pin confirmationMailCall { side: east offset: 117 }
+      pin identityStoreCall { side: east offset: 583 }
+      pin accessTokenCall { side: east offset: 830 }
+
+      c address { at: [0, 2] kind: mapper sub: "Parse email" }
+      c challenge { at: [1, 1] kind: builder sub: "Code + SHA-256" }
+      c prepare { at: [2, 1] kind: service sub: "Prepare · 30 min" }
+      c eligible { at: [2, 0] kind: rule sub: "Eligible email" }
+      c url { at: [3, 0] kind: builder sub: "Confirm URL" }
+      c send { at: [4, 0] kind: service sub: "Send link" }
+      c registration { at: [0, 3] kind: validator sub: "Name + password" }
+      c hash { at: [1, 3] kind: service sub: "Argon2id" }
+      c create { at: [3, 3] kind: service sub: "Create local" }
+      c recent { at: [1, 4] kind: rule sub: "Age ≤ 5 min" }
+      c setup { at: [2, 4] kind: validator sub: "Setup ID + email" }
+      c attach { at: [3, 4] kind: service sub: "Attach once" }
+      c validate { at: [0, 5] kind: validator sub: "User ID + code" }
+      c digest { at: [1, 5] kind: mapper sub: "SHA-256" }
+      c consume { at: [2, 5] kind: service sub: "Confirm once" }
+      c verified { at: [4, 5] kind: builder sub: "204 · no body" }
+      f claims { at: [0, 4] kind: auth sub: "Verify JWT" }
+      c delivery { at: [4, 1] kind: builder sub: "202 · accepted" }
+
+      requestConfirmation -> address -> challenge -> prepare -> eligible geometry { from: east to: east } -> url -> send -> delivery geometry { from: west to: west }
+      register -> registration -> hash -> create -> address
+      attachEmail -> claims -> recent -> setup -> attach -> address
+      confirmEmail -> validate -> digest -> consume -> verified
+
+      prepare -> identityStoreCall { fwd { tau: req(Identity) } rev { tau: res(Record) } }
+      send -> confirmationMailCall { fwd { tau: cmd(SendLink) } rev { tau: res(Delivery) } }
+      create -> identityStoreCall { fwd { tau: req(Identity) } rev { tau: res(Record) } }
+      attach -> identityStoreCall { fwd { tau: req(Identity) } rev { tau: res(Record) } }
+      consume -> identityStoreCall { fwd { tau: req(Identity) } rev { tau: res(Record) } }
+      claims -> accessTokenCall { fwd { tau: req(Token) } rev { tau: res(TokenData) } }
+    }
+
+    requestConfirmation -> local.requestConfirmation
+    register -> local.register
+    attachEmail -> local.attachEmail
+    confirmEmail -> local.confirmEmail
+    local.confirmationMailCall -> localConfirmationMail { fwd { tau: cmd(SendLink) } rev { tau: res(Delivery) } }
+    local.identityStoreCall -> localIdentityStore { fwd { tau: req(Identity) } rev { tau: res(Record) } }
+    local.accessTokenCall -> localAccessToken { fwd { tau: req(Token) } rev { tau: res(TokenData) } }
+
+    area credentials {
+      space: local
+      label: "Local IAM  /  Credentials"
+      at: [0, 6] span: [1, 3]
+      shape: [5, 3] scale: expand
+      pin setUsername { side: west offset: 192 }
+      pin setupPassword { side: west offset: 525 }
+      pin authenticate { side: west offset: 851 }
+      pin identityStoreCall { side: east offset: 500 }
+      pin accessTokenCall { side: east offset: 867 }
+
+      f claims { at: [0, 0] kind: auth sub: "Verify JWT" }
+      c recent { at: [1, 0] kind: rule sub: "Age ≤ 5 min" }
+      c username { at: [2, 0] kind: mapper sub: "Parse username" }
+      c claim { at: [3, 0] kind: service sub: "Claim name" }
+      c claimed { at: [4, 0] kind: builder sub: "204 · claimed" }
+      c validate { at: [1, 1] kind: validator sub: "Repeat password" }
+      c ttl { at: [2, 1] kind: rule sub: "Session or 10 min" }
+      c stage { at: [3, 1] kind: service sub: "Save Argon2id" }
+      c receipt { at: [4, 1] kind: builder sub: "200 · setup ID" }
+      c userfield { at: [0, 2] kind: mapper sub: "Name or email" }
+      c lookup { at: [1, 2] kind: service sub: "Find local" }
+      c confirmed { at: [2, 2] kind: rule sub: "Confirmed email" }
+      c match { at: [3, 2] kind: validator sub: "Verify Argon2id" }
+      c issue { at: [4, 2] kind: service sub: "200 · issue JWT" }
+
+      setUsername -> claims -> recent -> username -> claim -> claimed
+      setupPassword -> claims
+      recent -> validate -> ttl -> stage -> receipt
+      authenticate -> userfield -> lookup -> confirmed -> match -> issue
+
+      claims -> accessTokenCall { fwd { tau: req(Token) } rev { tau: res(TokenData) } }
+      claim -> identityStoreCall { fwd { tau: req(Identity) } rev { tau: res(Record) } }
+      stage -> identityStoreCall { fwd { tau: req(Identity) } rev { tau: res(Record) } }
+      lookup -> identityStoreCall { fwd { tau: req(Identity) } rev { tau: res(Record) } }
+      issue -> accessTokenCall { fwd { tau: req(Token) } rev { tau: res(TokenData) } }
+    }
+
+    setUsername -> credentials.setUsername
+    setupPassword -> credentials.setupPassword
+    authenticate -> credentials.authenticate
+    credentials.identityStoreCall -> credentialsIdentityStore { fwd { tau: req(Identity) } rev { tau: res(Record) } }
+    credentials.accessTokenCall -> credentialsAccessToken { fwd { tau: req(Token) } rev { tau: res(TokenData) } }
+
+    area federated {
+      space: local
+      label: "Federated IAM  /  Start and finish"
+      at: [0, 9] span: [1, 5]
+      shape: [5, 5] scale: expand
+      pin login { side: west offset: 76 }
+      pin providerAction { side: west offset: 289 }
+      pin linkProvider { side: west offset: 498 }
+      pin providerCallback { side: west offset: 707 }
+      pin appleCallback { side: west offset: 920 }
+      pin identityStoreCall { side: east offset: 150 }
+      pin providerCall { side: east offset: 496 }
+      pin accessTokenCall { side: east offset: 840 }
+
+      c continueLogin { at: [0, 0] kind: rule sub: "Continue" }
+      c alias { at: [0, 1] kind: mapper sub: "Alias to Continue" }
+      f claims { at: [0, 2] kind: auth sub: "Verify JWT" }
+      c recent { at: [1, 2] kind: rule sub: "Age ≤ 5 min" }
+      c link { at: [2, 2] kind: rule sub: "Bind subject" }
+      c initiate { at: [1, 0] kind: builder sub: "State + browser" }
+      c lifetime { at: [1, 1] kind: rule sub: "TTL ≤ 10 min" }
+      c challenge { at: [2, 1] kind: service sub: "URL + proof" }
+      c save { at: [3, 1] kind: service sub: "Save intent" }
+      c redirect { at: [4, 0] kind: builder sub: "303 · cookie" }
+      c linkURL { at: [4, 1] kind: builder sub: "200 · link URL" }
+      c query { at: [0, 3] kind: validator sub: "State + cookie" }
+      c form { at: [0, 4] kind: validator sub: "Apple form POST" }
+      c consume { at: [1, 3] kind: service sub: "Consume intent" }
+      c exchange { at: [2, 3] kind: service sub: "Code + proof" }
+      c subject { at: [2, 4] kind: validator sub: "Provider subject" }
+      c resolve { at: [3, 3] kind: service sub: "Find or create" }
+      c attach { at: [3, 4] kind: service sub: "Find or link" }
+      c issue { at: [4, 3] kind: service sub: "200 · issue JWT" }
+      c linked { at: [4, 4] kind: builder sub: "200 · linked" }
+
+      login -> continueLogin -> initiate -> lifetime -> challenge -> save -> redirect
+      providerAction -> alias -> continueLogin geometry { from: east to: east }
+      linkProvider -> claims -> recent -> link -> initiate geometry { from: east to: east }
+      save -> linkURL
+      providerCallback -> query -> consume -> exchange -> subject geometry { from: east to: east } -> resolve -> issue
+      appleCallback -> form -> consume geometry { from: east to: west }
+      subject -> attach -> linked
+
+      claims -> accessTokenCall { fwd { tau: req(Token) } rev { tau: res(TokenData) } }
+      challenge -> providerCall { fwd { tau: req(Provider) } rev { tau: res(Proof) } }
+      save -> identityStoreCall { fwd { tau: req(Identity) } rev { tau: res(Record) } }
+      consume -> identityStoreCall { fwd { tau: req(Identity) } rev { tau: res(Record) } }
+      exchange -> providerCall { fwd { tau: req(Provider) } rev { tau: res(Proof) } }
+      resolve -> identityStoreCall { fwd { tau: req(Identity) } rev { tau: res(Record) } }
+      attach -> identityStoreCall { fwd { tau: req(Identity) } rev { tau: res(Record) } }
+      issue -> accessTokenCall { fwd { tau: req(Token) } rev { tau: res(TokenData) } }
+    }
+
+    login -> federated.login
+    providerAction -> federated.providerAction
+    linkProvider -> federated.linkProvider
+    providerCallback -> federated.providerCallback
+    appleCallback -> federated.appleCallback
+    federated.identityStoreCall -> federatedIdentityStore { fwd { tau: req(Identity) } rev { tau: res(Record) } }
+    federated.providerCall -> federatedProvider { fwd { tau: req(Provider) } rev { tau: res(Proof) } }
+    federated.accessTokenCall -> federatedAccessToken { fwd { tau: req(Token) } rev { tau: res(TokenData) } }
+
+    area resources {
+      space: local
+      label: "Access tokens  /  Profiles"
+      at: [0, 14] span: [1, 4]
+      shape: [5, 4] scale: expand
+      pin jwks { side: west offset: 110 }
+      pin verifyToken { side: west offset: 371 }
+      pin updateProfile { side: west offset: 627 }
+      pin readProfile { side: west offset: 883 }
+      pin accessTokenCall { side: east offset: 162 }
+      pin identityStoreCall { side: east offset: 550 }
+      pin profileStoreCall { side: east offset: 888 }
+
+      c keys { at: [0, 0] kind: service sub: "Active + retained" }
+      c keySet { at: [2, 0] kind: builder sub: "JWKS · 60 s" }
+      f verify { at: [0, 1] kind: auth sub: "Verify JWT" }
+      c claims { at: [2, 1] kind: mapper sub: "Subject + times" }
+      c response { at: [4, 1] kind: builder sub: "200 · claims" }
+      c version { at: [1, 2] kind: validator sub: "If-Match" }
+      c name { at: [2, 2] kind: validator sub: "Display name" }
+      c cas { at: [3, 2] kind: service sub: "CAS + change" }
+      c user { at: [1, 3] kind: validator sub: "Parse subject" }
+      c read { at: [3, 3] kind: service sub: "Read projection" }
+      c etag { at: [4, 3] kind: builder sub: "Profile + ETag" }
+
+      jwks -> keys -> keySet
+      verifyToken -> verify -> claims -> response
+      updateProfile -> verify -> version -> name -> cas -> etag
+      readProfile -> verify -> user -> read -> etag
+
+      keys -> accessTokenCall { fwd { tau: req(Token) } rev { tau: res(TokenData) } }
+      verify -> accessTokenCall { fwd { tau: req(Token) } rev { tau: res(TokenData) } }
+      cas -> identityStoreCall { fwd { tau: req(Identity) } rev { tau: res(Record) } }
+      read -> profileStoreCall { fwd { tau: qry(Profile) } rev { tau: res(Profile) } }
+    }
+
+    jwks -> resources.jwks
+    verifyToken -> resources.verifyToken
+    updateProfile -> resources.updateProfile
+    readProfile -> resources.readProfile
+    resources.accessTokenCall -> resourcesAccessToken { fwd { tau: req(Token) } rev { tau: res(TokenData) } }
+    resources.identityStoreCall -> resourcesIdentityStore { fwd { tau: req(Identity) } rev { tau: res(Record) } }
+    resources.profileStoreCall -> resourcesProfileStore { fwd { tau: qry(Profile) } rev { tau: res(Profile) } }
+  }
+
+  IN.requestConfirmation -> CORE.requestConfirmation
+  IN.register -> CORE.register
+  IN.attachEmail -> CORE.attachEmail
+  IN.confirmEmail -> CORE.confirmEmail
+  IN.setUsername -> CORE.setUsername
+  IN.setupPassword -> CORE.setupPassword
+  IN.authenticate -> CORE.authenticate
+  IN.login -> CORE.login
+  IN.providerAction -> CORE.providerAction
+  IN.linkProvider -> CORE.linkProvider
+  IN.providerCallback -> CORE.providerCallback
+  IN.appleCallback -> CORE.appleCallback
+  IN.jwks -> CORE.jwks
+  IN.verifyToken -> CORE.verifyToken
+  IN.updateProfile -> CORE.updateProfile
+  IN.readProfile -> CORE.readProfile
+
+  // 04   OUT   /   contracts, adapter roles and the read projection
+  // Google uses a local simulator or OIDC. Apple and Facebook are opt-in.
+  // Mail delivery is selected by the environment. SQLite is split across
+  // two files. The worker copies committed changes independently of PATCH.
+  area OUT {
+    space: local
+    label: "OUT  /  Adapters"
+    at: [2, 0] span: [1, 1]
+    shape: [2, 18] scale: expand
+    pin localConfirmationMail { side: west offset: 39 }
+    pin localIdentityStore { side: west offset: 194 }
+    pin localAccessToken { side: west offset: 277 }
+    pin credentialsIdentityStore { side: west offset: 417 }
+    pin credentialsAccessToken { side: west offset: 478 }
+    pin federatedIdentityStore { side: west offset: 542 }
+    pin federatedProvider { side: west offset: 638 }
+    pin federatedAccessToken { side: west offset: 733 }
+    pin resourcesAccessToken { side: west offset: 814 }
+    pin resourcesIdentityStore { side: west offset: 900 }
+    pin resourcesProfileStore { side: west offset: 975 }
+
+    i mail { at: [0, 1] kind: client sub: "Send link" port: out effect: x entity: Email }
+    c delivery { at: [1, 1] kind: adapter sub: "Outbox / relay" }
+    localConfirmationMail -> mail { fwd { tau: cmd(SendLink) } rev { tau: res(Delivery) } }
+    mail -> delivery { fwd { tau: cmd(SendLink) } rev { tau: res(Delivery) } }
+
+    area primary {
+      space: local
+      label: "Identity  /  SQLite"
+      at: [0, 3] span: [2, 7]
+      shape: [2, 5] scale: expand
+      pin localIn { side: west offset: 100 }
+      i local { at: [0, 0] kind: repository sub: "Local accounts" port: out }
+      localIn -> local { fwd { tau: req(Identity) } rev { tau: res(Record) } }
+      local -> store { fwd { tau: req(Identity) } rev { tau: res(Record) } }
+      pin credentialsIn { side: west offset: 300 }
+      i credentials { at: [0, 1] kind: repository sub: "Sign-in / setup" port: out }
+      credentialsIn -> credentials { fwd { tau: req(Identity) } rev { tau: res(Record) } }
+      credentials -> store { fwd { tau: req(Identity) } rev { tau: res(Record) } }
+      pin federatedIn { side: west offset: 500 }
+      i federated { at: [0, 2] kind: repository sub: "Intent + subject" port: out }
+      federatedIn -> federated { fwd { tau: req(Identity) } rev { tau: res(Record) } }
+      federated -> store { fwd { tau: req(Identity) } rev { tau: res(Record) } }
+      pin resourcesIn { side: west offset: 700 }
+      i resources { at: [0, 3] kind: repository sub: "Versioned write" port: out }
+      resourcesIn -> resources { fwd { tau: req(Identity) } rev { tau: res(Record) } }
+      resources -> store { fwd { tau: req(Identity) } rev { tau: res(Record) } }
+      c store { at: [1, 2] kind: database sub: "Primary" }
+      c changes { at: [1, 4] kind: database sub: "Profile changes" effect: w entity: Profile }
+      store -> changes geometry { from: east to: east }
+    }
+    localIdentityStore -> primary.localIn { fwd { tau: req(Identity) } rev { tau: res(Record) } }
+    credentialsIdentityStore -> primary.credentialsIn { fwd { tau: req(Identity) } rev { tau: res(Record) } }
+    federatedIdentityStore -> primary.federatedIn { fwd { tau: req(Identity) } rev { tau: res(Record) } }
+    resourcesIdentityStore -> primary.resourcesIn { fwd { tau: req(Identity) } rev { tau: res(Record) } }
+
+    area providers {
+      space: local
+      label: "OAuth  /  Provider registry"
+      at: [0, 10] span: [2, 3]
+      shape: [3, 3] scale: expand
+      pin request { side: west offset: 500 }
+      f select { at: [0, 1] kind: router sub: "Provider ID" }
+      request -> select { fwd { tau: req(Provider) } rev { tau: res(Proof) } }
+      i google { at: [1, 0] kind: client sub: "Google" port: out }
+      c googleAdapter { at: [2, 0] kind: adapter sub: "Mock / OIDC" }
+      select -> google { fwd { tau: req(Google) } rev { tau: res(GoogleProof) } }
+      google -> googleAdapter { fwd { tau: req(Google) } rev { tau: res(GoogleProof) } }
+      i facebook { at: [1, 1] kind: client sub: "Facebook" port: out }
+      c facebookAdapter { at: [2, 1] kind: adapter sub: "Graph · off" }
+      select -> facebook { fwd { tau: req(Facebook) } rev { tau: res(FacebookProof) } }
+      facebook -> facebookAdapter { fwd { tau: req(Facebook) } rev { tau: res(FacebookProof) } }
+      i apple { at: [1, 2] kind: client sub: "Apple" port: out }
+      c appleAdapter { at: [2, 2] kind: adapter sub: "OIDC · off" }
+      select -> apple { fwd { tau: req(Apple) } rev { tau: res(AppleProof) } }
+      apple -> appleAdapter { fwd { tau: req(Apple) } rev { tau: res(AppleProof) } }
+    }
+    federatedProvider -> providers.request { fwd { tau: req(Provider) } rev { tau: res(Proof) } }
+
+    area tokens {
+      space: local
+      label: "Access tokens  /  Keys"
+      at: [0, 13] span: [2, 3]
+      shape: [2, 1] scale: expand
+      pin jwt { side: west offset: 500 }
+      i contract { at: [0, 0] kind: client sub: "Issue / verify / JWKS" port: out }
+      c keys { at: [1, 0] kind: adapter sub: "RS256" }
+      jwt -> contract { fwd { tau: req(Token) } rev { tau: res(TokenData) } }
+      contract -> keys { fwd { tau: req(Token) } rev { tau: res(TokenData) } }
+    }
+    localAccessToken -> tokens.jwt { fwd { tau: req(Token) } rev { tau: res(TokenData) } }
+    credentialsAccessToken -> tokens.jwt { fwd { tau: req(Token) } rev { tau: res(TokenData) } }
+    federatedAccessToken -> tokens.jwt { fwd { tau: req(Token) } rev { tau: res(TokenData) } }
+    resourcesAccessToken -> tokens.jwt { fwd { tau: req(Token) } rev { tau: res(TokenData) } }
+
+    i profiles { at: [0, 17] kind: repository sub: "Read profile" port: out effect: r entity: Profile }
+    c projector { at: [1, 16] kind: worker sub: "Sync cursor" }
+    c view { at: [1, 17] kind: database sub: "SQLite view" }
+    primary.changes ..> projector -> view
+    resourcesProfileStore -> profiles { fwd { tau: qry(Profile) } rev { tau: res(Profile) } }
+    profiles -> view { fwd { tau: qry(Profile) } rev { tau: res(Profile) } }
+  }
+
+  CORE.localConfirmationMail -> OUT.localConfirmationMail { fwd { tau: cmd(SendLink) } rev { tau: res(Delivery) } }
+  CORE.localIdentityStore -> OUT.localIdentityStore { fwd { tau: req(Identity) } rev { tau: res(Record) } }
+  CORE.localAccessToken -> OUT.localAccessToken { fwd { tau: req(Token) } rev { tau: res(TokenData) } }
+  CORE.credentialsIdentityStore -> OUT.credentialsIdentityStore { fwd { tau: req(Identity) } rev { tau: res(Record) } }
+  CORE.credentialsAccessToken -> OUT.credentialsAccessToken { fwd { tau: req(Token) } rev { tau: res(TokenData) } }
+  CORE.federatedIdentityStore -> OUT.federatedIdentityStore { fwd { tau: req(Identity) } rev { tau: res(Record) } }
+  CORE.federatedProvider -> OUT.federatedProvider { fwd { tau: req(Provider) } rev { tau: res(Proof) } }
+  CORE.federatedAccessToken -> OUT.federatedAccessToken { fwd { tau: req(Token) } rev { tau: res(TokenData) } }
+  CORE.resourcesAccessToken -> OUT.resourcesAccessToken { fwd { tau: req(Token) } rev { tau: res(TokenData) } }
+  CORE.resourcesIdentityStore -> OUT.resourcesIdentityStore { fwd { tau: req(Identity) } rev { tau: res(Record) } }
+  CORE.resourcesProfileStore -> OUT.resourcesProfileStore { fwd { tau: qry(Profile) } rev { tau: res(Profile) } }
+
+  OUT.delivery -> confirmationMail { fwd { tau: cmd(SendLink) } rev { tau: res(Delivery) } }
+  OUT.primary.store -> identityStore { fwd { tau: req(Identity) } rev { tau: res(Record) } }
+  OUT.providers.googleAdapter -> google { fwd { tau: req(Google) } rev { tau: res(GoogleProof) } }
+  OUT.providers.facebookAdapter -> facebook { fwd { tau: req(Facebook) } rev { tau: res(FacebookProof) } }
+  OUT.providers.appleAdapter -> apple { fwd { tau: req(Apple) } rev { tau: res(AppleProof) } }
+  OUT.tokens.keys -> accessToken { fwd { tau: req(Token) } rev { tau: res(TokenData) } }
+  OUT.view -> profileStore { fwd { tau: qry(Profile) } rev { tau: res(Profile) } }
+
+  // 05   Traffic   /   one independent scenario per entry
+  // Each walk follows a successful request. Nested calls return on the
+  // same trace. Each flow models one request per second plus outgoing demand.
+  // Each named side path starts where its call is made. Reverse hops are
+  // omitted from steady demand to keep the flow acyclic. Rates are examples.
+  // OAuth examples exercise distinct bindings. The Apple example finishes
+  // the Apple Link scenario. A start and a callback are separate HTTP requests.
+
+  // 01   development   /   GET /
+  walk development {
+    label: "Render development UI"
+    path request {
+      waypoints: [development, IN.views.developmentIn, IN.views.developmentHTTP]
+      packet one { quantity: 1 at: 0 tau: req(Development) }
+    }
+  }
+  flow development {
+    label: "Render development UI"
+    path request {
+      waypoints: [development, IN.views.developmentIn, IN.views.developmentHTTP]
+      current: 1
+    }
+  }
+
+  // 02   confirmationPage   /   GET /v1/iam/email/confirm
+  walk confirmationPage {
+    label: "Preview confirmation"
+    path request {
+      waypoints: [confirmationPage, IN.views.confirmationPageIn, IN.views.confirmationPageHTTP]
+      packet one { quantity: 1 at: 0 tau: req(ConfirmationPage) }
+    }
+  }
+  flow confirmationPage {
+    label: "Preview confirmation"
+    path request {
+      waypoints: [confirmationPage, IN.views.confirmationPageIn, IN.views.confirmationPageHTTP]
+      current: 1
+    }
+  }
+
+  // 03   requestConfirmation   /   POST /v1/iam/email/confirmation
+  walk requestConfirmation {
+    label: "Resend confirmation"
+    path request {
+      waypoints: [requestConfirmation, IN.requestConfirmationIn, IN.requestConfirmationHTTP,
+                  IN.requestConfirmation, CORE.requestConfirmation, CORE.local.requestConfirmation,
+                  CORE.local.address, CORE.local.challenge, CORE.local.prepare,
+                  CORE.local.identityStoreCall, CORE.localIdentityStore, OUT.localIdentityStore,
+                  OUT.primary.localIn, OUT.primary.local, OUT.primary.store, identityStore,
+                  OUT.primary.store, OUT.primary.local, OUT.primary.localIn, OUT.localIdentityStore,
+                  CORE.localIdentityStore, CORE.local.identityStoreCall, CORE.local.prepare,
+                  CORE.local.eligible, CORE.local.url, CORE.local.send,
+                  CORE.local.confirmationMailCall, CORE.localConfirmationMail,
+                  OUT.localConfirmationMail, OUT.mail, OUT.delivery, confirmationMail, OUT.delivery,
+                  OUT.mail, OUT.localConfirmationMail, CORE.localConfirmationMail,
+                  CORE.local.confirmationMailCall, CORE.local.send, CORE.local.delivery]
+      packet one { quantity: 1 at: 0 tau: req(RequestConfirmation) }
+    }
+  }
+  flow requestConfirmation {
+    label: "Resend confirmation"
+    path request {
+      waypoints: [requestConfirmation, IN.requestConfirmationIn, IN.requestConfirmationHTTP,
+                  IN.requestConfirmation, CORE.requestConfirmation, CORE.local.requestConfirmation,
+                  CORE.local.address, CORE.local.challenge, CORE.local.prepare, CORE.local.eligible,
+                  CORE.local.url, CORE.local.send, CORE.local.delivery]
+      current: 1
+    }
+    path prepareCall {
+      waypoints: [CORE.local.prepare, CORE.local.identityStoreCall, CORE.localIdentityStore,
+                  OUT.localIdentityStore, OUT.primary.localIn, OUT.primary.local, OUT.primary.store,
+                  identityStore]
+      current: 1
+    }
+    path sendCall {
+      waypoints: [CORE.local.send, CORE.local.confirmationMailCall, CORE.localConfirmationMail,
+                  OUT.localConfirmationMail, OUT.mail, OUT.delivery, confirmationMail]
+      current: 1
+    }
+  }
+
+  // 04   register   /   POST /v1/iam/local/register
+  walk register {
+    label: "Register local account"
+    path request {
+      waypoints: [register, IN.registerIn, IN.registerHTTP, IN.register, CORE.register,
+                  CORE.local.register, CORE.local.registration, CORE.local.hash, CORE.local.create,
+                  CORE.local.identityStoreCall, CORE.localIdentityStore, OUT.localIdentityStore,
+                  OUT.primary.localIn, OUT.primary.local, OUT.primary.store, identityStore,
+                  OUT.primary.store, OUT.primary.local, OUT.primary.localIn, OUT.localIdentityStore,
+                  CORE.localIdentityStore, CORE.local.identityStoreCall, CORE.local.create,
+                  CORE.local.address, CORE.local.challenge, CORE.local.prepare,
+                  CORE.local.identityStoreCall, CORE.localIdentityStore, OUT.localIdentityStore,
+                  OUT.primary.localIn, OUT.primary.local, OUT.primary.store, identityStore,
+                  OUT.primary.store, OUT.primary.local, OUT.primary.localIn, OUT.localIdentityStore,
+                  CORE.localIdentityStore, CORE.local.identityStoreCall, CORE.local.prepare,
+                  CORE.local.eligible, CORE.local.url, CORE.local.send,
+                  CORE.local.confirmationMailCall, CORE.localConfirmationMail,
+                  OUT.localConfirmationMail, OUT.mail, OUT.delivery, confirmationMail, OUT.delivery,
+                  OUT.mail, OUT.localConfirmationMail, CORE.localConfirmationMail,
+                  CORE.local.confirmationMailCall, CORE.local.send, CORE.local.delivery]
+      packet one { quantity: 1 at: 0 tau: req(Register) }
+    }
+  }
+  flow register {
+    label: "Register local account"
+    path request {
+      waypoints: [register, IN.registerIn, IN.registerHTTP, IN.register, CORE.register,
+                  CORE.local.register, CORE.local.registration, CORE.local.hash, CORE.local.create,
+                  CORE.local.address, CORE.local.challenge, CORE.local.prepare, CORE.local.eligible,
+                  CORE.local.url, CORE.local.send, CORE.local.delivery]
+      current: 1
+    }
+    path createCall {
+      waypoints: [CORE.local.create, CORE.local.identityStoreCall, CORE.localIdentityStore,
+                  OUT.localIdentityStore, OUT.primary.localIn, OUT.primary.local, OUT.primary.store,
+                  identityStore]
+      current: 1
+    }
+    path prepareCall {
+      waypoints: [CORE.local.prepare, CORE.local.identityStoreCall, CORE.localIdentityStore,
+                  OUT.localIdentityStore, OUT.primary.localIn, OUT.primary.local, OUT.primary.store,
+                  identityStore]
+      current: 1
+    }
+    path sendCall {
+      waypoints: [CORE.local.send, CORE.local.confirmationMailCall, CORE.localConfirmationMail,
+                  OUT.localConfirmationMail, OUT.mail, OUT.delivery, confirmationMail]
+      current: 1
+    }
+  }
+
+  // 05   attachEmail   /   POST /v1/iam/local/email
+  walk attachEmail {
+    label: "Finish password setup"
+    path request {
+      waypoints: [attachEmail, IN.attachEmailIn, IN.attachEmailHTTP, IN.attachEmail,
+                  CORE.attachEmail, CORE.local.attachEmail, CORE.local.claims,
+                  CORE.local.accessTokenCall, CORE.localAccessToken, OUT.localAccessToken,
+                  OUT.tokens.jwt, OUT.tokens.contract, OUT.tokens.keys, accessToken, OUT.tokens.keys,
+                  OUT.tokens.contract, OUT.tokens.jwt, OUT.localAccessToken, CORE.localAccessToken,
+                  CORE.local.accessTokenCall, CORE.local.claims, CORE.local.recent, CORE.local.setup,
+                  CORE.local.attach, CORE.local.identityStoreCall, CORE.localIdentityStore,
+                  OUT.localIdentityStore, OUT.primary.localIn, OUT.primary.local, OUT.primary.store,
+                  identityStore, OUT.primary.store, OUT.primary.local, OUT.primary.localIn,
+                  OUT.localIdentityStore, CORE.localIdentityStore, CORE.local.identityStoreCall,
+                  CORE.local.attach, CORE.local.address, CORE.local.challenge, CORE.local.prepare,
+                  CORE.local.identityStoreCall, CORE.localIdentityStore, OUT.localIdentityStore,
+                  OUT.primary.localIn, OUT.primary.local, OUT.primary.store, identityStore,
+                  OUT.primary.store, OUT.primary.local, OUT.primary.localIn, OUT.localIdentityStore,
+                  CORE.localIdentityStore, CORE.local.identityStoreCall, CORE.local.prepare,
+                  CORE.local.eligible, CORE.local.url, CORE.local.send,
+                  CORE.local.confirmationMailCall, CORE.localConfirmationMail,
+                  OUT.localConfirmationMail, OUT.mail, OUT.delivery, confirmationMail, OUT.delivery,
+                  OUT.mail, OUT.localConfirmationMail, CORE.localConfirmationMail,
+                  CORE.local.confirmationMailCall, CORE.local.send, CORE.local.delivery]
+      packet one { quantity: 1 at: 0 tau: req(AttachEmail) }
+    }
+  }
+  flow attachEmail {
+    label: "Finish password setup"
+    path request {
+      waypoints: [attachEmail, IN.attachEmailIn, IN.attachEmailHTTP, IN.attachEmail,
+                  CORE.attachEmail, CORE.local.attachEmail, CORE.local.claims, CORE.local.recent,
+                  CORE.local.setup, CORE.local.attach, CORE.local.address, CORE.local.challenge,
+                  CORE.local.prepare, CORE.local.eligible, CORE.local.url, CORE.local.send,
+                  CORE.local.delivery]
+      current: 1
+    }
+    path claimsCall {
+      waypoints: [CORE.local.claims, CORE.local.accessTokenCall, CORE.localAccessToken,
+                  OUT.localAccessToken, OUT.tokens.jwt, OUT.tokens.contract, OUT.tokens.keys,
+                  accessToken]
+      current: 1
+    }
+    path attachCall {
+      waypoints: [CORE.local.attach, CORE.local.identityStoreCall, CORE.localIdentityStore,
+                  OUT.localIdentityStore, OUT.primary.localIn, OUT.primary.local, OUT.primary.store,
+                  identityStore]
+      current: 1
+    }
+    path prepareCall {
+      waypoints: [CORE.local.prepare, CORE.local.identityStoreCall, CORE.localIdentityStore,
+                  OUT.localIdentityStore, OUT.primary.localIn, OUT.primary.local, OUT.primary.store,
+                  identityStore]
+      current: 1
+    }
+    path sendCall {
+      waypoints: [CORE.local.send, CORE.local.confirmationMailCall, CORE.localConfirmationMail,
+                  OUT.localConfirmationMail, OUT.mail, OUT.delivery, confirmationMail]
+      current: 1
+    }
+  }
+
+  // 06   confirmEmail   /   POST /v1/iam/email/confirm
+  walk confirmEmail {
+    label: "Consume confirmation"
+    path request {
+      waypoints: [confirmEmail, IN.confirmEmailIn, IN.confirmEmailHTTP, IN.confirmEmail,
+                  CORE.confirmEmail, CORE.local.confirmEmail, CORE.local.validate, CORE.local.digest,
+                  CORE.local.consume, CORE.local.identityStoreCall, CORE.localIdentityStore,
+                  OUT.localIdentityStore, OUT.primary.localIn, OUT.primary.local, OUT.primary.store,
+                  identityStore, OUT.primary.store, OUT.primary.local, OUT.primary.localIn,
+                  OUT.localIdentityStore, CORE.localIdentityStore, CORE.local.identityStoreCall,
+                  CORE.local.consume, CORE.local.verified]
+      packet one { quantity: 1 at: 0 tau: req(ConfirmEmail) }
+    }
+  }
+  flow confirmEmail {
+    label: "Consume confirmation"
+    path request {
+      waypoints: [confirmEmail, IN.confirmEmailIn, IN.confirmEmailHTTP, IN.confirmEmail,
+                  CORE.confirmEmail, CORE.local.confirmEmail, CORE.local.validate, CORE.local.digest,
+                  CORE.local.consume, CORE.local.verified]
+      current: 1
+    }
+    path consumeCall {
+      waypoints: [CORE.local.consume, CORE.local.identityStoreCall, CORE.localIdentityStore,
+                  OUT.localIdentityStore, OUT.primary.localIn, OUT.primary.local, OUT.primary.store,
+                  identityStore]
+      current: 1
+    }
+  }
+
+  // 07   setUsername   /   POST /v1/iam/local/username
+  walk setUsername {
+    label: "Claim username"
+    path request {
+      waypoints: [setUsername, IN.setUsernameIn, IN.setUsernameHTTP, IN.setUsername,
+                  CORE.setUsername, CORE.credentials.setUsername, CORE.credentials.claims,
+                  CORE.credentials.accessTokenCall, CORE.credentialsAccessToken,
+                  OUT.credentialsAccessToken, OUT.tokens.jwt, OUT.tokens.contract, OUT.tokens.keys,
+                  accessToken, OUT.tokens.keys, OUT.tokens.contract, OUT.tokens.jwt,
+                  OUT.credentialsAccessToken, CORE.credentialsAccessToken,
+                  CORE.credentials.accessTokenCall, CORE.credentials.claims, CORE.credentials.recent,
+                  CORE.credentials.username, CORE.credentials.claim,
+                  CORE.credentials.identityStoreCall, CORE.credentialsIdentityStore,
+                  OUT.credentialsIdentityStore, OUT.primary.credentialsIn, OUT.primary.credentials,
+                  OUT.primary.store, identityStore, OUT.primary.store, OUT.primary.credentials,
+                  OUT.primary.credentialsIn, OUT.credentialsIdentityStore,
+                  CORE.credentialsIdentityStore, CORE.credentials.identityStoreCall,
+                  CORE.credentials.claim, CORE.credentials.claimed]
+      packet one { quantity: 1 at: 0 tau: req(SetUsername) }
+    }
+  }
+  flow setUsername {
+    label: "Claim username"
+    path request {
+      waypoints: [setUsername, IN.setUsernameIn, IN.setUsernameHTTP, IN.setUsername,
+                  CORE.setUsername, CORE.credentials.setUsername, CORE.credentials.claims,
+                  CORE.credentials.recent, CORE.credentials.username, CORE.credentials.claim,
+                  CORE.credentials.claimed]
+      current: 1
+    }
+    path claimsCall {
+      waypoints: [CORE.credentials.claims, CORE.credentials.accessTokenCall,
+                  CORE.credentialsAccessToken, OUT.credentialsAccessToken, OUT.tokens.jwt,
+                  OUT.tokens.contract, OUT.tokens.keys, accessToken]
+      current: 1
+    }
+    path claimCall {
+      waypoints: [CORE.credentials.claim, CORE.credentials.identityStoreCall,
+                  CORE.credentialsIdentityStore, OUT.credentialsIdentityStore,
+                  OUT.primary.credentialsIn, OUT.primary.credentials, OUT.primary.store,
+                  identityStore]
+      current: 1
+    }
+  }
+
+  // 08   setupPassword   /   POST /v1/iam/local/password
+  walk setupPassword {
+    label: "Stage password"
+    path request {
+      waypoints: [setupPassword, IN.setupPasswordIn, IN.setupPasswordHTTP, IN.setupPassword,
+                  CORE.setupPassword, CORE.credentials.setupPassword, CORE.credentials.claims,
+                  CORE.credentials.accessTokenCall, CORE.credentialsAccessToken,
+                  OUT.credentialsAccessToken, OUT.tokens.jwt, OUT.tokens.contract, OUT.tokens.keys,
+                  accessToken, OUT.tokens.keys, OUT.tokens.contract, OUT.tokens.jwt,
+                  OUT.credentialsAccessToken, CORE.credentialsAccessToken,
+                  CORE.credentials.accessTokenCall, CORE.credentials.claims, CORE.credentials.recent,
+                  CORE.credentials.validate, CORE.credentials.ttl, CORE.credentials.stage,
+                  CORE.credentials.identityStoreCall, CORE.credentialsIdentityStore,
+                  OUT.credentialsIdentityStore, OUT.primary.credentialsIn, OUT.primary.credentials,
+                  OUT.primary.store, identityStore, OUT.primary.store, OUT.primary.credentials,
+                  OUT.primary.credentialsIn, OUT.credentialsIdentityStore,
+                  CORE.credentialsIdentityStore, CORE.credentials.identityStoreCall,
+                  CORE.credentials.stage, CORE.credentials.receipt]
+      packet one { quantity: 1 at: 0 tau: req(SetupPassword) }
+    }
+  }
+  flow setupPassword {
+    label: "Stage password"
+    path request {
+      waypoints: [setupPassword, IN.setupPasswordIn, IN.setupPasswordHTTP, IN.setupPassword,
+                  CORE.setupPassword, CORE.credentials.setupPassword, CORE.credentials.claims,
+                  CORE.credentials.recent, CORE.credentials.validate, CORE.credentials.ttl,
+                  CORE.credentials.stage, CORE.credentials.receipt]
+      current: 1
+    }
+    path claimsCall {
+      waypoints: [CORE.credentials.claims, CORE.credentials.accessTokenCall,
+                  CORE.credentialsAccessToken, OUT.credentialsAccessToken, OUT.tokens.jwt,
+                  OUT.tokens.contract, OUT.tokens.keys, accessToken]
+      current: 1
+    }
+    path stageCall {
+      waypoints: [CORE.credentials.stage, CORE.credentials.identityStoreCall,
+                  CORE.credentialsIdentityStore, OUT.credentialsIdentityStore,
+                  OUT.primary.credentialsIn, OUT.primary.credentials, OUT.primary.store,
+                  identityStore]
+      current: 1
+    }
+  }
+
+  // 09   authenticate   /   POST /v1/iam/local/authenticate
+  walk authenticate {
+    label: "Sign in with password"
+    path request {
+      waypoints: [authenticate, IN.authenticateIn, IN.authenticateHTTP, IN.authenticate,
+                  CORE.authenticate, CORE.credentials.authenticate, CORE.credentials.userfield,
+                  CORE.credentials.lookup, CORE.credentials.identityStoreCall,
+                  CORE.credentialsIdentityStore, OUT.credentialsIdentityStore,
+                  OUT.primary.credentialsIn, OUT.primary.credentials, OUT.primary.store,
+                  identityStore, OUT.primary.store, OUT.primary.credentials,
+                  OUT.primary.credentialsIn, OUT.credentialsIdentityStore,
+                  CORE.credentialsIdentityStore, CORE.credentials.identityStoreCall,
+                  CORE.credentials.lookup, CORE.credentials.confirmed, CORE.credentials.match,
+                  CORE.credentials.issue, CORE.credentials.accessTokenCall,
+                  CORE.credentialsAccessToken, OUT.credentialsAccessToken, OUT.tokens.jwt,
+                  OUT.tokens.contract, OUT.tokens.keys, accessToken, OUT.tokens.keys,
+                  OUT.tokens.contract, OUT.tokens.jwt, OUT.credentialsAccessToken,
+                  CORE.credentialsAccessToken, CORE.credentials.accessTokenCall,
+                  CORE.credentials.issue]
+      packet one { quantity: 1 at: 0 tau: req(Authenticate) }
+    }
+  }
+  flow authenticate {
+    label: "Sign in with password"
+    path request {
+      waypoints: [authenticate, IN.authenticateIn, IN.authenticateHTTP, IN.authenticate,
+                  CORE.authenticate, CORE.credentials.authenticate, CORE.credentials.userfield,
+                  CORE.credentials.lookup, CORE.credentials.confirmed, CORE.credentials.match,
+                  CORE.credentials.issue]
+      current: 1
+    }
+    path lookupCall {
+      waypoints: [CORE.credentials.lookup, CORE.credentials.identityStoreCall,
+                  CORE.credentialsIdentityStore, OUT.credentialsIdentityStore,
+                  OUT.primary.credentialsIn, OUT.primary.credentials, OUT.primary.store,
+                  identityStore]
+      current: 1
+    }
+    path issueCall {
+      waypoints: [CORE.credentials.issue, CORE.credentials.accessTokenCall,
+                  CORE.credentialsAccessToken, OUT.credentialsAccessToken, OUT.tokens.jwt,
+                  OUT.tokens.contract, OUT.tokens.keys, accessToken]
+      current: 1
+    }
+  }
+
+  // 10   login   /   GET /v1/iam/{provider}/start
+  walk login {
+    label: "Start Google sign-in"
+    path request {
+      waypoints: [login, IN.loginIn, IN.loginHTTP, IN.login, CORE.login, CORE.federated.login,
+                  CORE.federated.continueLogin, CORE.federated.initiate, CORE.federated.lifetime,
+                  CORE.federated.challenge, CORE.federated.providerCall, CORE.federatedProvider,
+                  OUT.federatedProvider, OUT.providers.request, OUT.providers.select,
+                  OUT.providers.google, OUT.providers.googleAdapter, google,
+                  OUT.providers.googleAdapter, OUT.providers.google, OUT.providers.select,
+                  OUT.providers.request, OUT.federatedProvider, CORE.federatedProvider,
+                  CORE.federated.providerCall, CORE.federated.challenge, CORE.federated.save,
+                  CORE.federated.identityStoreCall, CORE.federatedIdentityStore,
+                  OUT.federatedIdentityStore, OUT.primary.federatedIn, OUT.primary.federated,
+                  OUT.primary.store, identityStore, OUT.primary.store, OUT.primary.federated,
+                  OUT.primary.federatedIn, OUT.federatedIdentityStore, CORE.federatedIdentityStore,
+                  CORE.federated.identityStoreCall, CORE.federated.save, CORE.federated.redirect]
+      packet one { quantity: 1 at: 0 tau: req(Login) }
+    }
+  }
+  flow login {
+    label: "Start Google sign-in"
+    path request {
+      waypoints: [login, IN.loginIn, IN.loginHTTP, IN.login, CORE.login, CORE.federated.login,
+                  CORE.federated.continueLogin, CORE.federated.initiate, CORE.federated.lifetime,
+                  CORE.federated.challenge, CORE.federated.save, CORE.federated.redirect]
+      current: 1
+    }
+    path challengeCall {
+      waypoints: [CORE.federated.challenge, CORE.federated.providerCall, CORE.federatedProvider,
+                  OUT.federatedProvider, OUT.providers.request, OUT.providers.select,
+                  OUT.providers.google, OUT.providers.googleAdapter, google]
+      current: 1
+    }
+    path saveCall {
+      waypoints: [CORE.federated.save, CORE.federated.identityStoreCall, CORE.federatedIdentityStore,
+                  OUT.federatedIdentityStore, OUT.primary.federatedIn, OUT.primary.federated,
+                  OUT.primary.store, identityStore]
+      current: 1
+    }
+  }
+
+  // 11   providerAction   /   GET /v1/iam/{provider}/{operation}/start
+  walk providerAction {
+    label: "Start Facebook sign-in"
+    path request {
+      waypoints: [providerAction, IN.providerActionIn, IN.providerActionHTTP, IN.providerAction,
+                  CORE.providerAction, CORE.federated.providerAction, CORE.federated.alias,
+                  CORE.federated.continueLogin, CORE.federated.initiate, CORE.federated.lifetime,
+                  CORE.federated.challenge, CORE.federated.providerCall, CORE.federatedProvider,
+                  OUT.federatedProvider, OUT.providers.request, OUT.providers.select,
+                  OUT.providers.facebook, OUT.providers.facebookAdapter, facebook,
+                  OUT.providers.facebookAdapter, OUT.providers.facebook, OUT.providers.select,
+                  OUT.providers.request, OUT.federatedProvider, CORE.federatedProvider,
+                  CORE.federated.providerCall, CORE.federated.challenge, CORE.federated.save,
+                  CORE.federated.identityStoreCall, CORE.federatedIdentityStore,
+                  OUT.federatedIdentityStore, OUT.primary.federatedIn, OUT.primary.federated,
+                  OUT.primary.store, identityStore, OUT.primary.store, OUT.primary.federated,
+                  OUT.primary.federatedIn, OUT.federatedIdentityStore, CORE.federatedIdentityStore,
+                  CORE.federated.identityStoreCall, CORE.federated.save, CORE.federated.redirect]
+      packet one { quantity: 1 at: 0 tau: req(ProviderAction) }
+    }
+  }
+  flow providerAction {
+    label: "Start Facebook sign-in"
+    path request {
+      waypoints: [providerAction, IN.providerActionIn, IN.providerActionHTTP, IN.providerAction,
+                  CORE.providerAction, CORE.federated.providerAction, CORE.federated.alias,
+                  CORE.federated.continueLogin, CORE.federated.initiate, CORE.federated.lifetime,
+                  CORE.federated.challenge, CORE.federated.save, CORE.federated.redirect]
+      current: 1
+    }
+    path challengeCall {
+      waypoints: [CORE.federated.challenge, CORE.federated.providerCall, CORE.federatedProvider,
+                  OUT.federatedProvider, OUT.providers.request, OUT.providers.select,
+                  OUT.providers.facebook, OUT.providers.facebookAdapter, facebook]
+      current: 1
+    }
+    path saveCall {
+      waypoints: [CORE.federated.save, CORE.federated.identityStoreCall, CORE.federatedIdentityStore,
+                  OUT.federatedIdentityStore, OUT.primary.federatedIn, OUT.primary.federated,
+                  OUT.primary.store, identityStore]
+      current: 1
+    }
+  }
+
+  // 12   linkProvider   /   POST /v1/iam/{provider}/link
+  walk linkProvider {
+    label: "Start Apple link"
+    path request {
+      waypoints: [linkProvider, IN.linkProviderIn, IN.linkProviderHTTP, IN.linkProvider,
+                  CORE.linkProvider, CORE.federated.linkProvider, CORE.federated.claims,
+                  CORE.federated.accessTokenCall, CORE.federatedAccessToken,
+                  OUT.federatedAccessToken, OUT.tokens.jwt, OUT.tokens.contract, OUT.tokens.keys,
+                  accessToken, OUT.tokens.keys, OUT.tokens.contract, OUT.tokens.jwt,
+                  OUT.federatedAccessToken, CORE.federatedAccessToken,
+                  CORE.federated.accessTokenCall, CORE.federated.claims, CORE.federated.recent,
+                  CORE.federated.link, CORE.federated.initiate, CORE.federated.lifetime,
+                  CORE.federated.challenge, CORE.federated.providerCall, CORE.federatedProvider,
+                  OUT.federatedProvider, OUT.providers.request, OUT.providers.select,
+                  OUT.providers.apple, OUT.providers.appleAdapter, apple, OUT.providers.appleAdapter,
+                  OUT.providers.apple, OUT.providers.select, OUT.providers.request,
+                  OUT.federatedProvider, CORE.federatedProvider, CORE.federated.providerCall,
+                  CORE.federated.challenge, CORE.federated.save, CORE.federated.identityStoreCall,
+                  CORE.federatedIdentityStore, OUT.federatedIdentityStore, OUT.primary.federatedIn,
+                  OUT.primary.federated, OUT.primary.store, identityStore, OUT.primary.store,
+                  OUT.primary.federated, OUT.primary.federatedIn, OUT.federatedIdentityStore,
+                  CORE.federatedIdentityStore, CORE.federated.identityStoreCall, CORE.federated.save,
+                  CORE.federated.linkURL]
+      packet one { quantity: 1 at: 0 tau: req(LinkProvider) }
+    }
+  }
+  flow linkProvider {
+    label: "Start Apple link"
+    path request {
+      waypoints: [linkProvider, IN.linkProviderIn, IN.linkProviderHTTP, IN.linkProvider,
+                  CORE.linkProvider, CORE.federated.linkProvider, CORE.federated.claims,
+                  CORE.federated.recent, CORE.federated.link, CORE.federated.initiate,
+                  CORE.federated.lifetime, CORE.federated.challenge, CORE.federated.save,
+                  CORE.federated.linkURL]
+      current: 1
+    }
+    path claimsCall {
+      waypoints: [CORE.federated.claims, CORE.federated.accessTokenCall, CORE.federatedAccessToken,
+                  OUT.federatedAccessToken, OUT.tokens.jwt, OUT.tokens.contract, OUT.tokens.keys,
+                  accessToken]
+      current: 1
+    }
+    path challengeCall {
+      waypoints: [CORE.federated.challenge, CORE.federated.providerCall, CORE.federatedProvider,
+                  OUT.federatedProvider, OUT.providers.request, OUT.providers.select,
+                  OUT.providers.apple, OUT.providers.appleAdapter, apple]
+      current: 1
+    }
+    path saveCall {
+      waypoints: [CORE.federated.save, CORE.federated.identityStoreCall, CORE.federatedIdentityStore,
+                  OUT.federatedIdentityStore, OUT.primary.federatedIn, OUT.primary.federated,
+                  OUT.primary.store, identityStore]
+      current: 1
+    }
+  }
+
+  // 13   providerCallback   /   GET /v1/iam/{provider}/callback
+  walk providerCallback {
+    label: "Finish Google sign-in"
+    path request {
+      waypoints: [providerCallback, IN.providerCallbackIn, IN.providerCallbackHTTP,
+                  IN.providerCallback, CORE.providerCallback, CORE.federated.providerCallback,
+                  CORE.federated.query, CORE.federated.consume, CORE.federated.identityStoreCall,
+                  CORE.federatedIdentityStore, OUT.federatedIdentityStore, OUT.primary.federatedIn,
+                  OUT.primary.federated, OUT.primary.store, identityStore, OUT.primary.store,
+                  OUT.primary.federated, OUT.primary.federatedIn, OUT.federatedIdentityStore,
+                  CORE.federatedIdentityStore, CORE.federated.identityStoreCall,
+                  CORE.federated.consume, CORE.federated.exchange, CORE.federated.providerCall,
+                  CORE.federatedProvider, OUT.federatedProvider, OUT.providers.request,
+                  OUT.providers.select, OUT.providers.google, OUT.providers.googleAdapter, google,
+                  OUT.providers.googleAdapter, OUT.providers.google, OUT.providers.select,
+                  OUT.providers.request, OUT.federatedProvider, CORE.federatedProvider,
+                  CORE.federated.providerCall, CORE.federated.exchange, CORE.federated.subject,
+                  CORE.federated.resolve, CORE.federated.identityStoreCall,
+                  CORE.federatedIdentityStore, OUT.federatedIdentityStore, OUT.primary.federatedIn,
+                  OUT.primary.federated, OUT.primary.store, identityStore, OUT.primary.store,
+                  OUT.primary.federated, OUT.primary.federatedIn, OUT.federatedIdentityStore,
+                  CORE.federatedIdentityStore, CORE.federated.identityStoreCall,
+                  CORE.federated.resolve, CORE.federated.issue, CORE.federated.accessTokenCall,
+                  CORE.federatedAccessToken, OUT.federatedAccessToken, OUT.tokens.jwt,
+                  OUT.tokens.contract, OUT.tokens.keys, accessToken, OUT.tokens.keys,
+                  OUT.tokens.contract, OUT.tokens.jwt, OUT.federatedAccessToken,
+                  CORE.federatedAccessToken, CORE.federated.accessTokenCall, CORE.federated.issue]
+      packet one { quantity: 1 at: 0 tau: req(ProviderCallback) }
+    }
+  }
+  flow providerCallback {
+    label: "Finish Google sign-in"
+    path request {
+      waypoints: [providerCallback, IN.providerCallbackIn, IN.providerCallbackHTTP,
+                  IN.providerCallback, CORE.providerCallback, CORE.federated.providerCallback,
+                  CORE.federated.query, CORE.federated.consume, CORE.federated.exchange,
+                  CORE.federated.subject, CORE.federated.resolve, CORE.federated.issue]
+      current: 1
+    }
+    path consumeCall {
+      waypoints: [CORE.federated.consume, CORE.federated.identityStoreCall,
+                  CORE.federatedIdentityStore, OUT.federatedIdentityStore, OUT.primary.federatedIn,
+                  OUT.primary.federated, OUT.primary.store, identityStore]
+      current: 1
+    }
+    path exchangeCall {
+      waypoints: [CORE.federated.exchange, CORE.federated.providerCall, CORE.federatedProvider,
+                  OUT.federatedProvider, OUT.providers.request, OUT.providers.select,
+                  OUT.providers.google, OUT.providers.googleAdapter, google]
+      current: 1
+    }
+    path resolveCall {
+      waypoints: [CORE.federated.resolve, CORE.federated.identityStoreCall,
+                  CORE.federatedIdentityStore, OUT.federatedIdentityStore, OUT.primary.federatedIn,
+                  OUT.primary.federated, OUT.primary.store, identityStore]
+      current: 1
+    }
+    path issueCall {
+      waypoints: [CORE.federated.issue, CORE.federated.accessTokenCall, CORE.federatedAccessToken,
+                  OUT.federatedAccessToken, OUT.tokens.jwt, OUT.tokens.contract, OUT.tokens.keys,
+                  accessToken]
+      current: 1
+    }
+  }
+
+  // 14   appleCallback   /   POST /v1/iam/apple/callback
+  walk appleCallback {
+    label: "Finish Apple link"
+    path request {
+      waypoints: [appleCallback, IN.appleCallbackIn, IN.appleCallbackHTTP, IN.appleCallback,
+                  CORE.appleCallback, CORE.federated.appleCallback, CORE.federated.form,
+                  CORE.federated.consume, CORE.federated.identityStoreCall,
+                  CORE.federatedIdentityStore, OUT.federatedIdentityStore, OUT.primary.federatedIn,
+                  OUT.primary.federated, OUT.primary.store, identityStore, OUT.primary.store,
+                  OUT.primary.federated, OUT.primary.federatedIn, OUT.federatedIdentityStore,
+                  CORE.federatedIdentityStore, CORE.federated.identityStoreCall,
+                  CORE.federated.consume, CORE.federated.exchange, CORE.federated.providerCall,
+                  CORE.federatedProvider, OUT.federatedProvider, OUT.providers.request,
+                  OUT.providers.select, OUT.providers.apple, OUT.providers.appleAdapter, apple,
+                  OUT.providers.appleAdapter, OUT.providers.apple, OUT.providers.select,
+                  OUT.providers.request, OUT.federatedProvider, CORE.federatedProvider,
+                  CORE.federated.providerCall, CORE.federated.exchange, CORE.federated.subject,
+                  CORE.federated.attach, CORE.federated.identityStoreCall,
+                  CORE.federatedIdentityStore, OUT.federatedIdentityStore, OUT.primary.federatedIn,
+                  OUT.primary.federated, OUT.primary.store, identityStore, OUT.primary.store,
+                  OUT.primary.federated, OUT.primary.federatedIn, OUT.federatedIdentityStore,
+                  CORE.federatedIdentityStore, CORE.federated.identityStoreCall,
+                  CORE.federated.attach, CORE.federated.linked]
+      packet one { quantity: 1 at: 0 tau: req(AppleCallback) }
+    }
+  }
+  flow appleCallback {
+    label: "Finish Apple link"
+    path request {
+      waypoints: [appleCallback, IN.appleCallbackIn, IN.appleCallbackHTTP, IN.appleCallback,
+                  CORE.appleCallback, CORE.federated.appleCallback, CORE.federated.form,
+                  CORE.federated.consume, CORE.federated.exchange, CORE.federated.subject,
+                  CORE.federated.attach, CORE.federated.linked]
+      current: 1
+    }
+    path consumeCall {
+      waypoints: [CORE.federated.consume, CORE.federated.identityStoreCall,
+                  CORE.federatedIdentityStore, OUT.federatedIdentityStore, OUT.primary.federatedIn,
+                  OUT.primary.federated, OUT.primary.store, identityStore]
+      current: 1
+    }
+    path exchangeCall {
+      waypoints: [CORE.federated.exchange, CORE.federated.providerCall, CORE.federatedProvider,
+                  OUT.federatedProvider, OUT.providers.request, OUT.providers.select,
+                  OUT.providers.apple, OUT.providers.appleAdapter, apple]
+      current: 1
+    }
+    path attachCall {
+      waypoints: [CORE.federated.attach, CORE.federated.identityStoreCall,
+                  CORE.federatedIdentityStore, OUT.federatedIdentityStore, OUT.primary.federatedIn,
+                  OUT.primary.federated, OUT.primary.store, identityStore]
+      current: 1
+    }
+  }
+
+  // 15   jwks   /   GET /.well-known/jwks.json
+  walk jwks {
+    label: "Publish JWKS"
+    path request {
+      waypoints: [jwks, IN.jwksIn, IN.jwksHTTP, IN.jwks, CORE.jwks, CORE.resources.jwks,
+                  CORE.resources.keys, CORE.resources.accessTokenCall, CORE.resourcesAccessToken,
+                  OUT.resourcesAccessToken, OUT.tokens.jwt, OUT.tokens.contract, OUT.tokens.keys,
+                  accessToken, OUT.tokens.keys, OUT.tokens.contract, OUT.tokens.jwt,
+                  OUT.resourcesAccessToken, CORE.resourcesAccessToken,
+                  CORE.resources.accessTokenCall, CORE.resources.keys, CORE.resources.keySet]
+      packet one { quantity: 1 at: 0 tau: req(JWKS) }
+    }
+  }
+  flow jwks {
+    label: "Publish JWKS"
+    path request {
+      waypoints: [jwks, IN.jwksIn, IN.jwksHTTP, IN.jwks, CORE.jwks, CORE.resources.jwks,
+                  CORE.resources.keys, CORE.resources.keySet]
+      current: 1
+    }
+    path keysCall {
+      waypoints: [CORE.resources.keys, CORE.resources.accessTokenCall, CORE.resourcesAccessToken,
+                  OUT.resourcesAccessToken, OUT.tokens.jwt, OUT.tokens.contract, OUT.tokens.keys,
+                  accessToken]
+      current: 1
+    }
+  }
+
+  // 16   verifyToken   /   GET /v1/token/verify
+  walk verifyToken {
+    label: "Verify bearer token"
+    path request {
+      waypoints: [verifyToken, IN.verifyTokenIn, IN.verifyTokenHTTP, IN.verifyToken,
+                  CORE.verifyToken, CORE.resources.verifyToken, CORE.resources.verify,
+                  CORE.resources.accessTokenCall, CORE.resourcesAccessToken,
+                  OUT.resourcesAccessToken, OUT.tokens.jwt, OUT.tokens.contract, OUT.tokens.keys,
+                  accessToken, OUT.tokens.keys, OUT.tokens.contract, OUT.tokens.jwt,
+                  OUT.resourcesAccessToken, CORE.resourcesAccessToken,
+                  CORE.resources.accessTokenCall, CORE.resources.verify, CORE.resources.claims,
+                  CORE.resources.response]
+      packet one { quantity: 1 at: 0 tau: req(VerifyToken) }
+    }
+  }
+  flow verifyToken {
+    label: "Verify bearer token"
+    path request {
+      waypoints: [verifyToken, IN.verifyTokenIn, IN.verifyTokenHTTP, IN.verifyToken,
+                  CORE.verifyToken, CORE.resources.verifyToken, CORE.resources.verify,
+                  CORE.resources.claims, CORE.resources.response]
+      current: 1
+    }
+    path verifyCall {
+      waypoints: [CORE.resources.verify, CORE.resources.accessTokenCall, CORE.resourcesAccessToken,
+                  OUT.resourcesAccessToken, OUT.tokens.jwt, OUT.tokens.contract, OUT.tokens.keys,
+                  accessToken]
+      current: 1
+    }
+  }
+
+  // 17   updateProfile   /   PATCH /v1/users/me
+  walk updateProfile {
+    label: "Change display name"
+    path request {
+      waypoints: [updateProfile, IN.updateProfileIn, IN.updateProfileHTTP, IN.updateProfile,
+                  CORE.updateProfile, CORE.resources.updateProfile, CORE.resources.verify,
+                  CORE.resources.accessTokenCall, CORE.resourcesAccessToken,
+                  OUT.resourcesAccessToken, OUT.tokens.jwt, OUT.tokens.contract, OUT.tokens.keys,
+                  accessToken, OUT.tokens.keys, OUT.tokens.contract, OUT.tokens.jwt,
+                  OUT.resourcesAccessToken, CORE.resourcesAccessToken,
+                  CORE.resources.accessTokenCall, CORE.resources.verify, CORE.resources.version,
+                  CORE.resources.name, CORE.resources.cas, CORE.resources.identityStoreCall,
+                  CORE.resourcesIdentityStore, OUT.resourcesIdentityStore, OUT.primary.resourcesIn,
+                  OUT.primary.resources, OUT.primary.store, identityStore, OUT.primary.store,
+                  OUT.primary.resources, OUT.primary.resourcesIn, OUT.resourcesIdentityStore,
+                  CORE.resourcesIdentityStore, CORE.resources.identityStoreCall, CORE.resources.cas,
+                  CORE.resources.etag]
+      packet one { quantity: 1 at: 0 tau: req(UpdateProfile) }
+    }
+  }
+  flow updateProfile {
+    label: "Change display name"
+    path request {
+      waypoints: [updateProfile, IN.updateProfileIn, IN.updateProfileHTTP, IN.updateProfile,
+                  CORE.updateProfile, CORE.resources.updateProfile, CORE.resources.verify,
+                  CORE.resources.version, CORE.resources.name, CORE.resources.cas,
+                  CORE.resources.etag]
+      current: 1
+    }
+    path verifyCall {
+      waypoints: [CORE.resources.verify, CORE.resources.accessTokenCall, CORE.resourcesAccessToken,
+                  OUT.resourcesAccessToken, OUT.tokens.jwt, OUT.tokens.contract, OUT.tokens.keys,
+                  accessToken]
+      current: 1
+    }
+    path casCall {
+      waypoints: [CORE.resources.cas, CORE.resources.identityStoreCall, CORE.resourcesIdentityStore,
+                  OUT.resourcesIdentityStore, OUT.primary.resourcesIn, OUT.primary.resources,
+                  OUT.primary.store, identityStore]
+      current: 1
+    }
+  }
+
+  // 18   readProfile   /   GET /v1/users/me
+  walk readProfile {
+    label: "Read projected profile"
+    path request {
+      waypoints: [readProfile, IN.readProfileIn, IN.readProfileHTTP, IN.readProfile,
+                  CORE.readProfile, CORE.resources.readProfile, CORE.resources.verify,
+                  CORE.resources.accessTokenCall, CORE.resourcesAccessToken,
+                  OUT.resourcesAccessToken, OUT.tokens.jwt, OUT.tokens.contract, OUT.tokens.keys,
+                  accessToken, OUT.tokens.keys, OUT.tokens.contract, OUT.tokens.jwt,
+                  OUT.resourcesAccessToken, CORE.resourcesAccessToken,
+                  CORE.resources.accessTokenCall, CORE.resources.verify, CORE.resources.user,
+                  CORE.resources.read, CORE.resources.profileStoreCall, CORE.resourcesProfileStore,
+                  OUT.resourcesProfileStore, OUT.profiles, OUT.view, profileStore, OUT.view,
+                  OUT.profiles, OUT.resourcesProfileStore, CORE.resourcesProfileStore,
+                  CORE.resources.profileStoreCall, CORE.resources.read, CORE.resources.etag]
+      packet one { quantity: 1 at: 0 tau: req(ReadProfile) }
+    }
+  }
+  flow readProfile {
+    label: "Read projected profile"
+    path request {
+      waypoints: [readProfile, IN.readProfileIn, IN.readProfileHTTP, IN.readProfile,
+                  CORE.readProfile, CORE.resources.readProfile, CORE.resources.verify,
+                  CORE.resources.user, CORE.resources.read, CORE.resources.etag]
+      current: 1
+    }
+    path verifyCall {
+      waypoints: [CORE.resources.verify, CORE.resources.accessTokenCall, CORE.resourcesAccessToken,
+                  OUT.resourcesAccessToken, OUT.tokens.jwt, OUT.tokens.contract, OUT.tokens.keys,
+                  accessToken]
+      current: 1
+    }
+    path readCall {
+      waypoints: [CORE.resources.read, CORE.resources.profileStoreCall, CORE.resourcesProfileStore,
+                  OUT.resourcesProfileStore, OUT.profiles, OUT.view, profileStore]
+      current: 1
+    }
+  }
+}

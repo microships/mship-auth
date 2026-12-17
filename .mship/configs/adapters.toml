@@ -1,0 +1,54 @@
+[httpServer]
+direction = "entry"
+transport = "http"
+implements = ["Development", "Register", "Authenticate", "RequestConfirmation",
+              "ConfirmationPage", "ConfirmEmail", "Login", "ProviderAction"]
+params = { origin = "string" }
+
+[manualHTTP]
+direction = "entry"
+transport = "httpManual"
+implements = ["ProviderCallback", "AppleCallback", "LinkProvider", "SetUsername",
+              "SetupPassword", "AttachEmail", "JWKS", "VerifyToken", "ReadProfile", "UpdateProfile"]
+params = { origin = "string", method = "string", path = "string" }
+
+[sqlite]
+direction = "exit"
+implements = ["IdentityStore", "ProfileStore"]
+params = { path = "string" }
+
+[rs256]
+direction = "exit"
+implements = ["AccessToken"]
+params = { audience = "string", ttl = "string" }
+
+[outbox]
+direction = "exit"
+implements = ["ConfirmationMail"]
+
+[stageMail]
+direction = "exit"
+implements = ["ConfirmationMail"]
+
+[smtp]
+direction = "exit"
+implements = ["ConfirmationMail"]
+
+[googleMock]
+direction = "exit"
+implements = ["Google"]
+
+[googleOIDC]
+direction = "exit"
+implements = ["Google"]
+params = { clientID = "secret", clientSecret = "secret" }
+
+[appleOAuth]
+direction = "exit"
+implements = ["Apple"]
+params = { enabled = "boolean" }
+
+[facebookOAuth]
+direction = "exit"
+implements = ["Facebook"]
+params = { enabled = "boolean" }

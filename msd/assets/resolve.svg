@@ -1,0 +1,113 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="1090" viewBox="0 0 960 1090" role="img" aria-labelledby="resolve-t resolve-d" xml:lang="en" font-family="Arial, Helvetica, sans-serif">
+<title id="resolve-t">Continue · FindOrCreate</title>
+<desc id="resolve-d">A provider and subject form the external key. The first successful login creates a user and identity. Later logins reuse that mapping, even if the code changes. Providers are distinct.</desc>
+<rect x="0" y="0" width="960" height="1090" rx="0" fill="#0B1120" stroke="none" stroke-width="1.6"/>
+<rect x="3" y="2" width="954" height="68" rx="11" fill="#101A2C" stroke="#24354D" stroke-width="1.6"/>
+<g class="gloss">
+<g class="packet" data-symbol="sub"><title>Provider subject</title>
+<rect x="19.5" y="18" width="41" height="36" rx="7" fill="#0C2C2D" stroke="#23685F" stroke-width="1.5"/>
+<text x="40" y="44" text-anchor="middle" font-size="24" font-weight="700" fill="#57E3C0" font-family="Georgia, Times New Roman, serif" font-style="italic">p</text>
+</g>
+<text x="72" y="42" text-anchor="start" font-size="18.3" font-weight="500" fill="#EAF1FD">Google sub</text>
+</g>
+<g class="gloss">
+<g class="packet" data-symbol="usr"><title>Internal user ID</title>
+<rect x="255.5" y="18" width="41" height="36" rx="7" fill="#102B44" stroke="#315F86" stroke-width="1.5"/>
+<text x="276" y="44" text-anchor="middle" font-size="24" font-weight="700" fill="#77C7FF" font-family="Georgia, Times New Roman, serif" font-style="italic">u</text>
+</g>
+<text x="308" y="42" text-anchor="start" font-size="18.3" font-weight="500" fill="#EAF1FD">internal ID</text>
+</g>
+<g class="gloss">
+<g class="packet" data-symbol="D"><title>Google ID token</title>
+<rect x="491.5" y="18" width="41" height="36" rx="7" fill="#0C2C2D" stroke="#23685F" stroke-width="1.5"/>
+<text x="512" y="44" text-anchor="middle" font-size="24" font-weight="700" fill="#57E3C0" font-family="Georgia, Times New Roman, serif" font-style="italic">D</text>
+</g>
+<text x="544" y="42" text-anchor="start" font-size="18.3" font-weight="500" fill="#EAF1FD">Google ID token</text>
+</g>
+<g class="gloss">
+<g class="packet" data-symbol="J"><title>mship-auth access JWT</title>
+<rect x="727.5" y="18" width="41" height="36" rx="7" fill="#102B44" stroke="#315F86" stroke-width="1.5"/>
+<text x="748" y="44" text-anchor="middle" font-size="24" font-weight="700" fill="#77C7FF" font-family="Georgia, Times New Roman, serif" font-style="italic">J</text>
+</g>
+<text x="780" y="42" text-anchor="start" font-size="18.3" font-weight="500" fill="#EAF1FD">app JWT</text>
+</g>
+<rect x="3" y="93" width="954" height="39" rx="6" fill="#211D3B" stroke="none" stroke-width="1.6"/>
+<rect x="3" y="93" width="5" height="39" rx="2" fill="#BCABFF" stroke="none" stroke-width="1.6"/>
+<text x="23" y="119" text-anchor="start" font-size="17" font-weight="700" fill="#BCABFF" font-family="Menlo, Consolas, monospace" letter-spacing="1">01   /   IAM   /   FederatedIdentifier.Execute</text>
+<rect x="192" y="159" width="576" height="60" rx="9" fill="#101A2C" stroke="#23685F" stroke-width="1.6"/>
+<text x="209" y="196" text-anchor="start" font-size="20" font-weight="700" fill="#57E3C0">Validated Google account</text>
+<g class="packet" data-symbol="D"><title>Google ID token · verified</title>
+<rect x="661.5" y="171" width="41" height="36" rx="7" fill="#0C2C2D" stroke="#23685F" stroke-width="1.5"/>
+<text x="678" y="197" text-anchor="middle" font-size="24" font-weight="700" fill="#57E3C0" font-family="Georgia, Times New Roman, serif" font-style="italic">D</text>
+<text x="693" y="187" text-anchor="middle" font-size="14" font-weight="700" fill="#57E3C0">✓</text>
+</g>
+<g class="packet" data-symbol="sub"><title>Provider subject</title>
+<rect x="713.5" y="171" width="41" height="36" rx="7" fill="#0C2C2D" stroke="#23685F" stroke-width="1.5"/>
+<text x="734" y="197" text-anchor="middle" font-size="24" font-weight="700" fill="#57E3C0" font-family="Georgia, Times New Roman, serif" font-style="italic">p</text>
+</g>
+<path d="M480 219 480 264" stroke="#57E3C0" fill="none" stroke-width="2.45" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M480 264 l-5.00 -11.00 l10.00 -0.00Z" fill="#57E3C0"/>
+<g class="node"><title>ProviderIdentity · k = (google, p)</title>
+<rect x="192" y="264" width="576" height="72" rx="10" fill="#211D3B" stroke="#574987" stroke-width="1.6"/>
+<text x="480.0" y="295.0" text-anchor="middle" font-size="21" font-weight="700" fill="#BCABFF">ProviderIdentity</text>
+<text x="480.0" y="320.0" text-anchor="middle" font-size="18" font-weight="400" fill="#A7B8D1">k = (google, p)</text>
+</g>
+<path d="M480 336 480 375" stroke="#BCABFF" fill="none" stroke-width="2.45" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M480 375 l-5.00 -11.00 l10.00 -0.00Z" fill="#BCABFF"/>
+<rect x="3" y="375" width="954" height="39" rx="6" fill="#32261D" stroke="none" stroke-width="1.6"/>
+<rect x="3" y="375" width="5" height="39" rx="2" fill="#FFC573" stroke="none" stroke-width="1.6"/>
+<text x="23" y="401" text-anchor="start" font-size="17" font-weight="700" fill="#FFC573" font-family="Menlo, Consolas, monospace" letter-spacing="1">02   /   SQLITE   /   FindOrCreate · one transaction</text>
+<path d="M480 414 480 449" stroke="#FFC573" fill="none" stroke-width="2.45" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M480 449 l-5.00 -11.00 l10.00 -0.00Z" fill="#FFC573"/>
+<g class="node"><title>Mapping for k?</title>
+<path d="M289.0 511 L480 449.0 L671.0 511 L480 573.0Z" stroke="#745037" stroke-width="2" fill="#32261D"/>
+<text x="480" y="518" text-anchor="middle" font-size="19" font-weight="700" fill="#FFC573">Mapping for k?</text>
+</g>
+<path d="M289 511 225 511 225 612" stroke="#FFC573" fill="none" stroke-width="2.45" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M225 612 l-5.00 -11.00 l10.00 -0.00Z" fill="#FFC573"/>
+<rect x="198" y="551" width="54" height="26" rx="5" fill="#0B1120" stroke="none" stroke-width="1.6"/>
+<text x="225" y="570" text-anchor="middle" font-size="16" font-weight="700" fill="#FFC573" font-family="Menlo, Consolas, monospace">New</text>
+<path d="M671 511 735 511 735 612" stroke="#FFC573" fill="none" stroke-width="2.45" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M735 612 l-5.00 -11.00 l10.00 -0.00Z" fill="#FFC573"/>
+<rect x="708" y="551" width="54" height="26" rx="5" fill="#0B1120" stroke="none" stroke-width="1.6"/>
+<text x="735" y="570" text-anchor="middle" font-size="16" font-weight="700" fill="#FFC573" font-family="Menlo, Consolas, monospace">Found</text>
+<g class="node"><title>Create user + mapping · u ← new ID  ·  k → u</title>
+<rect x="25" y="612" width="400" height="82" rx="10" fill="#101A2C" stroke="#23685F" stroke-width="1.6"/>
+<text x="225.0" y="649.0" text-anchor="middle" font-size="22" font-weight="700" fill="#57E3C0">Create user + mapping</text>
+<text x="225.0" y="675.0" text-anchor="middle" font-size="18.5" font-weight="400" fill="#EAF1FD" font-family="Menlo, Consolas, monospace">u ← new ID  ·  k → u</text>
+</g>
+<g class="node"><title>Reuse mapping · u ← existing owner</title>
+<rect x="535" y="612" width="400" height="82" rx="10" fill="#101A2C" stroke="#23685F" stroke-width="1.6"/>
+<text x="735.0" y="649.0" text-anchor="middle" font-size="22" font-weight="700" fill="#57E3C0">Reuse mapping</text>
+<text x="735.0" y="675.0" text-anchor="middle" font-size="18.5" font-weight="400" fill="#EAF1FD" font-family="Menlo, Consolas, monospace">u ← existing owner</text>
+</g>
+<path d="M225 694 225 736 480 736 480 784" stroke="#57E3C0" fill="none" stroke-width="2.45" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M480 784 l-5.00 -11.00 l10.00 -0.00Z" fill="#57E3C0"/>
+<path d="M735 694 735 736 480 736" stroke="#57E3C0" fill="none" stroke-width="2.45" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="480" cy="736" r="5" fill="#57E3C0" stroke="none" stroke-width="2"/>
+<rect x="192" y="784" width="576" height="60" rx="9" fill="#101A2C" stroke="#315F86" stroke-width="1.6"/>
+<text x="209" y="821" text-anchor="start" font-size="20" font-weight="700" fill="#77C7FF">HTTP 200  ·  J.sub = u</text>
+<g class="packet" data-symbol="usr"><title>Internal user ID</title>
+<rect x="661.5" y="796" width="41" height="36" rx="7" fill="#102B44" stroke="#315F86" stroke-width="1.5"/>
+<text x="682" y="822" text-anchor="middle" font-size="24" font-weight="700" fill="#77C7FF" font-family="Georgia, Times New Roman, serif" font-style="italic">u</text>
+</g>
+<g class="packet" data-symbol="J"><title>mship-auth access JWT · freshly generated</title>
+<rect x="713.5" y="796" width="41" height="36" rx="7" fill="#102B44" stroke="#315F86" stroke-width="1.5"/>
+<text x="730" y="822" text-anchor="middle" font-size="24" font-weight="700" fill="#77C7FF" font-family="Georgia, Times New Roman, serif" font-style="italic">J</text>
+<text x="745" y="812" text-anchor="middle" font-size="14" font-weight="700" fill="#77C7FF">+</text>
+</g>
+<path d="M4 880 956 880" stroke="#24354D" fill="none" stroke-width="1.4" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="8" y="919" text-anchor="start" font-size="16" font-weight="700" fill="#A7B8D1" font-family="Menlo, Consolas, monospace" letter-spacing="1">EXAMPLE   /   TWO USERS</text>
+<rect x="5" y="946" width="304" height="128" rx="10" fill="#101A2C" stroke="#23685F" stroke-width="1.6"/>
+<text x="157" y="978" text-anchor="middle" font-size="18" font-weight="500" fill="#A7B8D1">First sign-in</text>
+<text x="157" y="1015" text-anchor="middle" font-size="19" font-weight="600" fill="#EAF1FD" font-family="Menlo, Consolas, monospace">google · G123</text>
+<text x="157" y="1053" text-anchor="middle" font-size="25" font-weight="700" fill="#57E3C0" font-family="Menlo, Consolas, monospace">U1</text>
+<rect x="328" y="946" width="304" height="128" rx="10" fill="#101A2C" stroke="#23685F" stroke-width="1.6"/>
+<text x="480" y="978" text-anchor="middle" font-size="18" font-weight="500" fill="#A7B8D1">Next sign-in</text>
+<text x="480" y="1015" text-anchor="middle" font-size="19" font-weight="600" fill="#EAF1FD" font-family="Menlo, Consolas, monospace">google · G123</text>
+<text x="480" y="1053" text-anchor="middle" font-size="25" font-weight="700" fill="#57E3C0" font-family="Menlo, Consolas, monospace">U1</text>
+<rect x="651" y="946" width="304" height="128" rx="10" fill="#101A2C" stroke="#315F86" stroke-width="1.6"/>
+<text x="803" y="978" text-anchor="middle" font-size="18" font-weight="500" fill="#A7B8D1">First sign-in</text>
+<text x="803" y="1015" text-anchor="middle" font-size="19" font-weight="600" fill="#EAF1FD" font-family="Menlo, Consolas, monospace">facebook · F789</text>
+<text x="803" y="1053" text-anchor="middle" font-size="25" font-weight="700" fill="#77C7FF" font-family="Menlo, Consolas, monospace">U2</text>
+</svg>

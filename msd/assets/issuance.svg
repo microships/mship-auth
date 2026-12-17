@@ -1,0 +1,207 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="1115" viewBox="0 0 960 1115" role="img" aria-labelledby="issuance-t issuance-d" xml:lang="en" font-family="Arial, Helvetica, sans-serif">
+<title id="issuance-t">Issuance · Google adapter inside IAM</title>
+<desc id="issuance-d">S and B are independently generated. The adapter creates V and N, derives K, and returns U plus P. The issuer builds the URL locally. The browser keeps B and sends only U to Google.</desc>
+<rect x="0" y="0" width="960" height="1115" rx="0" fill="#0B1120" stroke="none" stroke-width="1.6"/>
+<rect x="3" y="2" width="954" height="121" rx="11" fill="#101A2C" stroke="#24354D" stroke-width="1.6"/>
+<g class="gloss">
+<g class="packet" data-symbol="S"><title>OAuth state</title>
+<rect x="19.5" y="18" width="41" height="36" rx="7" fill="#211D3B" stroke="#574987" stroke-width="1.5"/>
+<text x="40" y="44" text-anchor="middle" font-size="24" font-weight="700" fill="#BCABFF" font-family="Georgia, Times New Roman, serif" font-style="italic">S</text>
+</g>
+<text x="72" y="42" text-anchor="start" font-size="18.3" font-weight="500" fill="#EAF1FD">state</text>
+</g>
+<g class="gloss">
+<g class="packet" data-symbol="B"><title>Browser cookie value</title>
+<rect x="255.5" y="18" width="41" height="36" rx="7" fill="#102B44" stroke="#315F86" stroke-width="1.5"/>
+<text x="276" y="44" text-anchor="middle" font-size="24" font-weight="700" fill="#77C7FF" font-family="Georgia, Times New Roman, serif" font-style="italic">B</text>
+</g>
+<text x="308" y="42" text-anchor="start" font-size="18.3" font-weight="500" fill="#EAF1FD">cookie value</text>
+</g>
+<g class="gloss">
+<g class="packet" data-symbol="V"><title>PKCE verifier</title>
+<rect x="491.5" y="18" width="41" height="36" rx="7" fill="#32261D" stroke="#745037" stroke-width="1.5"/>
+<text x="512" y="44" text-anchor="middle" font-size="24" font-weight="700" fill="#FFC573" font-family="Georgia, Times New Roman, serif" font-style="italic">V</text>
+</g>
+<text x="544" y="42" text-anchor="start" font-size="18.3" font-weight="500" fill="#EAF1FD">PKCE verifier</text>
+</g>
+<g class="gloss">
+<g class="packet" data-symbol="K"><title>PKCE challenge</title>
+<rect x="727.5" y="18" width="41" height="36" rx="7" fill="#102B44" stroke="#315F86" stroke-width="1.5"/>
+<text x="748" y="44" text-anchor="middle" font-size="24" font-weight="700" fill="#77C7FF" font-family="Georgia, Times New Roman, serif" font-style="italic">K</text>
+</g>
+<text x="780" y="42" text-anchor="start" font-size="18.3" font-weight="500" fill="#EAF1FD">PKCE challenge</text>
+</g>
+<g class="gloss">
+<g class="packet" data-symbol="N"><title>OIDC nonce</title>
+<rect x="19.5" y="71" width="41" height="36" rx="7" fill="#211D3B" stroke="#574987" stroke-width="1.5"/>
+<text x="40" y="97" text-anchor="middle" font-size="24" font-weight="700" fill="#BCABFF" font-family="Georgia, Times New Roman, serif" font-style="italic">N</text>
+</g>
+<text x="72" y="95" text-anchor="start" font-size="18.3" font-weight="500" fill="#EAF1FD">OIDC nonce</text>
+</g>
+<g class="gloss">
+<g class="packet" data-symbol="U"><title>Authorization URL</title>
+<rect x="255.5" y="71" width="41" height="36" rx="7" fill="#102B44" stroke="#315F86" stroke-width="1.5"/>
+<text x="276" y="97" text-anchor="middle" font-size="24" font-weight="700" fill="#77C7FF" font-family="Georgia, Times New Roman, serif" font-style="italic">U</text>
+</g>
+<text x="308" y="95" text-anchor="start" font-size="18.3" font-weight="500" fill="#EAF1FD">login URL</text>
+</g>
+<g class="gloss">
+<g class="packet" data-symbol="P"><title>Stored proof</title>
+<rect x="491.5" y="71" width="41" height="36" rx="7" fill="#32261D" stroke="#745037" stroke-width="1.5"/>
+<text x="512" y="97" text-anchor="middle" font-size="24" font-weight="700" fill="#FFC573" font-family="Georgia, Times New Roman, serif" font-style="italic">P</text>
+</g>
+<text x="544" y="95" text-anchor="start" font-size="18.3" font-weight="500" fill="#EAF1FD">proof (V, N)</text>
+</g>
+<g class="gloss">
+<g class="packet" data-symbol="t"><title>One-use intent</title>
+<rect x="727.5" y="71" width="41" height="36" rx="7" fill="#32261D" stroke="#745037" stroke-width="1.5"/>
+<text x="748" y="97" text-anchor="middle" font-size="24" font-weight="700" fill="#FFC573" font-family="Georgia, Times New Roman, serif" font-style="italic">τ</text>
+</g>
+<text x="780" y="95" text-anchor="start" font-size="18.3" font-weight="500" fill="#EAF1FD">stored intent</text>
+</g>
+<text x="25" y="160" text-anchor="middle" font-size="21" font-weight="700" fill="#BCABFF">+</text>
+<text x="47" y="160" text-anchor="start" font-size="17" font-weight="500" fill="#A7B8D1">fresh</text>
+<text x="223" y="160" text-anchor="middle" font-size="21" font-weight="700" fill="#77C7FF">∗</text>
+<text x="245" y="160" text-anchor="start" font-size="17" font-weight="500" fill="#A7B8D1">derived</text>
+<text x="461" y="160" text-anchor="middle" font-size="21" font-weight="700" fill="#FFC573">−</text>
+<text x="483" y="160" text-anchor="start" font-size="17" font-weight="500" fill="#A7B8D1">consumed</text>
+<text x="736" y="160" text-anchor="middle" font-size="21" font-weight="700" fill="#57E3C0">✓</text>
+<text x="758" y="160" text-anchor="start" font-size="17" font-weight="500" fill="#A7B8D1">verified</text>
+<path d="M4 178 956 178" stroke="#24354D" fill="none" stroke-width="1.4" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="3" y="206" width="954" height="39" rx="6" fill="#211D3B" stroke="none" stroke-width="1.6"/>
+<rect x="3" y="206" width="5" height="39" rx="2" fill="#BCABFF" stroke="none" stroke-width="1.6"/>
+<text x="23" y="232" text-anchor="start" font-size="17" font-weight="700" fill="#BCABFF" font-family="Menlo, Consolas, monospace" letter-spacing="1">01   /   IAM   /   IntentInitiator.Initiate</text>
+<rect x="212" y="266" width="536" height="60" rx="9" fill="#101A2C" stroke="#574987" stroke-width="1.6"/>
+<text x="229" y="303" text-anchor="start" font-size="20" font-weight="700" fill="#BCABFF">RandomCode(32) × 2</text>
+<g class="packet" data-symbol="S"><title>OAuth state · freshly generated</title>
+<rect x="641.5" y="278" width="41" height="36" rx="7" fill="#211D3B" stroke="#574987" stroke-width="1.5"/>
+<text x="658" y="304" text-anchor="middle" font-size="24" font-weight="700" fill="#BCABFF" font-family="Georgia, Times New Roman, serif" font-style="italic">S</text>
+<text x="673" y="294" text-anchor="middle" font-size="14" font-weight="700" fill="#BCABFF">+</text>
+</g>
+<g class="packet" data-symbol="B"><title>Browser cookie value · freshly generated</title>
+<rect x="693.5" y="278" width="41" height="36" rx="7" fill="#102B44" stroke="#315F86" stroke-width="1.5"/>
+<text x="710" y="304" text-anchor="middle" font-size="24" font-weight="700" fill="#77C7FF" font-family="Georgia, Times New Roman, serif" font-style="italic">B</text>
+<text x="725" y="294" text-anchor="middle" font-size="14" font-weight="700" fill="#77C7FF">+</text>
+</g>
+<path d="M480 326 480 383" stroke="#BCABFF" fill="none" stroke-width="2.45" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M480 383 l-5.00 -11.00 l10.00 -0.00Z" fill="#BCABFF"/>
+<g class="packet" data-symbol="S"><title>OAuth state</title>
+<rect x="495.5" y="336" width="41" height="36" rx="7" fill="#211D3B" stroke="#574987" stroke-width="1.5"/>
+<text x="516" y="362" text-anchor="middle" font-size="24" font-weight="700" fill="#BCABFF" font-family="Georgia, Times New Roman, serif" font-style="italic">S</text>
+</g>
+<rect x="74" y="383" width="812" height="312" rx="15" fill="#13182B" stroke="#574987" stroke-width="1.6"/>
+<text x="99" y="419" text-anchor="start" font-size="17" font-weight="700" fill="#BCABFF" font-family="Menlo, Consolas, monospace" letter-spacing="1">02   /   IAM · oauth/google</text>
+<text x="856" y="419" text-anchor="end" font-size="18" font-weight="700" fill="#BCABFF" font-family="Menlo, Consolas, monospace">Issuer.Issue(S)</text>
+<rect x="105" y="444" width="353" height="60" rx="9" fill="#101A2C" stroke="#745037" stroke-width="1.6"/>
+<text x="122" y="481" text-anchor="start" font-size="20" font-weight="700" fill="#FFC573">GenerateVerifier()</text>
+<g class="packet" data-symbol="V"><title>PKCE verifier · freshly generated</title>
+<rect x="403.5" y="456" width="41" height="36" rx="7" fill="#32261D" stroke="#745037" stroke-width="1.5"/>
+<text x="420" y="482" text-anchor="middle" font-size="24" font-weight="700" fill="#FFC573" font-family="Georgia, Times New Roman, serif" font-style="italic">V</text>
+<text x="435" y="472" text-anchor="middle" font-size="14" font-weight="700" fill="#FFC573">+</text>
+</g>
+<rect x="502" y="444" width="353" height="60" rx="9" fill="#101A2C" stroke="#574987" stroke-width="1.6"/>
+<text x="519" y="481" text-anchor="start" font-size="20" font-weight="700" fill="#BCABFF">RandomCode(32)</text>
+<g class="packet" data-symbol="N"><title>OIDC nonce · freshly generated</title>
+<rect x="800.5" y="456" width="41" height="36" rx="7" fill="#211D3B" stroke="#574987" stroke-width="1.5"/>
+<text x="817" y="482" text-anchor="middle" font-size="24" font-weight="700" fill="#BCABFF" font-family="Georgia, Times New Roman, serif" font-style="italic">N</text>
+<text x="832" y="472" text-anchor="middle" font-size="14" font-weight="700" fill="#BCABFF">+</text>
+</g>
+<path d="M280 504 280 550" stroke="#FFC573" fill="none" stroke-width="2.45" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M280 550 l-5.00 -11.00 l10.00 -0.00Z" fill="#FFC573"/>
+<rect x="105" y="550" width="353" height="60" rx="9" fill="#101A2C" stroke="#315F86" stroke-width="1.6"/>
+<text x="122" y="587" text-anchor="start" font-size="20" font-weight="700" fill="#77C7FF">S256(V)</text>
+<g class="packet" data-symbol="K"><title>PKCE challenge · derived</title>
+<rect x="403.5" y="562" width="41" height="36" rx="7" fill="#102B44" stroke="#315F86" stroke-width="1.5"/>
+<text x="420" y="588" text-anchor="middle" font-size="24" font-weight="700" fill="#77C7FF" font-family="Georgia, Times New Roman, serif" font-style="italic">K</text>
+<text x="435" y="578" text-anchor="middle" font-size="14" font-weight="700" fill="#77C7FF">∗</text>
+</g>
+<g class="packet" data-symbol="S"><title>OAuth state</title>
+<rect x="631.5" y="558" width="41" height="36" rx="7" fill="#211D3B" stroke="#574987" stroke-width="1.5"/>
+<text x="652" y="584" text-anchor="middle" font-size="24" font-weight="700" fill="#BCABFF" font-family="Georgia, Times New Roman, serif" font-style="italic">S</text>
+</g>
+<g class="packet" data-symbol="N"><title>OIDC nonce</title>
+<rect x="683.5" y="558" width="41" height="36" rx="7" fill="#211D3B" stroke="#574987" stroke-width="1.5"/>
+<text x="704" y="584" text-anchor="middle" font-size="24" font-weight="700" fill="#BCABFF" font-family="Georgia, Times New Roman, serif" font-style="italic">N</text>
+</g>
+<path d="M678 504 678 546" stroke="#BCABFF" fill="none" stroke-width="2.45" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M678 546 l-5.00 -11.00 l10.00 -0.00Z" fill="#BCABFF"/>
+<path d="M678 603 678 646" stroke="#BCABFF" fill="none" stroke-width="2.45" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M678 646 l-5.00 -11.00 l10.00 -0.00Z" fill="#BCABFF"/>
+<path d="M280 610 280 629 482 629 482 646" stroke="#77C7FF" fill="none" stroke-width="2.45" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M482 646 l-5.00 -11.00 l10.00 -0.00Z" fill="#77C7FF"/>
+<rect x="224" y="646" width="512" height="68" rx="12" fill="#211D3B" stroke="#574987" stroke-width="1.6"/>
+<text x="480" y="687" text-anchor="middle" font-size="26" font-weight="700" fill="#BCABFF" font-family="Menlo, Consolas, monospace">Issue(S)  →  (U, P)</text>
+<path d="M390 714 390 735 233 735 233 768" stroke="#77C7FF" fill="none" stroke-width="2.45" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M233 768 l-5.00 -11.00 l10.00 -0.00Z" fill="#77C7FF"/>
+<path d="M570 714 570 735 727 735 727 768" stroke="#FFC573" fill="none" stroke-width="2.45" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M727 768 l-5.00 -11.00 l10.00 -0.00Z" fill="#FFC573"/>
+<rect x="5" y="768" width="456" height="156" rx="10" fill="#101A2C" stroke="#315F86" stroke-width="1.6"/>
+<text x="24" y="798" text-anchor="start" font-size="17" font-weight="700" fill="#77C7FF" font-family="Menlo, Consolas, monospace" letter-spacing="1">U   /   PUBLIC URL</text>
+<rect x="499" y="768" width="456" height="156" rx="10" fill="#101A2C" stroke="#745037" stroke-width="1.6"/>
+<text x="518" y="798" text-anchor="start" font-size="17" font-weight="700" fill="#FFC573" font-family="Menlo, Consolas, monospace" letter-spacing="1">P   /   SERVER PROOF</text>
+<g class="packet" data-symbol="S"><title>OAuth state</title>
+<rect x="160.5" y="820" width="41" height="36" rx="7" fill="#211D3B" stroke="#574987" stroke-width="1.5"/>
+<text x="181" y="846" text-anchor="middle" font-size="24" font-weight="700" fill="#BCABFF" font-family="Georgia, Times New Roman, serif" font-style="italic">S</text>
+</g>
+<g class="packet" data-symbol="K"><title>PKCE challenge</title>
+<rect x="212.5" y="820" width="41" height="36" rx="7" fill="#102B44" stroke="#315F86" stroke-width="1.5"/>
+<text x="233" y="846" text-anchor="middle" font-size="24" font-weight="700" fill="#77C7FF" font-family="Georgia, Times New Roman, serif" font-style="italic">K</text>
+</g>
+<g class="packet" data-symbol="N"><title>OIDC nonce</title>
+<rect x="264.5" y="820" width="41" height="36" rx="7" fill="#211D3B" stroke="#574987" stroke-width="1.5"/>
+<text x="285" y="846" text-anchor="middle" font-size="24" font-weight="700" fill="#BCABFF" font-family="Georgia, Times New Roman, serif" font-style="italic">N</text>
+</g>
+<text x="233" y="883" text-anchor="middle" font-size="17.5" font-weight="500" fill="#EAF1FD" font-family="Menlo, Consolas, monospace">client_id  ·  redirect_uri</text>
+<text x="233" y="908" text-anchor="middle" font-size="16.5" font-weight="500" fill="#A7B8D1" font-family="Menlo, Consolas, monospace">response_type=code · openid email · S256</text>
+<g class="packet" data-symbol="V"><title>PKCE verifier</title>
+<rect x="680.5" y="820" width="41" height="36" rx="7" fill="#32261D" stroke="#745037" stroke-width="1.5"/>
+<text x="701" y="846" text-anchor="middle" font-size="24" font-weight="700" fill="#FFC573" font-family="Georgia, Times New Roman, serif" font-style="italic">V</text>
+</g>
+<g class="packet" data-symbol="N"><title>OIDC nonce</title>
+<rect x="732.5" y="820" width="41" height="36" rx="7" fill="#211D3B" stroke="#574987" stroke-width="1.5"/>
+<text x="753" y="846" text-anchor="middle" font-size="24" font-weight="700" fill="#BCABFF" font-family="Georgia, Times New Roman, serif" font-style="italic">N</text>
+</g>
+<text x="727" y="883" text-anchor="middle" font-size="19" font-weight="500" fill="#EAF1FD" font-family="Menlo, Consolas, monospace">τ = (H(S), H(B), σ, P, expiry)</text>
+<text x="727" y="908" text-anchor="middle" font-size="17.5" font-weight="500" fill="#A7B8D1" font-family="Menlo, Consolas, monospace">σ = (Continue, google)</text>
+<path d="M727 924 727 973" stroke="#FFC573" fill="none" stroke-width="2.45" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M727 973 l-5.00 -11.00 l10.00 -0.00Z" fill="#FFC573"/>
+<path d="M233 924 233 973" stroke="#77C7FF" fill="none" stroke-width="2.45" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M233 973 l-5.00 -11.00 l10.00 -0.00Z" fill="#77C7FF"/>
+<rect x="499" y="973" width="456" height="60" rx="9" fill="#101A2C" stroke="#745037" stroke-width="1.6"/>
+<text x="516" y="1010" text-anchor="start" font-size="20" font-weight="700" fill="#FFC573">1   SQLite · SaveIntent</text>
+<g class="packet" data-symbol="t"><title>One-use intent · freshly generated</title>
+<rect x="848.5" y="985" width="41" height="36" rx="7" fill="#32261D" stroke="#745037" stroke-width="1.5"/>
+<text x="865" y="1011" text-anchor="middle" font-size="24" font-weight="700" fill="#FFC573" font-family="Georgia, Times New Roman, serif" font-style="italic">τ</text>
+<text x="880" y="1001" text-anchor="middle" font-size="14" font-weight="700" fill="#FFC573">+</text>
+</g>
+<g class="packet" data-symbol="P"><title>Stored proof</title>
+<rect x="900.5" y="985" width="41" height="36" rx="7" fill="#32261D" stroke="#745037" stroke-width="1.5"/>
+<text x="921" y="1011" text-anchor="middle" font-size="24" font-weight="700" fill="#FFC573" font-family="Georgia, Times New Roman, serif" font-style="italic">P</text>
+</g>
+<rect x="5" y="973" width="456" height="60" rx="9" fill="#101A2C" stroke="#315F86" stroke-width="1.6"/>
+<text x="22" y="1010" text-anchor="start" font-size="20" font-weight="700" fill="#77C7FF">2   Browser · 303</text>
+<g class="packet" data-symbol="U"><title>Authorization URL</title>
+<rect x="354.5" y="985" width="41" height="36" rx="7" fill="#102B44" stroke="#315F86" stroke-width="1.5"/>
+<text x="375" y="1011" text-anchor="middle" font-size="24" font-weight="700" fill="#77C7FF" font-family="Georgia, Times New Roman, serif" font-style="italic">U</text>
+</g>
+<g class="packet" data-symbol="B"><title>Browser cookie value</title>
+<rect x="406.5" y="985" width="41" height="36" rx="7" fill="#102B44" stroke="#315F86" stroke-width="1.5"/>
+<text x="427" y="1011" text-anchor="middle" font-size="24" font-weight="700" fill="#77C7FF" font-family="Georgia, Times New Roman, serif" font-style="italic">B</text>
+</g>
+<path d="M233 1033 233 1078 391 1078" stroke="#77C7FF" fill="none" stroke-width="2.45" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M391 1078 l-11.00 5.00 l0.00 -10.00Z" fill="#77C7FF"/>
+<rect x="391" y="1048" width="564" height="60" rx="9" fill="#101A2C" stroke="#23685F" stroke-width="1.6"/>
+<text x="408" y="1085" text-anchor="start" font-size="20" font-weight="700" fill="#57E3C0">3   Google · GET U</text>
+<g class="packet" data-symbol="S"><title>OAuth state</title>
+<rect x="796.5" y="1060" width="41" height="36" rx="7" fill="#211D3B" stroke="#574987" stroke-width="1.5"/>
+<text x="817" y="1086" text-anchor="middle" font-size="24" font-weight="700" fill="#BCABFF" font-family="Georgia, Times New Roman, serif" font-style="italic">S</text>
+</g>
+<g class="packet" data-symbol="K"><title>PKCE challenge</title>
+<rect x="848.5" y="1060" width="41" height="36" rx="7" fill="#102B44" stroke="#315F86" stroke-width="1.5"/>
+<text x="869" y="1086" text-anchor="middle" font-size="24" font-weight="700" fill="#77C7FF" font-family="Georgia, Times New Roman, serif" font-style="italic">K</text>
+</g>
+<g class="packet" data-symbol="N"><title>OIDC nonce</title>
+<rect x="900.5" y="1060" width="41" height="36" rx="7" fill="#211D3B" stroke="#574987" stroke-width="1.5"/>
+<text x="921" y="1086" text-anchor="middle" font-size="24" font-weight="700" fill="#BCABFF" font-family="Georgia, Times New Roman, serif" font-style="italic">N</text>
+</g>
+</svg>

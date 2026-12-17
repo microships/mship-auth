@@ -1,0 +1,142 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="1088" viewBox="0 0 960 1088" role="img" aria-labelledby="link-t link-d" xml:lang="en" font-family="Arial, Helvetica, sans-serif">
+<title id="link-t">Link · FindOrLink</title>
+<desc id="link-d">A recent app JWT supplies the target user. The verified external identity is linked only if it is free. An existing match is idempotent. Conflicts do not transfer ownership.</desc>
+<rect x="0" y="0" width="960" height="1088" rx="0" fill="#0B1120" stroke="none" stroke-width="1.6"/>
+<rect x="3" y="2" width="954" height="68" rx="11" fill="#101A2C" stroke="#24354D" stroke-width="1.6"/>
+<g class="gloss">
+<g class="packet" data-symbol="usr"><title>Internal user ID</title>
+<rect x="19.5" y="18" width="41" height="36" rx="7" fill="#102B44" stroke="#315F86" stroke-width="1.5"/>
+<text x="40" y="44" text-anchor="middle" font-size="24" font-weight="700" fill="#77C7FF" font-family="Georgia, Times New Roman, serif" font-style="italic">u</text>
+</g>
+<text x="72" y="42" text-anchor="start" font-size="18.3" font-weight="500" fill="#EAF1FD">internal ID</text>
+</g>
+<g class="gloss">
+<g class="packet" data-symbol="J"><title>mship-auth access JWT</title>
+<rect x="255.5" y="18" width="41" height="36" rx="7" fill="#102B44" stroke="#315F86" stroke-width="1.5"/>
+<text x="276" y="44" text-anchor="middle" font-size="24" font-weight="700" fill="#77C7FF" font-family="Georgia, Times New Roman, serif" font-style="italic">J</text>
+</g>
+<text x="308" y="42" text-anchor="start" font-size="18.3" font-weight="500" fill="#EAF1FD">app JWT</text>
+</g>
+<g class="gloss">
+<g class="packet" data-symbol="sub"><title>Provider subject</title>
+<rect x="491.5" y="18" width="41" height="36" rx="7" fill="#0C2C2D" stroke="#23685F" stroke-width="1.5"/>
+<text x="512" y="44" text-anchor="middle" font-size="24" font-weight="700" fill="#57E3C0" font-family="Georgia, Times New Roman, serif" font-style="italic">p</text>
+</g>
+<text x="544" y="42" text-anchor="start" font-size="18.3" font-weight="500" fill="#EAF1FD">Apple subject</text>
+</g>
+<g class="gloss">
+<g class="packet" data-symbol="t"><title>One-use intent</title>
+<rect x="727.5" y="18" width="41" height="36" rx="7" fill="#32261D" stroke="#745037" stroke-width="1.5"/>
+<text x="748" y="44" text-anchor="middle" font-size="24" font-weight="700" fill="#FFC573" font-family="Georgia, Times New Roman, serif" font-style="italic">τ</text>
+</g>
+<text x="780" y="42" text-anchor="start" font-size="18.3" font-weight="500" fill="#EAF1FD">stored intent</text>
+</g>
+<rect x="3" y="93" width="954" height="39" rx="6" fill="#211D3B" stroke="none" stroke-width="1.6"/>
+<rect x="3" y="93" width="5" height="39" rx="2" fill="#BCABFF" stroke="none" stroke-width="1.6"/>
+<text x="23" y="119" text-anchor="start" font-size="17" font-weight="700" fill="#BCABFF" font-family="Menlo, Consolas, monospace" letter-spacing="1">01   /   IAM   /   Link · Apple</text>
+<rect x="190" y="162" width="580" height="60" rx="9" fill="#101A2C" stroke="#574987" stroke-width="1.6"/>
+<text x="207" y="199" text-anchor="start" font-size="20" font-weight="700" fill="#BCABFF">POST /v1/iam/apple/link</text>
+<g class="packet" data-symbol="J"><title>mship-auth access JWT · verified</title>
+<rect x="663.5" y="174" width="41" height="36" rx="7" fill="#102B44" stroke="#315F86" stroke-width="1.5"/>
+<text x="680" y="200" text-anchor="middle" font-size="24" font-weight="700" fill="#77C7FF" font-family="Georgia, Times New Roman, serif" font-style="italic">J</text>
+<text x="695" y="190" text-anchor="middle" font-size="14" font-weight="700" fill="#77C7FF">✓</text>
+</g>
+<g class="packet" data-symbol="usr"><title>Internal user ID</title>
+<rect x="715.5" y="174" width="41" height="36" rx="7" fill="#102B44" stroke="#315F86" stroke-width="1.5"/>
+<text x="736" y="200" text-anchor="middle" font-size="24" font-weight="700" fill="#77C7FF" font-family="Georgia, Times New Roman, serif" font-style="italic">u</text>
+</g>
+<path d="M480 222 480 265" stroke="#BCABFF" fill="none" stroke-width="2.45" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M480 265 l-5.00 -11.00 l10.00 -0.00Z" fill="#BCABFF"/>
+<rect x="190" y="265" width="580" height="60" rx="9" fill="#101A2C" stroke="#745037" stroke-width="1.6"/>
+<text x="207" y="302" text-anchor="start" font-size="20" font-weight="700" fill="#FFC573">SaveIntent · user_id = J.sub</text>
+<g class="packet" data-symbol="t"><title>One-use intent · freshly generated</title>
+<rect x="715.5" y="277" width="41" height="36" rx="7" fill="#32261D" stroke="#745037" stroke-width="1.5"/>
+<text x="732" y="303" text-anchor="middle" font-size="24" font-weight="700" fill="#FFC573" font-family="Georgia, Times New Roman, serif" font-style="italic">τ</text>
+<text x="747" y="293" text-anchor="middle" font-size="14" font-weight="700" fill="#FFC573">+</text>
+</g>
+<path d="M480 325 480 368" stroke="#FFC573" fill="none" stroke-width="2.45" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M480 368 l-5.00 -11.00 l10.00 -0.00Z" fill="#FFC573"/>
+<rect x="190" y="368" width="580" height="60" rx="9" fill="#101A2C" stroke="#23685F" stroke-width="1.6"/>
+<text x="207" y="405" text-anchor="start" font-size="20" font-weight="700" fill="#57E3C0">Callback · Verify · Exchange</text>
+<g class="packet" data-symbol="t"><title>One-use intent · consumed</title>
+<rect x="663.5" y="380" width="41" height="36" rx="7" fill="#32261D" stroke="#745037" stroke-width="1.5"/>
+<text x="680" y="406" text-anchor="middle" font-size="24" font-weight="700" fill="#FFC573" font-family="Georgia, Times New Roman, serif" font-style="italic">τ</text>
+<text x="695" y="396" text-anchor="middle" font-size="14" font-weight="700" fill="#FFC573">−</text>
+</g>
+<g class="packet" data-symbol="sub"><title>Provider subject · verified</title>
+<rect x="715.5" y="380" width="41" height="36" rx="7" fill="#0C2C2D" stroke="#23685F" stroke-width="1.5"/>
+<text x="732" y="406" text-anchor="middle" font-size="24" font-weight="700" fill="#57E3C0" font-family="Georgia, Times New Roman, serif" font-style="italic">p</text>
+<text x="747" y="396" text-anchor="middle" font-size="14" font-weight="700" fill="#57E3C0">✓</text>
+</g>
+<path d="M480 428 480 478" stroke="#57E3C0" fill="none" stroke-width="2.45" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M480 478 l-5.00 -11.00 l10.00 -0.00Z" fill="#57E3C0"/>
+<rect x="3" y="478" width="954" height="39" rx="6" fill="#32261D" stroke="none" stroke-width="1.6"/>
+<rect x="3" y="478" width="5" height="39" rx="2" fill="#FFC573" stroke="none" stroke-width="1.6"/>
+<text x="23" y="504" text-anchor="start" font-size="17" font-weight="700" fill="#FFC573" font-family="Menlo, Consolas, monospace" letter-spacing="1">02   /   SQLITE   /   FindOrLink(u, apple, p)</text>
+<path d="M480 517 480 556" stroke="#FFC573" fill="none" stroke-width="2.45" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M480 556 l-5.00 -11.00 l10.00 -0.00Z" fill="#FFC573"/>
+<g class="node"><title>Owner of (apple, p)?</title>
+<path d="M284.0 617 L480 556.0 L676.0 617 L480 678.0Z" stroke="#745037" stroke-width="2" fill="#32261D"/>
+<text x="480" y="624" text-anchor="middle" font-size="19" font-weight="700" fill="#FFC573">Owner of (apple, p)?</text>
+</g>
+<path d="M284 617 233 617 233 703" stroke="#FFC573" fill="none" stroke-width="2.45" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M233 703 l-5.00 -11.00 l10.00 -0.00Z" fill="#FFC573"/>
+<path d="M676 617 727 617 727 703" stroke="#FFC573" fill="none" stroke-width="2.45" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M727 703 l-5.00 -11.00 l10.00 -0.00Z" fill="#FFC573"/>
+<rect x="206" y="648" width="54" height="26" rx="5" fill="#0B1120" stroke="none" stroke-width="1.6"/>
+<text x="233" y="667" text-anchor="middle" font-size="16" font-weight="700" fill="#FFC573" font-family="Menlo, Consolas, monospace">None</text>
+<rect x="700" y="648" width="54" height="26" rx="5" fill="#0B1120" stroke="none" stroke-width="1.6"/>
+<text x="727" y="667" text-anchor="middle" font-size="16" font-weight="700" fill="#FFC573" font-family="Menlo, Consolas, monospace">Found</text>
+<g class="node"><title>Another Apple ID</title>
+<path d="M30.0 766 L233 703.0 L436.0 766 L233 829.0Z" stroke="#745037" stroke-width="2" fill="#32261D"/>
+<text x="233" y="763" text-anchor="middle" font-size="19" font-weight="700" fill="#FFC573">Another Apple ID</text>
+<text x="233" y="784" text-anchor="middle" font-size="17" font-weight="400" fill="#FFC573">linked to u?</text>
+</g>
+<g class="node"><title>Owner = u?</title>
+<path d="M524.0 766 L727 703.0 L930.0 766 L727 829.0Z" stroke="#745037" stroke-width="2" fill="#32261D"/>
+<text x="727" y="773" text-anchor="middle" font-size="19" font-weight="700" fill="#FFC573">Owner = u?</text>
+</g>
+<path d="M233 829 233 861 145 861 145 902" stroke="#57E3C0" fill="none" stroke-width="2.45" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M145 902 l-5.00 -11.00 l10.00 -0.00Z" fill="#57E3C0"/>
+<path d="M436 766 480 766 480 902" stroke="#FF899F" fill="none" stroke-width="2.45" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M480 902 l-5.00 -11.00 l10.00 -0.00Z" fill="#FF899F"/>
+<path d="M524 766 480 766" stroke="#FF899F" fill="none" stroke-width="2.45" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="480" cy="766" r="4.7" fill="#FF899F" stroke="none" stroke-width="2"/>
+<path d="M727 829 727 861 815 861 815 902" stroke="#57E3C0" fill="none" stroke-width="2.45" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M815 902 l-5.00 -11.00 l10.00 -0.00Z" fill="#57E3C0"/>
+<rect x="118" y="848" width="54" height="26" rx="5" fill="#0B1120" stroke="none" stroke-width="1.6"/>
+<text x="145" y="867" text-anchor="middle" font-size="16" font-weight="700" fill="#57E3C0" font-family="Menlo, Consolas, monospace">No</text>
+<rect x="788" y="848" width="54" height="26" rx="5" fill="#0B1120" stroke="none" stroke-width="1.6"/>
+<text x="815" y="867" text-anchor="middle" font-size="16" font-weight="700" fill="#57E3C0" font-family="Menlo, Consolas, monospace">Yes</text>
+<rect x="418" y="725" width="54" height="26" rx="5" fill="#0B1120" stroke="none" stroke-width="1.6"/>
+<text x="445" y="744" text-anchor="middle" font-size="16" font-weight="700" fill="#FF899F" font-family="Menlo, Consolas, monospace">Yes</text>
+<rect x="488" y="725" width="54" height="26" rx="5" fill="#0B1120" stroke="none" stroke-width="1.6"/>
+<text x="515" y="744" text-anchor="middle" font-size="16" font-weight="700" fill="#FF899F" font-family="Menlo, Consolas, monospace">No</text>
+<g class="node"><title>Insert link · (apple, p) → u</title>
+<rect x="23" y="902" width="244" height="82" rx="10" fill="#0C2C2D" stroke="#23685F" stroke-width="1.6"/>
+<text x="145.0" y="938.0" text-anchor="middle" font-size="21" font-weight="700" fill="#57E3C0">Insert link</text>
+<text x="145.0" y="963.0" text-anchor="middle" font-size="18" font-weight="400" fill="#A7B8D1">(apple, p) → u</text>
+</g>
+<g class="node"><title>Reject link · identity_already_linked</title>
+<rect x="304" y="902" width="352" height="82" rx="10" fill="#331C2B" stroke="#884050" stroke-width="1.6"/>
+<text x="480.0" y="938.0" text-anchor="middle" font-size="21" font-weight="700" fill="#FF899F">Reject link</text>
+<text x="480.0" y="963.0" text-anchor="middle" font-size="18" font-weight="400" fill="#A7B8D1">identity_already_linked</text>
+</g>
+<g class="node"><title>Same owner · No change</title>
+<rect x="693" y="902" width="244" height="82" rx="10" fill="#0C2C2D" stroke="#23685F" stroke-width="1.6"/>
+<text x="815.0" y="938.0" text-anchor="middle" font-size="21" font-weight="700" fill="#57E3C0">Same owner</text>
+<text x="815.0" y="963.0" text-anchor="middle" font-size="18" font-weight="400" fill="#A7B8D1">No change</text>
+</g>
+<path d="M145 984 145 1034" stroke="#57E3C0" fill="none" stroke-width="2.45" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M145 1034 l-5.00 -11.00 l10.00 -0.00Z" fill="#57E3C0"/>
+<rect x="23.0" y="1034" width="244" height="42" rx="8" fill="#57E3C0" stroke="none" stroke-width="1.6"/>
+<text x="145.0" y="1062" text-anchor="middle" font-size="18" font-weight="700" fill="#0B1120" font-family="Menlo, Consolas, monospace">200 · linked</text>
+<path d="M480 984 480 1034" stroke="#FF899F" fill="none" stroke-width="2.45" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M480 1034 l-5.00 -11.00 l10.00 -0.00Z" fill="#FF899F"/>
+<rect x="304.0" y="1034" width="352" height="42" rx="8" fill="#FF899F" stroke="none" stroke-width="1.6"/>
+<text x="480.0" y="1062" text-anchor="middle" font-size="18" font-weight="700" fill="#0B1120" font-family="Menlo, Consolas, monospace">409 · conflict</text>
+<path d="M815 984 815 1034" stroke="#57E3C0" fill="none" stroke-width="2.45" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M815 1034 l-5.00 -11.00 l10.00 -0.00Z" fill="#57E3C0"/>
+<rect x="693.0" y="1034" width="244" height="42" rx="8" fill="#57E3C0" stroke="none" stroke-width="1.6"/>
+<text x="815.0" y="1062" text-anchor="middle" font-size="18" font-weight="700" fill="#0B1120" font-family="Menlo, Consolas, monospace">200 · linked</text>
+</svg>

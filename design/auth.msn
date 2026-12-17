@@ -1,0 +1,100 @@
+msn "2.1.0"
+
+// Success paths for a local account. Traffic volumes are illustrative.
+ship auth {
+  label: "Auth"
+  shape: [10, 4]
+  symbols: true
+
+  input POST { sub: "Sign in" }
+  input GET { sub: "Read me" }
+  output token { sub: "JWT" }
+  output profile { sub: "Profile" }
+
+  area IN {
+    space: local
+    at: [0, 0] span: [2, 4]
+    shape: [4, 8] scale: iso
+    pin login { side: east offset: 312 }
+    pin read { side: east offset: 812 }
+
+    i credentials { at: [0, 2] kind: command sub: "Credentials" }
+    f limit { at: [2, 2] kind: rate_limiter stack: left
+      c authenticate { kind: handler }
+    }
+    i me { at: [0, 6] kind: query sub: "Bearer" }
+    f verify { at: [2, 6] kind: auth sub: "Verify JWT" }
+
+    credentials -> limit -> login
+    me -> verify -> read
+  }
+
+  area CORE {
+    space: local
+    at: [3, 0] span: [4, 4]
+    shape: [8, 8] scale: iso
+    pin request { side: west offset: 312 }
+    pin query { side: west offset: 812 }
+    pin lookup { side: east offset: 125 }
+    pin found { side: east offset: 312 }
+    pin issue { side: east offset: 562 }
+    pin load { side: east offset: 812 }
+
+    c local { at: [1, 2] kind: service sub: "Local IAM" }
+    c normalize { at: [4, 0] kind: mapper sub: "Email" }
+    c match { at: [6, 2] kind: validator sub: "Argon2id" }
+    c confirmed { at: [4, 2] kind: rule sub: "Confirmed" }
+    c identity { at: [4, 4] kind: builder sub: "User ID" }
+    c subject { at: [1, 6] kind: mapper sub: "Subject" }
+    c fetch { at: [5, 6] kind: service sub: "Profile query" }
+
+    request -> local -> normalize -> lookup
+    found -> match -> confirmed -> identity -> issue
+    query -> subject -> fetch -> load
+  }
+
+  area OUT {
+    space: local
+    at: [8, 0] span: [2, 4]
+    shape: [4, 8] scale: iso
+    pin find { side: west offset: 125 }
+    pin record { side: west offset: 312 }
+    pin sign { side: west offset: 562 }
+    pin project { side: west offset: 812 }
+
+    i users { at: [2, 1] kind: repository effect: r entity: User sub: "Primary" }
+    c jwt { at: [2, 4] kind: adapter sub: "RS256" }
+    i profiles { at: [2, 6] kind: repository effect: r entity: Profile sub: "Projection" }
+
+    find -> users -> record
+    sign -> jwt
+    project -> profiles
+  }
+
+  POST -> IN.credentials
+  GET -> IN.me
+  IN.login -> CORE.request
+  IN.read -> CORE.query
+  CORE.lookup -> OUT.find
+  OUT.record -> CORE.found
+  CORE.issue -> OUT.sign
+  CORE.load -> OUT.project
+  OUT.jwt -> token
+  OUT.profiles -> profile
+
+  walk signIn {
+    path authenticate {
+      waypoints: [POST, IN.credentials, IN.limit, IN.login, CORE.request, CORE.local, CORE.normalize, CORE.lookup,
+                  OUT.find, OUT.users, OUT.record, CORE.found, CORE.match, CORE.confirmed, CORE.identity, CORE.issue,
+                  OUT.sign, OUT.jwt, token]
+      packet login { quantity: 1 at: 0 }
+    }
+  }
+  flow readProfile {
+    path readMe {
+      waypoints: [GET, IN.me, IN.verify, IN.read, CORE.query, CORE.subject, CORE.fetch, CORE.load,
+                  OUT.project, OUT.profiles, profile]
+      current: 4
+    }
+  }
+}

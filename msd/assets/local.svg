@@ -1,0 +1,179 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="1074" viewBox="0 0 960 1074" role="img" aria-labelledby="local-t local-d" xml:lang="en" font-family="Arial, Helvetica, sans-serif">
+<title id="local-t">Local · Identifier and Confirmator</title>
+<desc id="local-d">Both identifiers return an internal user ID on success. Registration triggers email confirmation. Login requires confirmed email and a matching password before issuing the app token.</desc>
+<rect x="0" y="0" width="960" height="1074" rx="0" fill="#0B1120" stroke="none" stroke-width="1.6"/>
+<rect x="3" y="2" width="954" height="121" rx="11" fill="#101A2C" stroke="#24354D" stroke-width="1.6"/>
+<g class="gloss">
+<g class="packet" data-symbol="L"><title>Username</title>
+<rect x="19.5" y="18" width="41" height="36" rx="7" fill="#141F34" stroke="#425676" stroke-width="1.5"/>
+<text x="40" y="44" text-anchor="middle" font-size="24" font-weight="700" fill="#EAF1FD" font-family="Georgia, Times New Roman, serif" font-style="italic">L</text>
+</g>
+<text x="72" y="42" text-anchor="start" font-size="18.3" font-weight="500" fill="#EAF1FD">username</text>
+</g>
+<g class="gloss">
+<g class="packet" data-symbol="E"><title>Email</title>
+<rect x="333.5" y="18" width="41" height="36" rx="7" fill="#141F34" stroke="#425676" stroke-width="1.5"/>
+<text x="354" y="44" text-anchor="middle" font-size="24" font-weight="700" fill="#EAF1FD" font-family="Georgia, Times New Roman, serif" font-style="italic">E</text>
+</g>
+<text x="386" y="42" text-anchor="start" font-size="18.3" font-weight="500" fill="#EAF1FD">email</text>
+</g>
+<g class="gloss">
+<g class="packet" data-symbol="W"><title>Password</title>
+<rect x="647.5" y="18" width="41" height="36" rx="7" fill="#141F34" stroke="#425676" stroke-width="1.5"/>
+<text x="668" y="44" text-anchor="middle" font-size="24" font-weight="700" fill="#EAF1FD" font-family="Georgia, Times New Roman, serif" font-style="italic">W</text>
+</g>
+<text x="700" y="42" text-anchor="start" font-size="18.3" font-weight="500" fill="#EAF1FD">password</text>
+</g>
+<g class="gloss">
+<g class="packet" data-symbol="Q"><title>Confirmation code</title>
+<rect x="19.5" y="71" width="41" height="36" rx="7" fill="#141F34" stroke="#425676" stroke-width="1.5"/>
+<text x="40" y="97" text-anchor="middle" font-size="24" font-weight="700" fill="#EAF1FD" font-family="Georgia, Times New Roman, serif" font-style="italic">Q</text>
+</g>
+<text x="72" y="95" text-anchor="start" font-size="18.3" font-weight="500" fill="#EAF1FD">email code</text>
+</g>
+<g class="gloss">
+<g class="packet" data-symbol="usr"><title>Internal user ID</title>
+<rect x="333.5" y="71" width="41" height="36" rx="7" fill="#102B44" stroke="#315F86" stroke-width="1.5"/>
+<text x="354" y="97" text-anchor="middle" font-size="24" font-weight="700" fill="#77C7FF" font-family="Georgia, Times New Roman, serif" font-style="italic">u</text>
+</g>
+<text x="386" y="95" text-anchor="start" font-size="18.3" font-weight="500" fill="#EAF1FD">internal ID</text>
+</g>
+<g class="gloss">
+<g class="packet" data-symbol="J"><title>mship-auth access JWT</title>
+<rect x="647.5" y="71" width="41" height="36" rx="7" fill="#102B44" stroke="#315F86" stroke-width="1.5"/>
+<text x="668" y="97" text-anchor="middle" font-size="24" font-weight="700" fill="#77C7FF" font-family="Georgia, Times New Roman, serif" font-style="italic">J</text>
+</g>
+<text x="700" y="95" text-anchor="start" font-size="18.3" font-weight="500" fill="#EAF1FD">app JWT</text>
+</g>
+<rect x="3" y="145" width="954" height="39" rx="6" fill="#102B44" stroke="none" stroke-width="1.6"/>
+<rect x="3" y="145" width="5" height="39" rx="2" fill="#77C7FF" stroke="none" stroke-width="1.6"/>
+<text x="23" y="171" text-anchor="start" font-size="17" font-weight="700" fill="#77C7FF" font-family="Menlo, Consolas, monospace" letter-spacing="1">01   /   LOCAL   /   LocalIdentifier[T]</text>
+<rect x="32" y="210" width="410" height="50" rx="8" fill="#102B44" stroke="#315F86" stroke-width="1.6"/>
+<text x="237.0" y="242" text-anchor="middle" font-size="21" font-weight="700" fill="#77C7FF">Register</text>
+<text x="237" y="296" text-anchor="middle" font-size="17" font-weight="500" fill="#A7B8D1" font-family="Menlo, Consolas, monospace">POST /v1/iam/local/register</text>
+<path d="M237 376 237 413" stroke="#77C7FF" fill="none" stroke-width="2.45" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M237 413 l-5.00 -11.00 l10.00 -0.00Z" fill="#77C7FF"/>
+<path d="M237 490 237 526" stroke="#77C7FF" fill="none" stroke-width="2.45" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M237 526 l-5.00 -11.00 l10.00 -0.00Z" fill="#77C7FF"/>
+<path d="M237 603 237 640" stroke="#77C7FF" fill="none" stroke-width="2.45" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M237 640 l-5.00 -11.00 l10.00 -0.00Z" fill="#77C7FF"/>
+<rect x="32" y="640" width="410" height="60" rx="9" fill="#101A2C" stroke="#315F86" stroke-width="1.6"/>
+<text x="49" y="677" text-anchor="start" font-size="20" font-weight="700" fill="#77C7FF">Identity.UserID</text>
+<g class="packet" data-symbol="usr"><title>Internal user ID</title>
+<rect x="387.5" y="652" width="41" height="36" rx="7" fill="#102B44" stroke="#315F86" stroke-width="1.5"/>
+<text x="408" y="678" text-anchor="middle" font-size="24" font-weight="700" fill="#77C7FF" font-family="Georgia, Times New Roman, serif" font-style="italic">u</text>
+</g>
+<rect x="518" y="210" width="410" height="50" rx="8" fill="#211D3B" stroke="#574987" stroke-width="1.6"/>
+<text x="723.0" y="242" text-anchor="middle" font-size="21" font-weight="700" fill="#BCABFF">Authenticate</text>
+<text x="723" y="296" text-anchor="middle" font-size="17" font-weight="500" fill="#A7B8D1" font-family="Menlo, Consolas, monospace">POST /v1/iam/local/authenticate</text>
+<path d="M723 376 723 413" stroke="#BCABFF" fill="none" stroke-width="2.45" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M723 413 l-5.00 -11.00 l10.00 -0.00Z" fill="#BCABFF"/>
+<path d="M723 490 723 526" stroke="#BCABFF" fill="none" stroke-width="2.45" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M723 526 l-5.00 -11.00 l10.00 -0.00Z" fill="#BCABFF"/>
+<path d="M723 603 723 640" stroke="#BCABFF" fill="none" stroke-width="2.45" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M723 640 l-5.00 -11.00 l10.00 -0.00Z" fill="#BCABFF"/>
+<rect x="518" y="640" width="410" height="60" rx="9" fill="#101A2C" stroke="#574987" stroke-width="1.6"/>
+<text x="535" y="677" text-anchor="start" font-size="20" font-weight="700" fill="#BCABFF">Identity.UserID</text>
+<g class="packet" data-symbol="usr"><title>Internal user ID</title>
+<rect x="873.5" y="652" width="41" height="36" rx="7" fill="#102B44" stroke="#315F86" stroke-width="1.5"/>
+<text x="894" y="678" text-anchor="middle" font-size="24" font-weight="700" fill="#77C7FF" font-family="Georgia, Times New Roman, serif" font-style="italic">u</text>
+</g>
+<g class="packet" data-symbol="L"><title>Username</title>
+<rect x="138.5" y="325" width="41" height="36" rx="7" fill="#141F34" stroke="#425676" stroke-width="1.5"/>
+<text x="159" y="351" text-anchor="middle" font-size="24" font-weight="700" fill="#EAF1FD" font-family="Georgia, Times New Roman, serif" font-style="italic">L</text>
+</g>
+<g class="packet" data-symbol="E"><title>Email</title>
+<rect x="190.5" y="325" width="41" height="36" rx="7" fill="#141F34" stroke="#425676" stroke-width="1.5"/>
+<text x="211" y="351" text-anchor="middle" font-size="24" font-weight="700" fill="#EAF1FD" font-family="Georgia, Times New Roman, serif" font-style="italic">E</text>
+</g>
+<g class="packet" data-symbol="W"><title>Password</title>
+<rect x="242.5" y="325" width="41" height="36" rx="7" fill="#141F34" stroke="#425676" stroke-width="1.5"/>
+<text x="263" y="351" text-anchor="middle" font-size="24" font-weight="700" fill="#EAF1FD" font-family="Georgia, Times New Roman, serif" font-style="italic">W</text>
+</g>
+<g class="packet" data-symbol="W"><title>Password</title>
+<rect x="294.5" y="325" width="41" height="36" rx="7" fill="#141F34" stroke="#425676" stroke-width="1.5"/>
+<text x="315" y="351" text-anchor="middle" font-size="24" font-weight="700" fill="#EAF1FD" font-family="Georgia, Times New Roman, serif" font-style="italic">W</text>
+</g>
+<g class="packet" data-symbol="L"><title>Username</title>
+<rect x="593.5" y="325" width="41" height="36" rx="7" fill="#141F34" stroke="#425676" stroke-width="1.5"/>
+<text x="614" y="351" text-anchor="middle" font-size="24" font-weight="700" fill="#EAF1FD" font-family="Georgia, Times New Roman, serif" font-style="italic">L</text>
+</g>
+<g class="packet" data-symbol="W"><title>Password</title>
+<rect x="645.5" y="325" width="41" height="36" rx="7" fill="#141F34" stroke="#425676" stroke-width="1.5"/>
+<text x="666" y="351" text-anchor="middle" font-size="24" font-weight="700" fill="#EAF1FD" font-family="Georgia, Times New Roman, serif" font-style="italic">W</text>
+</g>
+<text x="723" y="350" text-anchor="middle" font-size="18" font-weight="500" fill="#A7B8D1">or</text>
+<g class="packet" data-symbol="E"><title>Email</title>
+<rect x="759.5" y="325" width="41" height="36" rx="7" fill="#141F34" stroke="#425676" stroke-width="1.5"/>
+<text x="780" y="351" text-anchor="middle" font-size="24" font-weight="700" fill="#EAF1FD" font-family="Georgia, Times New Roman, serif" font-style="italic">E</text>
+</g>
+<g class="packet" data-symbol="W"><title>Password</title>
+<rect x="811.5" y="325" width="41" height="36" rx="7" fill="#141F34" stroke="#425676" stroke-width="1.5"/>
+<text x="832" y="351" text-anchor="middle" font-size="24" font-weight="700" fill="#EAF1FD" font-family="Georgia, Times New Roman, serif" font-style="italic">W</text>
+</g>
+<g class="node"><title>Validate · L · E · W = repeat_password</title>
+<rect x="32" y="413" width="410" height="77" rx="10" fill="#101A2C" stroke="#315F86" stroke-width="1.6"/>
+<text x="237.0" y="447.5" text-anchor="middle" font-size="22" font-weight="700" fill="#77C7FF">Validate</text>
+<text x="237.0" y="473.5" text-anchor="middle" font-size="18.5" font-weight="400" fill="#EAF1FD" font-family="Menlo, Consolas, monospace">L · E · W = repeat_password</text>
+</g>
+<g class="node"><title>CreateLocal · users + credentials · Argon2id</title>
+<rect x="32" y="526" width="410" height="77" rx="10" fill="#101A2C" stroke="#745037" stroke-width="1.6"/>
+<text x="237.0" y="560.5" text-anchor="middle" font-size="22" font-weight="700" fill="#FFC573">CreateLocal</text>
+<text x="237.0" y="586.5" text-anchor="middle" font-size="18.5" font-weight="400" fill="#EAF1FD" font-family="Menlo, Consolas, monospace">users + credentials · Argon2id</text>
+</g>
+<g class="node"><title>FindLocal · userfield → email or username</title>
+<rect x="518" y="413" width="410" height="77" rx="10" fill="#101A2C" stroke="#574987" stroke-width="1.6"/>
+<text x="723.0" y="447.5" text-anchor="middle" font-size="22" font-weight="700" fill="#BCABFF">FindLocal</text>
+<text x="723.0" y="473.5" text-anchor="middle" font-size="18.5" font-weight="400" fill="#EAF1FD" font-family="Menlo, Consolas, monospace">userfield → email or username</text>
+</g>
+<g class="node"><title>Access checks · email confirmed · W matches</title>
+<rect x="518" y="526" width="410" height="77" rx="10" fill="#101A2C" stroke="#23685F" stroke-width="1.6"/>
+<text x="723.0" y="560.5" text-anchor="middle" font-size="22" font-weight="700" fill="#57E3C0">Access checks</text>
+<text x="723.0" y="586.5" text-anchor="middle" font-size="18.5" font-weight="400" fill="#EAF1FD" font-family="Menlo, Consolas, monospace">email confirmed · W matches</text>
+</g>
+<rect x="3" y="730" width="954" height="39" rx="6" fill="#102B44" stroke="none" stroke-width="1.6"/>
+<rect x="3" y="730" width="5" height="39" rx="2" fill="#77C7FF" stroke="none" stroke-width="1.6"/>
+<text x="23" y="756" text-anchor="start" font-size="17" font-weight="700" fill="#77C7FF" font-family="Menlo, Consolas, monospace" letter-spacing="1">02   /   LOCAL   /   Confirmator</text>
+<path d="M237 700 237 730" stroke="#77C7FF" fill="none" stroke-width="2.45" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M237 730 l-5.00 -11.00 l10.00 -0.00Z" fill="#77C7FF"/>
+<path d="M723 700 723 730" stroke="#BCABFF" fill="none" stroke-width="2.45" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M723 730 l-5.00 -11.00 l10.00 -0.00Z" fill="#BCABFF"/>
+<rect x="492" y="730" width="465" height="39" rx="6" fill="#211D3B" stroke="none" stroke-width="1.6"/>
+<text x="512" y="756" text-anchor="start" font-size="17" font-weight="700" fill="#BCABFF" font-family="Menlo, Consolas, monospace" letter-spacing="1">02   /   TOKEN</text>
+<rect x="32" y="798" width="410" height="60" rx="9" fill="#101A2C" stroke="#315F86" stroke-width="1.6"/>
+<text x="49" y="835" text-anchor="start" font-size="20" font-weight="700" fill="#77C7FF">Request(E)</text>
+<g class="packet" data-symbol="Q"><title>Confirmation code · freshly generated</title>
+<rect x="387.5" y="810" width="41" height="36" rx="7" fill="#141F34" stroke="#425676" stroke-width="1.5"/>
+<text x="404" y="836" text-anchor="middle" font-size="24" font-weight="700" fill="#EAF1FD" font-family="Georgia, Times New Roman, serif" font-style="italic">Q</text>
+<text x="419" y="826" text-anchor="middle" font-size="14" font-weight="700" fill="#EAF1FD">+</text>
+</g>
+<rect x="518" y="798" width="410" height="60" rx="9" fill="#101A2C" stroke="#574987" stroke-width="1.6"/>
+<text x="535" y="835" text-anchor="start" font-size="20" font-weight="700" fill="#BCABFF">Sign(u)</text>
+<g class="packet" data-symbol="J"><title>mship-auth access JWT · freshly generated</title>
+<rect x="873.5" y="810" width="41" height="36" rx="7" fill="#102B44" stroke="#315F86" stroke-width="1.5"/>
+<text x="890" y="836" text-anchor="middle" font-size="24" font-weight="700" fill="#77C7FF" font-family="Georgia, Times New Roman, serif" font-style="italic">J</text>
+<text x="905" y="826" text-anchor="middle" font-size="14" font-weight="700" fill="#77C7FF">+</text>
+</g>
+<path d="M237 858 237 899" stroke="#77C7FF" fill="none" stroke-width="2.45" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M237 899 l-5.00 -11.00 l10.00 -0.00Z" fill="#77C7FF"/>
+<path d="M723 858 723 899" stroke="#BCABFF" fill="none" stroke-width="2.45" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M723 899 l-5.00 -11.00 l10.00 -0.00Z" fill="#BCABFF"/>
+<rect x="32" y="899" width="410" height="42" rx="8" fill="#77C7FF" stroke="none" stroke-width="1.6"/>
+<text x="237.0" y="927" text-anchor="middle" font-size="18" font-weight="700" fill="#0B1120" font-family="Menlo, Consolas, monospace">202  ·  confirmation email</text>
+<rect x="518" y="899" width="410" height="42" rx="8" fill="#BCABFF" stroke="none" stroke-width="1.6"/>
+<text x="723.0" y="927" text-anchor="middle" font-size="18" font-weight="700" fill="#0B1120" font-family="Menlo, Consolas, monospace">200  ·  J.sub = u</text>
+<path d="M237 941 237 977" stroke="#77C7FF" fill="none" stroke-width="2.45" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M237 977 l-5.00 -11.00 l10.00 -0.00Z" fill="#77C7FF"/>
+<g class="node"><title>Confirm(u, Q) · 204  ·  email confirmed</title>
+<rect x="32" y="977" width="410" height="86" rx="10" fill="#0C2C2D" stroke="#23685F" stroke-width="1.6"/>
+<text x="237.0" y="1015.0" text-anchor="middle" font-size="21" font-weight="700" fill="#57E3C0">Confirm(u, Q)</text>
+<text x="237.0" y="1040.0" text-anchor="middle" font-size="18" font-weight="400" fill="#A7B8D1">204  ·  email confirmed</text>
+</g>
+<path d="M928 564 945 564 945 1020 928 1020" stroke="#FF899F" fill="none" stroke-width="2.45" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M928 1020 l11.00 -5.00 l0.00 10.00Z" fill="#FF899F"/>
+<g class="node"><title>Failed access check · 401  ·  invalid_credentials</title>
+<rect x="518" y="977" width="410" height="86" rx="10" fill="#331C2B" stroke="#884050" stroke-width="1.6"/>
+<text x="723.0" y="1015.0" text-anchor="middle" font-size="21" font-weight="700" fill="#FF899F">Failed access check</text>
+<text x="723.0" y="1040.0" text-anchor="middle" font-size="18" font-weight="400" fill="#A7B8D1">401  ·  invalid_credentials</text>
+</g>
+</svg>

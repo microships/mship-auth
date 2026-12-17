@@ -1,0 +1,118 @@
+[entry.development]
+adapter = "httpServer"
+origin = "http://127.0.0.1:8082"
+
+[entry.register]
+adapter = "httpServer"
+origin = "http://127.0.0.1:8082"
+
+[entry.authenticate]
+adapter = "httpServer"
+origin = "http://127.0.0.1:8082"
+
+[entry.requestConfirmation]
+adapter = "httpServer"
+origin = "http://127.0.0.1:8082"
+
+[entry.confirmationPage]
+adapter = "httpServer"
+origin = "http://127.0.0.1:8082"
+
+[entry.confirmEmail]
+adapter = "httpServer"
+origin = "http://127.0.0.1:8082"
+
+[entry.login]
+adapter = "httpServer"
+origin = "http://127.0.0.1:8082"
+
+[entry.providerAction]
+adapter = "httpServer"
+origin = "http://127.0.0.1:8082"
+
+[entry.providerCallback]
+adapter = "manualHTTP"
+origin = "http://127.0.0.1:8082"
+method = "GET"
+path = "/v1/iam/{provider}/callback"
+
+[entry.appleCallback]
+adapter = "manualHTTP"
+origin = "http://127.0.0.1:8082"
+method = "POST"
+path = "/v1/iam/apple/callback"
+
+[entry.linkProvider]
+adapter = "manualHTTP"
+origin = "http://127.0.0.1:8082"
+method = "POST"
+path = "/v1/iam/{provider}/link"
+
+[entry.setUsername]
+adapter = "manualHTTP"
+origin = "http://127.0.0.1:8082"
+method = "POST"
+path = "/v1/iam/local/username"
+
+[entry.setupPassword]
+adapter = "manualHTTP"
+origin = "http://127.0.0.1:8082"
+method = "POST"
+path = "/v1/iam/local/password"
+
+[entry.attachEmail]
+adapter = "manualHTTP"
+origin = "http://127.0.0.1:8082"
+method = "POST"
+path = "/v1/iam/local/email"
+
+[entry.jwks]
+adapter = "manualHTTP"
+origin = "http://127.0.0.1:8082"
+method = "GET"
+path = "/.well-known/jwks.json"
+
+[entry.verifyToken]
+adapter = "manualHTTP"
+origin = "http://127.0.0.1:8082"
+method = "GET"
+path = "/v1/token/verify"
+
+[entry.readProfile]
+adapter = "manualHTTP"
+origin = "http://127.0.0.1:8082"
+method = "GET"
+path = "/v1/users/me"
+
+[entry.updateProfile]
+adapter = "manualHTTP"
+origin = "http://127.0.0.1:8082"
+method = "PATCH"
+path = "/v1/users/me"
+
+[exit.identityStore]
+adapter = "sqlite"
+path = "auth-mock.db"
+
+[exit.profileStore]
+adapter = "sqlite"
+path = "auth-profiles-mock.db"
+
+[exit.accessToken]
+adapter = "rs256"
+audience = "mship-auth-local"
+ttl = "15m"
+
+[exit.confirmationMail]
+adapter = "outbox"
+
+[exit.google]
+adapter = "googleMock"
+
+[exit.apple]
+adapter = "appleOAuth"
+enabled = false
+
+[exit.facebook]
+adapter = "facebookOAuth"
+enabled = false

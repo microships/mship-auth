@@ -1,0 +1,27 @@
+[identityStore]
+contract = "IdentityStore"
+operations = ["register", "authenticate", "confirm", "saveIntent", "consumeIntent", "findOrCreate", "link", "updateProfile"]
+
+[profileStore]
+contract = "ProfileStore"
+operations = ["project", "read"]
+
+[accessToken]
+contract = "AccessToken"
+operations = ["issue", "verify", "jwks"]
+
+[confirmationMail]
+contract = "ConfirmationMail"
+operations = ["send"]
+
+[google]
+contract = "Google"
+operations = ["issue", "exchange"]
+
+[apple]
+contract = "Apple"
+operations = ["issue", "exchange"]
+
+[facebook]
+contract = "Facebook"
+operations = ["issue", "exchange"]

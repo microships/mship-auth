@@ -1,0 +1,114 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="1092" viewBox="0 0 960 1092" role="img" aria-labelledby="components-t components-d" xml:lang="en" font-family="Arial, Helvetica, sans-serif">
+<title id="components-t">Components · IAM dependency graph</title>
+<desc id="components-d">HTTP routes to local or federated. The local flow groups an identifier, confirmator and setup. The federated flow injects Issuer into Initiator and Exchanger into FederatedIdentifier. SQLite implements the store interfaces.</desc>
+<rect x="0" y="0" width="960" height="1092" rx="0" fill="#0B1120" stroke="none" stroke-width="1.6"/>
+<text x="8" y="26" text-anchor="start" font-size="16" font-weight="700" fill="#A7B8D1" font-family="Menlo, Consolas, monospace" letter-spacing="1">IN   /   HTTP</text>
+<g class="node"><title>httpapi.API · Strategy (operation, provider)</title>
+<rect x="255" y="3" width="450" height="67" rx="10" fill="#101A2C" stroke="#425676" stroke-width="1.6"/>
+<text x="480.0" y="31.5" text-anchor="middle" font-size="21" font-weight="700" fill="#EAF1FD">httpapi.API</text>
+<text x="480.0" y="56.5" text-anchor="middle" font-size="18" font-weight="400" fill="#A7B8D1">Strategy (operation, provider)</text>
+</g>
+<path d="M705 36 770 36" stroke="#77C7FF" fill="none" stroke-width="2.45" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M770 36 l-11.00 5.00 l0.00 -10.00Z" fill="#77C7FF"/>
+<g class="node"><title>Token · Sign · Verify</title>
+<rect x="770" y="3" width="183" height="67" rx="10" fill="#102B44" stroke="#315F86" stroke-width="1.6"/>
+<text x="861.5" y="31.5" text-anchor="middle" font-size="21" font-weight="700" fill="#77C7FF">Token</text>
+<text x="861.5" y="56.5" text-anchor="middle" font-size="18" font-weight="400" fill="#A7B8D1">Sign · Verify</text>
+</g>
+<rect x="4" y="112" width="952" height="812" rx="14" fill="#0F1728" stroke="#24354D" stroke-width="1.6"/>
+<text x="26" y="143" text-anchor="start" font-size="18" font-weight="700" fill="#EAF1FD" font-family="Menlo, Consolas, monospace" letter-spacing="1">IAM</text>
+<text x="932" y="143" text-anchor="end" font-size="17" font-weight="400" fill="#A7B8D1" font-family="Menlo, Consolas, monospace">internal/core/auth/iam</text>
+<rect x="22" y="172" width="407" height="637" rx="12" fill="#0B1120" stroke="#315F86" stroke-width="1.6"/>
+<rect x="450" y="172" width="486" height="637" rx="12" fill="#0B1120" stroke="#574987" stroke-width="1.6"/>
+<text x="41" y="204" text-anchor="start" font-size="16" font-weight="700" fill="#77C7FF" font-family="Menlo, Consolas, monospace" letter-spacing="1">LOCAL</text>
+<text x="469" y="204" text-anchor="start" font-size="16" font-weight="700" fill="#BCABFF" font-family="Menlo, Consolas, monospace" letter-spacing="1">FEDERATED</text>
+<path d="M375 70 375 91 226 91 226 224" stroke="#77C7FF" fill="none" stroke-width="2.45" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M226 224 l-5.00 -11.00 l10.00 -0.00Z" fill="#77C7FF"/>
+<g class="node"><title>local.Flow</title>
+<rect x="71" y="224" width="310" height="56" rx="10" fill="#102B44" stroke="#315F86" stroke-width="1.6"/>
+<text x="226.0" y="259.0" text-anchor="middle" font-size="21" font-weight="700" fill="#77C7FF">local.Flow</text>
+</g>
+<path d="M585 70 585 91 693 91 693 224" stroke="#BCABFF" fill="none" stroke-width="2.45" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M693 224 l-5.00 -11.00 l10.00 -0.00Z" fill="#BCABFF"/>
+<g class="node"><title>federated.Flow</title>
+<rect x="538" y="224" width="310" height="56" rx="10" fill="#211D3B" stroke="#574987" stroke-width="1.6"/>
+<text x="693.0" y="259.0" text-anchor="middle" font-size="21" font-weight="700" fill="#BCABFF">federated.Flow</text>
+</g>
+<path d="M88 280 88 387 122 387" stroke="#77C7FF" fill="none" stroke-width="2.45" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M122 387 l-11.00 5.00 l0.00 -10.00Z" fill="#77C7FF"/>
+<path d="M88 280 88 531 122 531" stroke="#77C7FF" fill="none" stroke-width="2.45" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M122 531 l-11.00 5.00 l0.00 -10.00Z" fill="#77C7FF"/>
+<path d="M88 280 88 675 122 675" stroke="#77C7FF" fill="none" stroke-width="2.45" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M122 675 l-11.00 5.00 l0.00 -10.00Z" fill="#77C7FF"/>
+<rect x="122" y="331" width="279" height="111" rx="10" fill="#101A2C" stroke="#315F86" stroke-width="1.6"/>
+<text x="138" y="357" text-anchor="start" font-size="15" font-weight="700" fill="#77C7FF" font-family="Menlo, Consolas, monospace" letter-spacing="1">01</text>
+<text x="261" y="390" text-anchor="middle" font-size="21" font-weight="700" fill="#EAF1FD">LocalIdentifier[T]</text>
+<text x="261" y="419" text-anchor="middle" font-size="18" font-weight="400" fill="#77C7FF">Register · Authenticate</text>
+<rect x="122" y="475" width="279" height="111" rx="10" fill="#101A2C" stroke="#315F86" stroke-width="1.6"/>
+<text x="138" y="501" text-anchor="start" font-size="15" font-weight="700" fill="#77C7FF" font-family="Menlo, Consolas, monospace" letter-spacing="1">02</text>
+<text x="261" y="534" text-anchor="middle" font-size="21" font-weight="700" fill="#EAF1FD">Confirmator</text>
+<text x="261" y="563" text-anchor="middle" font-size="18" font-weight="400" fill="#77C7FF">Request · Confirm</text>
+<rect x="122" y="619" width="279" height="111" rx="10" fill="#101A2C" stroke="#315F86" stroke-width="1.6"/>
+<text x="138" y="645" text-anchor="start" font-size="15" font-weight="700" fill="#77C7FF" font-family="Menlo, Consolas, monospace" letter-spacing="1">03</text>
+<text x="261" y="678" text-anchor="middle" font-size="21" font-weight="700" fill="#EAF1FD">Setup</text>
+<text x="261" y="707" text-anchor="middle" font-size="18" font-weight="400" fill="#77C7FF">Start · AddEmail</text>
+<path d="M562 280 562 297 486 297 486 355 518 355" stroke="#BCABFF" fill="none" stroke-width="2.45" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M518 355 l-11.00 5.00 l0.00 -10.00Z" fill="#BCABFF"/>
+<path d="M562 280 562 297 486 297 486 450 518 450" stroke="#BCABFF" fill="none" stroke-width="2.45" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M518 450 l-11.00 5.00 l0.00 -10.00Z" fill="#BCABFF"/>
+<path d="M562 280 562 297 486 297 486 545 518 545" stroke="#BCABFF" fill="none" stroke-width="2.45" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M518 545 l-11.00 5.00 l0.00 -10.00Z" fill="#BCABFF"/>
+<g class="node"><title>Initiator · Issue · SaveIntent</title>
+<rect x="518" y="319" width="324" height="72" rx="10" fill="#101A2C" stroke="#574987" stroke-width="1.6"/>
+<text x="680.0" y="350.0" text-anchor="middle" font-size="20" font-weight="700" fill="#BCABFF">Initiator</text>
+<text x="680.0" y="375.0" text-anchor="middle" font-size="18" font-weight="400" fill="#A7B8D1">Issue · SaveIntent</text>
+</g>
+<g class="node"><title>Verifier · ConsumeIntent</title>
+<rect x="518" y="414" width="324" height="72" rx="10" fill="#101A2C" stroke="#574987" stroke-width="1.6"/>
+<text x="680.0" y="445.0" text-anchor="middle" font-size="20" font-weight="700" fill="#BCABFF">Verifier</text>
+<text x="680.0" y="470.0" text-anchor="middle" font-size="18" font-weight="400" fill="#A7B8D1">ConsumeIntent</text>
+</g>
+<g class="node"><title>FederatedIdentifier · Exchange · Resolve</title>
+<rect x="518" y="509" width="324" height="72" rx="10" fill="#101A2C" stroke="#574987" stroke-width="1.6"/>
+<text x="680.0" y="540.0" text-anchor="middle" font-size="20" font-weight="700" fill="#BCABFF">FederatedIdentifier</text>
+<text x="680.0" y="565.0" text-anchor="middle" font-size="18" font-weight="400" fill="#A7B8D1">Exchange · Resolve</text>
+</g>
+<rect x="476" y="627" width="434" height="162" rx="10" fill="#101A2C" stroke="#23685F" stroke-width="1.6"/>
+<text x="489" y="656" text-anchor="start" font-size="16" font-weight="700" fill="#57E3C0" font-family="Menlo, Consolas, monospace" letter-spacing="1">OAUTH</text>
+<text x="696" y="656" text-anchor="middle" font-size="18" font-weight="700" fill="#57E3C0" font-family="Menlo, Consolas, monospace">Provider</text>
+<g class="node"><title>Issuer</title>
+<rect x="493" y="682" width="190" height="48" rx="10" fill="#0C2C2D" stroke="#23685F" stroke-width="1.6"/>
+<text x="588.0" y="713.0" text-anchor="middle" font-size="18" font-weight="700" fill="#57E3C0">Issuer</text>
+</g>
+<g class="node"><title>Exchanger</title>
+<rect x="702" y="682" width="190" height="48" rx="10" fill="#0C2C2D" stroke="#23685F" stroke-width="1.6"/>
+<text x="797.0" y="713.0" text-anchor="middle" font-size="18.5" font-weight="700" fill="#57E3C0">Exchanger</text>
+</g>
+<text x="693" y="766" text-anchor="middle" font-size="18" font-weight="600" fill="#EAF1FD" font-family="Menlo, Consolas, monospace">google   ·   apple   ·   facebook</text>
+<path d="M842 355 879 355 879 603 587 603 587 682" stroke="#57E3C0" fill="none" stroke-width="2.45" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M587 682 l-5.00 -11.00 l10.00 -0.00Z" fill="#57E3C0"/>
+<path d="M797 581 797 682" stroke="#57E3C0" fill="none" stroke-width="2.45" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M797 682 l-5.00 -11.00 l10.00 -0.00Z" fill="#57E3C0"/>
+<path d="M797 595 797 611" stroke="#0B1120" fill="none" stroke-width="10" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M797 595 797 611" stroke="#57E3C0" fill="none" stroke-width="2.45" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M226 809 226 848" stroke="#77C7FF" fill="none" stroke-width="2.45" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M226 848 l-5.00 -11.00 l10.00 -0.00Z" fill="#77C7FF"/>
+<path d="M693 809 693 848" stroke="#BCABFF" fill="none" stroke-width="2.45" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M693 848 l-5.00 -11.00 l10.00 -0.00Z" fill="#BCABFF"/>
+<rect x="23" y="848" width="913" height="55" rx="9" fill="#141F34" stroke="#24354D" stroke-width="1.6"/>
+<text x="480" y="882" text-anchor="middle" font-size="20" font-weight="500" fill="#EAF1FD" font-family="Menlo, Consolas, monospace">shared   /   email · username · password · code</text>
+<path d="M174 924 174 980" stroke="#7892B2" fill="none" stroke-width="2.45" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="6 7"/>
+<path d="M174 980 l-5.00 -11.00 l10.00 -0.00Z" fill="#7892B2"/>
+<path d="M655 924 655 980" stroke="#7892B2" fill="none" stroke-width="2.45" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="6 7"/>
+<path d="M655 980 l-5.00 -11.00 l10.00 -0.00Z" fill="#7892B2"/>
+<text x="12" y="958" text-anchor="start" font-size="16" font-weight="700" fill="#A7B8D1" font-family="Menlo, Consolas, monospace" letter-spacing="1">OUT</text>
+<g class="node"><title>Mail · ConfirmationSender</title>
+<rect x="6" y="980" width="326" height="102" rx="10" fill="#102B44" stroke="#315F86" stroke-width="1.6"/>
+<text x="169.0" y="1026.0" text-anchor="middle" font-size="21" font-weight="700" fill="#77C7FF">Mail</text>
+<text x="169.0" y="1051.0" text-anchor="middle" font-size="18" font-weight="400" fill="#A7B8D1">ConfirmationSender</text>
+</g>
+<rect x="354" y="980" width="599" height="102" rx="10" fill="#32261D" stroke="#745037" stroke-width="1.6"/>
+<text x="653" y="1012" text-anchor="middle" font-size="21" font-weight="700" fill="#FFC573">SQLite</text>
+<text x="653" y="1040" text-anchor="middle" font-size="18" font-weight="400" fill="#EAF1FD">LocalStore · ConfirmationStore · SetupStore</text>
+<text x="653" y="1065" text-anchor="middle" font-size="18" font-weight="400" fill="#EAF1FD">IntentStore · ProviderStore</text>
+</svg>
