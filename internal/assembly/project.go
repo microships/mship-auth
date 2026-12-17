@@ -91,8 +91,8 @@ func loadProject(root *os.Root, selector string) (project, error) {
 	if err := decode(root, "mship.toml", &m); err != nil {
 		return project{}, err
 	}
-	if m.Name != "mship-auth" || m.Version == "" || m.MSA != "0.2.0-draft.1" || m.Format != 2 {
-		return project{}, errors.New("expected mship-auth with MSA 0.2.0-draft.1 and format 2")
+	if m.Name != "mship-auth" || m.Version == "" || m.MSA != "0.2.0" || m.Format != 2 {
+		return project{}, errors.New("expected mship-auth with MSA 0.2.0 and format 2")
 	}
 	p := project{Env: cmp.Or(selector, m.Env, "local")}
 	switch p.Env {

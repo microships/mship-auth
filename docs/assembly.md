@@ -14,7 +14,7 @@ In another terminal, try `mua call development --open` or `mua call login provid
 
 ## Public configuration
 
-[The manifest](../.mship/mship.toml) selects MSA 0.2.0-draft.1 and defaults to local. [Entries](../.mship/configs/ports/entries.toml) and [exits](../.mship/configs/ports/exits.toml) declare the contracts. The [catalog](../.mship/configs/adapters.toml) lists compatible adapters. Each [environment](../.mship/configs/plugs/) binds every port to an adapter with its parameters.
+[The manifest](../.mship/mship.toml) selects MSA 0.2.0 and defaults to local. [Entries](../.mship/configs/ports/entries.toml) and [exits](../.mship/configs/ports/exits.toml) declare the contracts. The [catalog](../.mship/configs/adapters.toml) lists compatible adapters. Each [environment](../.mship/configs/plugs/) binds every port to an adapter with its parameters.
 
 | Port | Local | Stage | Prod |
 | --- | --- | --- | --- |

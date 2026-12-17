@@ -16,9 +16,9 @@ HTTP handlers validate requests. The core applies account, confirmation and link
 
 ## 1. Systemic View
 
-![M chip with auth in the center, 18 HTTP entries on the left and 7 exit contracts on the right](design.svg)
+![M chip with auth in the center, 18 HTTP entries on the left and 7 exit contracts on the right](presentation.svg)
 
-[Full-size SVG](design.svg) · [PNG](design.png) · [Detailed circuit](../.mship/msn/mship-auth.svg) · [MSN source](../.mship/msn/mship-auth.msn)
+[Full-size SVG](presentation.svg) · [PNG](presentation.png) · [MSA report](msa_report.md) · [MSN diagram](msn_design.svg) · [MSN PNG](msn_design.png) · [MSN source](../.mship/msn/mship-auth.msn)
 
 Read the chip from left to right. **IN** lists operations a caller can start. **CORE** owns the decisions. **OUT** lists contracts that auth calls. A response returns through the same interaction. The pin numbers follow the MSN declaration order. Each entry key selects one walk and one flow in Studio.
 

@@ -1,6 +1,6 @@
 msn "2.1.0"
 
-// mship-auth  ·  MSP 0.1.2  ·  MSA 0.2.0-draft.1
+// mship-auth  ·  MSP 0.1.2  ·  MSA 0.2.0
 // One input per entry, one output per required contract. HTTP replies stay
 // on the initiating exchange. Keys and paths come from ../configs/.
 // This is the union of supported routes. Development is local. Apple and

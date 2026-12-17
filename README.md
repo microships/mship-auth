@@ -1,12 +1,12 @@
 # mship-auth
 
-See the [M chip overview and API reference](packing/info.md) for the pin diagram, curl examples and adapter bindings by environment.
+See the [M chip presentation](packing/presentation.md) for the pin diagram and curl examples. The [MSA report](packing/msa_report.md) maps the MSN scenarios and compares adapter bindings across environments.
 
 The default sign-in methods are Google and a confirmed email with a password. Apple and Facebook are disabled. Start with the [three-step IAM walkthrough](docs/iam.md). For an end-to-end example, see [Probar IAM](docs/probar-iam.md).
 
 ## Assemble with MUA
 
-Use the format 2 `mua` binary from `microships/mua-cli`. The [manifest](.mship/mship.toml) selects MSA 0.2.0-draft.1. The [application loader](internal/assembly/) reads public ports and plugs directly. Building the service requires no Microships SDK.
+Install [MUA v0.2.1](https://github.com/microships/mua/tree/v0.2.1) with `msdk install mua@v0.2.1`. The [manifest](.mship/mship.toml) selects MSA 0.2.0. The [application loader](internal/assembly/) reads public ports and plugs directly. Building the service requires no Microships SDK.
 
 ```sh
 mua vet --all
@@ -32,7 +32,7 @@ Open the [full schematic](.mship/msn/mship-auth.svg) or load its [MSN 2.1.0 sour
 
 Try `login` and `providerCallback` for the two halves of a Google sign-in. Compare `updateProfile` with `readProfile` to see how the primary and the asynchronous projection differ. The diagram includes optional providers. Walks show successful requests and flows use illustrative demand of one request per second.
 
-Run `make msn` to regenerate the SVG with MUS or MSU. Run `make check` to validate both the full design and the [smaller password example](design/auth.msn).
+Run `make msn` to regenerate the SVG with MUS or MSU. Then run `mua packing run` with `rsvg-convert` installed to refresh the report, [technical SVG](packing/msn_design.svg) and [PNG](packing/msn_design.png). The three `presentation.*` files are maintained separately. Run `make check` to validate both the full design and the [smaller password example](design/auth.msn).
 
 - [Federated providers](internal/core/auth/iam/federated/) configure their own client and proof. They share the [sign-in and linking logic](internal/core/auth/iam/federated/identifier.go). Local passwords and email confirmation live together in [local](internal/core/auth/iam/local/).
 - The [federated flow](internal/core/auth/iam/federated/flow.go) coordinates two requests. The [initiator](internal/core/auth/iam/federated/initiator.go) saves an intent before redirecting. The [verifier](internal/core/auth/iam/federated/verifier.go) consumes that intent before the identifier exchanges the code through the same provider.
@@ -41,14 +41,14 @@ Run `make msn` to regenerate the SVG with MUS or MSU. Run `make check` to valida
 
 ### IAM diagrams
 
-Open the [interactive dark-mode guide](msd/dist/index.html) or the [nine-page PDF](msd/dist/iam.pdf). In [Continue with Google](msd/dist/index.html#msd-4), select a glossary symbol to trace it through issuance and exchange. Press Esc to clear the selection. The [MSD index](.msd/config.toml) orders the Markdown sources and [editable SVGs](msd/assets/).
-
-Regenerate both files from this directory with MSD and Chrome or Chromium.
+The [MSD index](.msd/config.toml) orders the [Markdown sources](msd/) and [editable SVGs](msd/assets/). Build the interactive guide and PDF locally with MUD and Chrome or Chromium.
 
 ```sh
-msd dist
-msd pdf msd/dist/index.html -o msd/dist/iam.pdf
+mud dist
+mud pdf msd/dist/index.html -o msd/dist/iam.pdf
 ```
+
+Open `msd/dist/index.html` or `msd/dist/iam.pdf`. In the interactive guide, open [Continue with Google](msd/04-continue.md) and select a glossary symbol to trace it through issuance and exchange. Press Esc to clear the selection.
 
 ## Run locally
 
